@@ -1,0 +1,10 @@
+/* service worker sederhana: ambil dari jaringan dulu, cadangan dari cache (supaya tidak ketinggalan versi) */
+const V='studio-v2';
+const ASSETS=["./", "index.html", "styles.css", "manifest.webmanifest", "icon-192.png", "icon-512.png", "core.js", "foto.js", "gl.js", "media.js", "timeline.js", "suara.js", "overlay.js", "subtitle.js", "kanvas.js", "panel.js", "hasil.js", "menu-awal.js", "keyframe.js", "undo.js", "proyek.js", "rekam.js", "autosub.js", "folder.js", "pratinjau.js", "pwa.js"];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{
+  if(e.request.method!=='GET')return;
+  const u=new URL(e.request.url);if(u.origin!==location.origin)return;
+  e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(V).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request).then(m=>m||caches.match('index.html'))));
+});

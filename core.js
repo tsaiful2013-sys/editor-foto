@@ -1,0 +1,66 @@
+
+const $=id=>document.getElementById(id);
+const FONTS=[
+{n:'Playfair Tegak',f:'"Playfair Display"',w:700,i:0},{n:'Playfair Miring',f:'"Playfair Display"',w:400,i:1},
+{n:'Cormorant Tegak',f:'"Cormorant Garamond"',w:600,i:0},{n:'Cormorant Miring',f:'"Cormorant Garamond"',w:600,i:1},
+{n:'Cinzel',f:'Cinzel',w:600,i:0},{n:'Baskerville Miring',f:'"Libre Baskerville"',w:400,i:1},
+{n:'Lora Miring',f:'Lora',w:500,i:1},{n:'Great Vibes',f:'"Great Vibes"',w:400,i:0},
+{n:'Allura',f:'Allura',w:400,i:0},{n:'Parisienne',f:'Parisienne',w:400,i:0},
+{n:'Dancing Script',f:'"Dancing Script"',w:700,i:0},{n:'Montserrat',f:'Montserrat',w:600,i:0}];
+const SHAPES=[['asli','Asli'],['kotak','Kotak'],['p34','Potret 3:4'],['l43','Lanskap 4:3'],['bulat','Bulat'],['oval','Oval'],['hati','Hati']];
+const COLORS=['#ffffff','#111111','#d4af37','#f5e6c8','#8c3b2e','#e75480','#1f3a5f','#2e7d5b'];
+const RATIOS={'9:16':[720,1280],'16:9':[1280,720],'1:1':[720,720],'4:5':[720,900]};
+const PRE={up:2,sharp:60,den:25,br:5,ct:12,sat:10},NEU={up:1,sharp:0,den:0,br:0,ct:0,sat:0};
+let mode=null,img=null,proc=null,showOrig=false,busy=false,pend=false,fxDirty=false,fxDraft=false,phTex=null,phSrc=null;
+let clips=[],cur=0,playing=false,vids={},gains={},actx=null,recDest=null,voGain=null,vos=[],voSrcs=[],voMr=null,voStart=0,exRec=null,exCancel=false,exporting=false,resBlob=null,resExt='jpg';
+let previewing=false,W=720,H=1280,layers=[],sel=null,ds=1,editing=null,inner=false,gridN=0,raf=0,fitMode='cover';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fmt=s=>{s=Math.max(0,s);return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')};
+const len=c=>c.b-c.a,total=()=>clips.reduce((s,c)=>s+len(c),0),startOf=i=>clips.slice(0,i).reduce((s,c)=>s+len(c),0);
+const vid=i=>vids[clips[i].src];
+const Tnow=()=>clips.length?startOf(cur)+clamp(vid(cur).currentTime-clips[cur].a,0,len(clips[cur])):0;
+const fstr=(L,px)=>{const F=FONTS[L.fi];return(F.i?'italic ':'')+F.w+' '+px+'px '+F.f+', serif'};
+const loadF=L=>{document.fonts.load(fstr(L,40),L.text||'A').then(()=>req()).catch(()=>{})};
+const eW=L=>L.el.videoWidth||L.el.width,eH=L=>L.el.videoHeight||L.el.height;
+const arOf=L=>({asli:eW(L)/eH(L),kotak:1,p34:.75,l43:4/3,bulat:1,oval:.75,hati:1})[L.shape];
+const hasWork=()=>mode==='foto'?!!img:clips.length>0;
+
+/* ---------- menu awal, konfirmasi keluar ---------- */
+let cfFn=null;
+/* tombol Back menutup jendela yang sedang terbuka, bukan keluar dari editor */
+const ovStack=[];let ignorePop=0;
+function ovOpen(hide){let ok=true;try{history.pushState({ov:1},'','#w')}catch(e){ok=false}ovStack.push({hide,ok})}
+function ovClose(hide){const i=ovStack.findIndex(o=>o.hide===hide);if(i<0)return;const o=ovStack.splice(i,1)[0];if(o.ok){ignorePop++;try{history.back()}catch(e){ignorePop--}}}
+const hideCf=()=>{$('cf').hidden=true;cfFn=null};
+function ask(msg,yes,fn){$('cft').textContent=msg;$('cfy').textContent=yes;cfFn=fn;$('cf').hidden=false;ovOpen(hideCf)}
+$('cfn').onclick=()=>{hideCf();ovClose(hideCf)};
+$('cfy').onclick=()=>{const f=cfFn;hideCf();ovClose(hideCf);if(f)f()};
+function reset(){
+  closeRec();pause();clips=[];layers=[];vos=[];selVO=null;sel=null;inner=false;cur=0;img=null;proc=null;mode=null;showOrig=false;
+  for(const k in vids){try{vids[k].removeAttribute('src');vids[k].load();URL.revokeObjectURL(k)}catch(e){}}
+  vids={};gains={};thumbs={};$('tlclips').innerHTML='';$('vstore').innerHTML='';$('app').hidden=true;$('start').hidden=false;document.querySelectorAll('#start .go').forEach(b=>b.classList.remove('hit'));
+  projId=null;dirty=false;undoS=[];redoS=[];lastSnap=null;renderProjects();
+}
+const LEAVE='Kembali ke menu awal? Proyek ini tersimpan otomatis dan bisa dibuka lagi dari layar pertama.';
+$('bnew').onclick=()=>ask(LEAVE,'Keluar',leaveApp);
+window.addEventListener('beforeunload',e=>{if(dirty){saveProject();e.preventDefault();e.returnValue=''}});
+window.addEventListener('popstate',()=>{
+  if(ignorePop>0){ignorePop--;return}
+  if(ovStack.length){const o=ovStack.pop();try{o.hide(true)}catch(e){}return}
+  if(!hasWork()||$('app').hidden)return;
+  try{history.pushState({ed:1},'','#edit')}catch(e){}
+  ask(LEAVE,'Keluar',leaveApp);
+});
+function setFx(o){for(const k in o){$(k).value=o[k];const b=$(k).parentNode.querySelector('b');if(b)b.textContent=o[k]}}
+function begin(m,keep){
+  layers=[];sel=null;inner=false;proc=null;clips=[];cur=0;vos=[];selVO=null;showOrig=false;if(m==='video')img=null;
+  mode=m;const v=m==='video';if(!keep){newProject(m);gridN=0;$('gridsel').value='0'}
+  ['clip','vo','sub'].forEach(t=>document.querySelector('#rail [data-t="'+t+'"]').hidden=!v);
+  $('tbar').hidden=!v;$('tl').hidden=!v;$('ttool').hidden=!v;$('panel').classList.toggle('v',v);$('up').hidden=v;
+  $('hfoto').hidden=v;$('hvid').hidden=!v;$('ovlbl').hidden=!v;$('foto_out').hidden=v;$('vid_out').hidden=!v;
+  setFx(v?NEU:PRE);renderVO();
+  $('start').hidden=true;$('app').hidden=false;showTab(v?'clip':'fix');updUI();
+  try{history.pushState({ed:1},'','#edit')}catch(e){}
+  requestAnimationFrame(fit);
+}
+
