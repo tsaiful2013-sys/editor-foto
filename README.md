@@ -41,7 +41,8 @@ Lalu buka http://localhost:8000
 | undo.js | urungkan dan ulangi |
 | proyek.js | penyimpanan proyek (IndexedDB), daftar proyek, simpan ke perangkat |
 | rekam.js | popup rekam voice over (juga mode Dari suara video) |
-| autosub.js | subtitle otomatis (Web Speech API id-ID) dan kotak Naskah |
+| autosub.js | subtitle otomatis dari suara video (tanpa mikrofon), dialog unduh model, kotak Naskah |
+| whisper-worker.js | pekerja latar belakang untuk model suara offline (Whisper) |
 | folder.js | folder penyimpanan, awalan nama file, file proyek, bersihkan cache |
 | pratinjau.js | pratinjau layar penuh |
 | pwa.js, sw.js, manifest.webmanifest, icon-* | pemasangan di layar utama dan mode offline |
@@ -63,17 +64,20 @@ Tekan lama (sekitar 0,3 detik) di ujung kiri atau kanan pita video atau pita sua
 - Beda dengan memindah pita: tekan lama di **bagian tengah** pita lalu geser. Ujung yang aktif ditandai warna kuning.
 - Kode: `timeline.js` (pita video) dan `subtitle.js` (pita suara).
 
-## Subtitle otomatis (bahasa Indonesia)
+## Subtitle otomatis (bahasa Indonesia, tanpa mikrofon)
 
-- **Saat rekam suara:** tombol Rekam suara, lalu centang **Subtitle otomatis (id-ID)** (aktif secara bawaan), dan tekan Mulai. Teks yang terdengar tampil langsung di popup. Saat tekan **Pakai**, suara masuk ke pita suara dan teksnya menjadi subtitle beserta waktu tampilnya. **Buang** membatalkan keduanya.
-- **Dari suara video:** tab **Sub**, tombol **Dari suara video**. Video diputar dengan suara asli dan mikrofon mendengarnya, jadi putar lewat speaker (bukan headset) dan dekatkan mikrofon. Tekan Stop lalu **Pakai**.
-- **Koreksi:** tombol **Naskah** di tab Sub membuka satu kotak berisi semua subtitle (satu baris satu subtitle). Edit, atau tempel naskah panjang, lalu **Terapkan**. Kalau jumlah baris sama, waktu lama dipertahankan. Kalau berbeda, waktu dibagi otomatis.
-- Semua pengaturan subtitle tetap ada: 1/2/3 baris, sorotan kata, font, warna, rata teks. Subtitle baru memakai gaya subtitle yang terakhir dipilih.
-- Batasan: butuh Chrome dan **internet** (pengenalan suara dikerjakan server Google). Di sebagian HP mikrofon tidak bisa dipakai bersamaan dengan rekaman, dan akurasi bergantung pada kejelasan suara. Pakai Naskah bila hasilnya kurang tepat.
+Aplikasi membaca suara dari video langsung, bukan lewat mikrofon.
+
+- **Tab Sub > Dari suara video:** subtitle dibuat dari seluruh suara di garis waktu. **Tab Suara > pilih pita suara > Subtitle:** dari satu pita suara.
+- **Cara 1 (tanpa unduhan):** Chrome yang mendukung membaca jalur audio langsung. Video diputar dan dibaca bersamaan, jadi prosesnya sepanjang durasi video. Butuh internet. Belum semua browser HP mendukung.
+- **Cara 2 (model offline):** kalau cara 1 tidak tersedia atau gagal, aplikasi menawarkan model suara. Sebelum mengunduh, aplikasi menampilkan perkiraan ukuran (sekitar 40, 80, atau 250 MB), ruang kosong, dan pilihan **Unduh sekarang** atau **Nanti saja**. Pilihan itu bisa dilanjutkan kapan saja lewat tombol **Model offline** di tab Sub. Setelah diunduh, model dipakai tanpa internet. Di HP, prosesnya bisa beberapa kali lebih lama dari durasi video.
+- Hasil muncul di jendela dengan tombol **Pakai** atau **Buang**. Setelah dipakai, koreksi lewat tombol **Naskah** (satu baris satu subtitle, atau tempel naskah panjang lalu Terapkan).
+- Semua pengaturan subtitle tetap ada: 1/2/3 baris, sorotan kata, font, warna, rata teks.
+- Pilihan mendengarkan lewat mikrofon sudah dihapus.
 
 ## Folder penyimpanan dan pembersih cache
 
 - **Pilih Folder Penyimpanan** (tab Simpan, atau di menu awal): file hasil dan file proyek (`.svproj`) ditulis ke folder pilihan. Hanya berfungsi di browser yang mendukung (Chrome komputer). Di HP umumnya tidak didukung.
 - Jika tidak didukung, file diunduh dengan awalan otomatis **`StudioVideo_Hasil_`** (hasil foto/video) dan **`StudioVideo_Proyek_`** (file proyek), supaya mudah dicari dan dihapus di File Manager.
 - **Simpan file proyek** membuat file `.svproj` berisi data proyek dan semua medianya. **Buka file proyek** memasukkannya kembali sebagai proyek baru.
-- **Bersihkan Cache** membuang sisa data kerja yang tidak terpakai (data media yatim di IndexedDB dan cache aplikasi) dan menampilkan perkiraan ruang yang dibebaskan. **Proyek yang tersimpan tidak dihapus.**
+- **Bersihkan Cache** membuang sisa data kerja yang tidak terpakai (data media yatim di IndexedDB dan cache aplikasi, tetapi model suara offline tidak ikut dihapus) dan menampilkan perkiraan ruang yang dibebaskan. **Proyek yang tersimpan tidak dihapus.**

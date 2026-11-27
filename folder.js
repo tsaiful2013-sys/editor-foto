@@ -69,7 +69,7 @@ function refKeys(rec){
   return k;
 }
 function cleanCache(){
-  ask('Bersihkan sisa data kerja? Proyek yang tersimpan TIDAK dihapus. Yang dibuang: data sementara yang tidak terpakai dan cache aplikasi.','Bersihkan',async()=>{
+  ask('Bersihkan sisa data kerja? Proyek yang tersimpan TIDAK dihapus. Yang dibuang: data sementara yang tidak terpakai dan cache aplikasi. Model suara offline tidak ikut dihapus.','Bersihkan',async()=>{
     toast('Membersihkan…');let freed=0,n=0;
     try{if(mode&&projId)await saveProject()}catch(e){}
     try{
@@ -81,7 +81,7 @@ function cleanCache(){
         if(projId&&String(k).indexOf(projId+'|')===0&&typeof savedKeys!=='undefined')savedKeys.delete(String(k).slice(projId.length+1));
       }
     }catch(e){console.error(e)}
-    try{if(window.caches){for(const k of await caches.keys())await caches.delete(k)}}catch(e){}
+    try{if(window.caches){for(const k of await caches.keys())if(!/transformers/i.test(k))await caches.delete(k)}}catch(e){}
     let msg='Selesai. '+(n?'Dibebaskan sekitar '+(freed/1048576).toFixed(1)+' MB.':'Tidak ada data sementara yang tersisa.');
     try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();msg+=' Terpakai '+Math.round((e.usage||0)/1048576)+' MB.'}}catch(e){}
     toast(msg,4500);

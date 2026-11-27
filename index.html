@@ -64,7 +64,7 @@
       </div>
 
       <div id="tab_vo" hidden>
-        <div class="row"><button id="vo_rec" class="pri">● Rekam suara</button><button id="v_split">✂ Belah</button><span id="vbtn" class="row" style="margin:0" hidden><button id="v_del">Hapus</button><button id="v_go">Ke awal</button></span></div>
+        <div class="row"><button id="vo_rec" class="pri">● Rekam suara</button><button id="v_split">✂ Belah</button><span id="vbtn" class="row" style="margin:0" hidden><button id="v_del">Hapus</button><button id="v_go">Ke awal</button><button id="v_sub">💬 Subtitle</button></span></div>
         <div id="vctl2" hidden><div class="g2">
           <div class="s"><label>Mulai di video (detik)<b id="v_start_v"></b></label><input id="v_start" type="range" min="0" max="1" step="0.1" value="0"></div>
           <div class="s"><label>Volume<b id="v_vol_v"></b></label><input id="v_vol" type="range" min="0" max="150" value="100"></div>
@@ -76,7 +76,7 @@
 
       <div id="tab_sub" hidden>
         <div class="row"><button id="addsub" class="pri">+ Subtitle</button><span id="sbtn" class="row" style="margin:0" hidden><button id="s_del">Hapus</button><button id="s_go">Ke awal</button></span></div>
-        <div class="row"><button id="asub_vid">🔊 Dari suara video</button><button id="asub_txt">📝 Naskah</button></div>
+        <div class="row"><button id="asub_vid">🔊 Dari suara video</button><button id="asub_txt">📝 Naskah</button><button id="asub_mdl">⬇ Model offline</button></div>
         <div class="chips" id="slist"></div>
         <div id="sctl" hidden>
           <textarea id="s_text" rows="2" placeholder="Ketik teks subtitle. Kata disorot satu per satu mengikuti waktu."></textarea>
@@ -171,11 +171,24 @@
 <div id="vstore"></div>
 <div id="ov" hidden><p id="ovt"></p><img id="ovimg" alt="Hasil foto" hidden><video id="ovv" controls playsinline hidden></video><div class="row" style="width:min(340px,92%);margin:0"><input id="fname" type="text" autocomplete="off" placeholder="Nama file"><span id="fext" style="color:#ddd"></span></div><div class="row"><button id="ovd" class="pri">Simpan ke perangkat</button><button id="ovs">Bagikan</button><button id="ovx">Tutup</button></div><p id="ovh"></p></div>
 <div id="vopop" hidden><div class="rph" id="rph"><span>🎙 Rekam suara</span><span id="rp_where"></span></div><div class="rtm" id="rp_time">0:00.0</div><div class="lv"><i id="rp_lv"></i></div>
-  <label class="chk" id="rp_autow"><input type="checkbox" id="rp_auto" checked><span id="rp_autot">Subtitle otomatis (id-ID)</span></label><p class="hint" id="rp_live"></p>
+  <label class="chk" id="rp_autow" hidden><input type="checkbox" id="rp_auto"><span id="rp_autot">Subtitle otomatis (id-ID)</span></label><p class="hint" id="rp_live"></p>
   <div class="row" id="rp_r1"><button id="rp_start" class="pri">● Mulai</button><button id="rp_pause">❚❚ Jeda</button><button id="rp_stop">■ Stop</button></div>
   <div class="row" id="rp_r2" hidden><button id="rp_play">▶ Dengar</button><button id="rp_use" class="pri">✓ Pakai</button><button id="rp_drop">✕ Buang</button></div>
   <p class="hint" id="rp_msg" style="text-align:center"></p></div>
 <div id="dlg" hidden><div class="box"><p id="dlgt"></p><input id="dlgi" type="text" autocomplete="off"><div class="row"><button id="dlgn">Batal</button><button id="dlgy" class="pri">Simpan</button></div></div></div>
+<div id="sbp" hidden><div class="rph"><span id="sb_title">💬 Subtitle dari suara video</span></div>
+  <p class="sbm" id="sb_msg"></p><div class="lv"><i id="sb_bar"></i></div><p class="hint" id="sb_live"></p>
+  <div class="row" id="sb_r1"><button id="sb_stop" class="pri">Stop</button></div>
+  <div class="row" id="sb_r2" hidden><button id="sb_use" class="pri">✓ Pakai</button><button id="sb_drop">✕ Buang</button></div>
+  <div class="row" id="sb_r3" hidden><button id="sb_alt">Pakai model offline</button><button id="sb_close">Tutup</button></div></div>
+<div id="mdl" hidden><div class="box"><p>Model suara offline</p>
+  <p class="mt">Dipakai untuk membuat subtitle dari file video tanpa mikrofon. Cukup diunduh sekali, lalu bisa dipakai kapan saja tanpa internet.</p>
+  <label class="opt"><input type="radio" name="mdlsel" value="tiny"><span><b>Ringan</b> · sekitar 40 MB<br><small>Paling cepat, akurasi bahasa Indonesia paling rendah.</small></span></label>
+  <label class="opt"><input type="radio" name="mdlsel" value="base" checked><span><b>Seimbang</b> · sekitar 80 MB<br><small>Disarankan untuk HP.</small></span></label>
+  <label class="opt"><input type="radio" name="mdlsel" value="small"><span><b>Akurat</b> · sekitar 250 MB<br><small>Paling tepat, tetapi lambat dan berat di HP.</small></span></label>
+  <p class="hint" id="mdl_st"></p><div class="lv" id="mdl_pw" hidden><i id="mdl_bar"></i></div>
+  <div class="row"><button id="mdl_later">Nanti saja</button><button id="mdl_go" class="pri">Unduh sekarang</button></div>
+  <div class="row" id="mdl_r2" hidden><button id="mdl_del" style="flex:1">Hapus model dari perangkat</button></div></div></div>
 <div id="nsk" hidden><div class="box"><p>Naskah subtitle</p><textarea id="nsk_t" rows="9" placeholder="Satu baris = satu subtitle. Tempel naskah panjang di sini lalu tekan Terapkan, waktu dibagi otomatis."></textarea><div class="row"><button id="nsk_n">Batal</button><button id="nsk_y" class="pri">Terapkan</button></div></div></div>
 <div id="toast" hidden></div>
 <div id="cf" hidden><div class="box"><p id="cft"></p><div class="row"><button id="cfn">Batal</button><button id="cfy" class="pri">Keluar</button></div></div></div>

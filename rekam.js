@@ -5,7 +5,7 @@ function recUI(){
   $('rp_start').hidden=p==='rec';$('rp_start').textContent=p==='paused'?'● Lanjut':'● Mulai';
   $('rp_pause').hidden=p!=='rec';$('rp_stop').hidden=!(p==='rec'||p==='paused');
   $('rp_where').textContent='dari '+fmt(p==='ready'?Tnow():rc.start);
-  $('rp_play').hidden=rc.kind==='sub';$('rp_autow').hidden=!(rc.kind==='vo'&&p==='ready');
+  $('rp_play').hidden=rc.kind==='sub';$('rp_autow').hidden=true;
 }
 function openRec(kind){
   if(rc.ph!=='idle')return;rc.ph='ready';rc.blob=null;rc.acc=0;rc.kind=kind||'vo';rc.subs=[];srUIReset();
