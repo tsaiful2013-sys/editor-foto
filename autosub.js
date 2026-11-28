@@ -22,13 +22,14 @@ function trackSR(track,getT,alive,onPhrase,onLive,onFail){
   const spawn=()=>{
     if(stopped)return;
     r=new SRC();r.lang='id-ID';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
-    const seen={},done={};let pend=null;
-    const commit=(t,t0)=>{t=String(t).trim();if(!t||t===last)return;last=t;onPhrase(t,t0,getT())};
+    const seen={},done={},arr={};let pend=null;
+    const commit=(t,t0,i)=>{t=String(t).trim();if(!t||t===last)return;last=t;onPhrase(t,t0,getT(),(arr[i]||[]).slice())};
     r.onresult=e=>{
       for(let i=e.resultIndex;i<e.results.length;i++){
         const res=e.results[i],t=res[0].transcript;if(!t.trim()||done[i])continue;
-        if(seen[i]===undefined)seen[i]=getT();
-        if(res.isFinal){done[i]=true;pend=null;commit(t,seen[i])}else{pend={t,t0:seen[i]};onLive(t)}
+        const now=getT();if(seen[i]===undefined){seen[i]=now;arr[i]=[]}
+        const n=t.trim().split(/\s+/).length;while(arr[i].length<n)arr[i].push(now);
+        if(res.isFinal){done[i]=true;pend=null;commit(t,seen[i],i)}else{pend={t,t0:seen[i],i};onLive(t)}
       }
     };
     r.onerror=e=>{
@@ -36,7 +37,7 @@ function trackSR(track,getT,alive,onPhrase,onLive,onFail){
         'language-not-supported':'Bahasa Indonesia belum didukung di perangkat ini.','audio-capture':'Jalur audio video tidak bisa dibaca.'}[e.error];
       if(m){stopped=true;onFail(m)}
     };
-    r.onend=()=>{if(pend){commit(pend.t,pend.t0);pend=null}if(!stopped&&alive())setTimeout(spawn,200)};
+    r.onend=()=>{if(pend){commit(pend.t,pend.t0,pend.i);pend=null}if(!stopped&&alive())setTimeout(spawn,200)};
     try{r.start(track)}catch(err){stopped=true;onFail('Browser ini belum bisa membaca suara video langsung.')}
   };
   spawn();
@@ -132,7 +133,7 @@ async function startSub(kind,o){
 }
 async function runA(){
   SBS.mode='A';openSb();sbMsg('Memutar video dan membaca suaranya langsung (tanpa mikrofon). Butuh internet.');
-  const onP=(t,t0,t1)=>{if(SBS.ph!=='run')return;SBS.phrases.push({text:capFirst(t),t0,t1});sbMsg(SBS.phrases.length+' kalimat terdeteksi…')};
+  const onP=(t,t0,t1,arr)=>{if(SBS.ph!=='run')return;SBS.phrases.push({text:capFirst(t),t0,t1,arr});sbMsg(SBS.phrases.length+' kalimat terdeteksi…')};
   const onL=t=>{if(SBS.ph==='run')sbLive('“'+t+'”')};
   const fail=m=>{if(SBS.ph==='run')sbFail(m+' Anda bisa mencoba model offline.',true)};
   try{
@@ -176,6 +177,29 @@ async function buildPCM(){
   }
   return{data:out,off:0};
 }
+function whisperSegments(out){
+  const ch=(out&&out.chunks)||[];
+  let list=ch.map(c=>{const ts=c.timestamp||[0,null],a=ts[0]||0;return{text:String(c.text||'').trim(),t0:a,t1:ts[1]!=null?ts[1]:a+3}});
+  if(!list.length&&out&&out.text)list=[{text:String(out.text).trim(),t0:0,t1:Math.max(3,total())}];
+  return list;
+}
+/* kata per kata dari Whisper dikelompokkan menjadi kalimat pendek, waktu tiap kata disimpan */
+function whisperWords(out){
+  const ch=(out&&out.chunks)||[];
+  const W=ch.map(c=>({w:String(c.text||'').trim(),t0:(c.timestamp&&c.timestamp[0])||0,t1:c.timestamp&&c.timestamp[1]})).filter(x=>x.w);
+  if(W.length<2)return null;
+  W.forEach((x,i)=>{if(x.t1==null||x.t1<x.t0)x.t1=W[i+1]?W[i+1].t0:x.t0+.4});
+  const inc=W.filter((x,i)=>i&&x.t0>=W[i-1].t0).length;
+  if(inc<(W.length-1)*.9||W[W.length-1].t0-W[0].t0<.5)return null;
+  const list=[];let g=[];
+  const flush=()=>{if(!g.length)return;list.push({text:g.map(x=>x.w).join(' '),t0:g[0].t0,t1:g[g.length-1].t1,wt:g.map(x=>({t0:x.t0,t1:x.t1}))});g=[]};
+  W.forEach(x=>{
+    if(g.length){const gap=x.t0-g[g.length-1].t1;if(gap>.7||g.length>=9||x.t1-g[0].t0>4.5)flush()}
+    g.push(x);
+    if(/[.!?]$/.test(x.w)||(/,$/.test(x.w)&&g.length>=5))flush();
+  });
+  flush();return list;
+}
 async function runB(){
   const k=curModel(),t0=Date.now();
   try{
@@ -187,12 +211,16 @@ async function runB(){
     if(SBS.ph!=='run')return;
     sbBar(.25);
     SBS.tick=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);sbMsg('Mengenali suara… '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'. Bisa beberapa kali lebih lama dari durasi video. Jangan tutup halaman ini.')},1000);
-    const m=await wcall({cmd:'run',audio:pcm.data,expect:'result'},[pcm.data.buffer]);
+    const keep=pcm.data.length<16000*1500?pcm.data.slice():null;
+    let m=await wcall({cmd:'run',audio:pcm.data,expect:'result'},[pcm.data.buffer]);
+    let list=m.words?whisperWords(m.out):null;
+    if(!list){
+      if(m.words&&keep)m=await wcall({cmd:'run',audio:keep,seg:true,expect:'result'},[keep.buffer]);
+      list=whisperSegments(m.out);
+    }
     clearInterval(SBS.tick);if(SBS.ph!=='run')return;
-    const ch=(m.out&&m.out.chunks)||[];
-    let list=ch.map(c=>({text:String(c.text||'').trim(),t0:(c.timestamp&&c.timestamp[0])||0,t1:(c.timestamp&&c.timestamp[1])||((c.timestamp&&c.timestamp[0])||0)+3}));
-    if(!list.length&&m.out&&m.out.text)list=[{text:String(m.out.text).trim(),t0:0,t1:Math.max(3,total())}];
-    SBS.phrases=list.filter(p=>/[A-Za-z0-9]/.test(p.text)).map(p=>({text:capFirst(p.text),t0:p.t0+pcm.off,t1:p.t1+pcm.off,exact:true}));
+    const off=pcm.off;
+    SBS.phrases=list.filter(p=>/[A-Za-z0-9]/.test(p.text)).map(p=>({text:capFirst(p.text),t0:p.t0+off,t1:p.t1+off,exact:true,wt:p.wt?p.wt.map(z=>({t0:z.t0+off,t1:z.t1+off})):null}));
     SBS.ph='done';sbDone();
   }catch(e){
     clearInterval(SBS.tick);console.error(e);
@@ -204,7 +232,7 @@ $('sb_stop').onclick=()=>{
   else{if(SBS.worker){SBS.worker.terminate();SBS.worker=null}sbFail('Dibatalkan.',false)}
 };
 $('sb_use').onclick=()=>{
-  const n=addSubsFromPhrases(SBS.phrases);closeSb();showTab('sub');toast(n+' subtitle ditambahkan. Koreksi lewat tombol Naskah.',3500);
+  const n=addSubsFromPhrases(SBS.phrases);closeSb();showTab('sub');if(n)setTimeout(openNsk,380);else toast('Tidak ada subtitle yang bisa dibuat dari hasil ini.',3000);
 };
 $('sb_drop').onclick=closeSb;$('sb_close').onclick=closeSb;
 $('sb_alt').onclick=()=>{const k=SBS.kind,o=SBS.vo;closeSb();setTimeout(()=>{SBS.kind=k;SBS.vo=o;startB()},300)};
@@ -263,13 +291,27 @@ function subTpl(){
 }
 const mkSub=(text,start,end,tpl)=>({t:'sub',text,start,end,...tpl,_w:0,_h:0,_act:false});
 const subsSorted=()=>layers.filter(L=>L.t==='sub').sort((a,b)=>a.start-b.start);
+function wordTimes(p,nw){
+  if(p.wt&&p.wt.length===nw)return p.wt.map(x=>({t0:x.t0,t1:x.t1}));
+  if(p.arr&&p.arr.length){
+    const A2=p.arr,o=[];
+    for(let k=0;k<nw;k++)o.push(Math.max(0,A2[Math.min(A2.length-1,Math.floor(k*A2.length/nw))]-.5));
+    for(let k=1;k<nw;k++)if(o[k]<o[k-1]+.12)o[k]=o[k-1]+.12;
+    const end=Math.max(o[nw-1]+.3,p.t1-.2);
+    return o.map((s,k)=>({t0:s,t1:k+1<nw?o[k+1]:end}));
+  }
+  return null;
+}
 function addSubsFromPhrases(ph){
   const tpl=subTpl(),T=total();let prev=0,first=null,n=0;
   ph.slice().sort((a,b)=>a.t0-b.t0).forEach(p=>{
-    const nw=p.text.split(/\s+/).filter(Boolean).length,cs=p.exact?0:.6,ce=p.exact?0:.2;
-    const s=Math.max(0,p.t0-cs,prev);let e=Math.max(p.t1-ce,s+Math.max(.8,nw*.28));
-    e=Math.min(e,T);if(e-s<.4)return;
-    const L=mkSub(p.text,s,e,tpl);layers.push(L);if(!first)first=L;prev=e;n++;
+    const nw=p.text.split(/\s+/).filter(Boolean).length;if(!nw)return;
+    let wt=wordTimes(p,nw),s,e;
+    if(wt){const d=Math.max(0,prev-wt[0].t0);if(d>0)wt=wt.map(z=>({t0:z.t0+d,t1:z.t1+d}));s=wt[0].t0;e=Math.min(wt[nw-1].t1,T);if(e-s<.4)wt=null}
+    if(!wt){const cs=p.exact?0:.6,ce=p.exact?0:.2;s=Math.max(0,p.t0-cs,prev);e=Math.min(Math.max(p.t1-ce,s+Math.max(.8,nw*.28)),T)}
+    if(e-s<.4)return;
+    const L=mkSub(p.text,s,e,tpl);if(wt)L.wt=wt;
+    layers.push(L);if(!first)first=L;prev=e;n++;
   });
   if(first){loadF(first);renderTL(true);renderSL();select(first);checkpoint()}
   return n;
@@ -283,28 +325,80 @@ function splitScript(t){
   return out;
 }
 
-/* ---------- kotak naskah: koreksi atau tempel naskah ---------- */
-const hideNsk=()=>{$('nsk').hidden=true};
+/* ---------- daftar keterangan: waktu ucap, edit teks, pratinjau, hapus kata pengisi ---------- */
+const mmss=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
+const FILLER=/\b(eh|ehm|em|emm|hm|hmm|mm|uh|um|ee|eee|aa|aaa|anu)\b/gi;
+const NK={rows:[],tick:0,paste:false,cur:null};
+const words_=t=>String(t).split(/\s+/).filter(Boolean);
+function hideNsk(){clearInterval(NK.tick);if(playing)pause();$('nsk').hidden=true}
+function renderNskList(){
+  const box=$('nsk_list');box.innerHTML='';NK.rows=[];NK.cur=null;
+  const ex=subsSorted();
+  if(!ex.length){box.innerHTML='<p class="hint" style="padding:8px">Belum ada subtitle. Gunakan Dari suara video, atau tekan Tempel naskah.</p>';return}
+  ex.forEach(L=>{
+    const row=document.createElement('div');row.className='nr';
+    const b=document.createElement('button');b.className='np';b.textContent='▶ '+mmss(L.start);
+    b.onclick=()=>{if(playing)pause();seekT(L.start+.01);play()};
+    const inp=document.createElement('input');inp.className='nt';inp.value=L.text.replace(/\s*\n\s*/g,' ');
+    const st=document.createElement('button');st.className='ns';st.textContent='⌖';st.title='Setel waktu mulai ke posisi garis tengah';
+    st.onclick=()=>{const d=Tnow()-L.start;L.start+=d;L.end+=d;if(L.wt)L.wt=L.wt.map(z=>({t0:z.t0+d,t1:z.t1+d}));b.textContent='▶ '+mmss(L.start);req()};
+    row.appendChild(b);row.appendChild(inp);row.appendChild(st);box.appendChild(row);NK.rows.push({L,row,inp});
+  });
+}
+function nskTick(){
+  const T=Tnow();let on=null;
+  NK.rows.forEach(r=>{const a=T>=r.L.start&&T<r.L.end;r.row.classList.toggle('on',a);if(a)on=r});
+  if(on&&on!==NK.cur){NK.cur=on;on.row.scrollIntoView({block:'nearest',behavior:'smooth'})}
+}
 function openNsk(){
   if(mode!=='video')return;
-  $('nsk_t').value=subsSorted().map(L=>L.text.replace(/\s*\n\s*/g,' ')).join('\n');
-  $('nsk').hidden=false;ovOpen(hideNsk);setTimeout(()=>$('nsk_t').focus(),60);
+  NK.paste=false;$('nsk_t').hidden=true;$('nsk_list').hidden=false;$('nsk_paste').textContent='📋 Tempel naskah';
+  renderNskList();$('nsk').hidden=false;ovOpen(hideNsk);clearInterval(NK.tick);NK.tick=setInterval(nskTick,200);req();
+}
+function keepWT(L,newText){
+  if(!L.wt)return;
+  const ow=words_(L.text),nw=words_(newText);
+  if(ow.length===nw.length)return;
+  const kept=[];let j=0;
+  for(let i=0;i<ow.length&&j<nw.length;i++){if(ow[i].toLowerCase()===nw[j].toLowerCase()){kept.push(L.wt[i]);j++}}
+  if(nw.length&&j===nw.length&&kept.length===nw.length){L.wt=kept;L.start=kept[0].t0;L.end=Math.max(L.start+.4,kept[kept.length-1].t1)}else delete L.wt;
 }
 function applyNsk(){
-  const lines=splitScript($('nsk_t').value),ex=subsSorted();
-  hideNsk();ovClose(hideNsk);
-  if(!lines.length&&!ex.length)return;
-  if(lines.length===ex.length)ex.forEach((L,i)=>{L.text=lines[i]});
-  else{
-    const tpl=subTpl();let s0=ex.length?Math.min(...ex.map(L=>L.start)):Tnow(),e0=ex.length?Math.max(...ex.map(L=>L.end)):total();
-    if(e0-s0<1){s0=0;e0=Math.max(total(),1)}
-    layers=layers.filter(L=>L.t!=='sub');sel=null;
-    const wts=lines.map(l=>l.length+2),tot=wts.reduce((a,b)=>a+b,0)||1;let t=s0;
-    lines.forEach((l,i)=>{const d=(e0-s0)*wts[i]/tot;layers.push(mkSub(l,t,t+d,tpl));t+=d});
+  if(NK.paste){
+    const lines=splitScript($('nsk_t').value),ex=subsSorted();
+    hideNsk();ovClose(hideNsk);
+    if(!lines.length&&!ex.length)return;
+    if(lines.length===ex.length)ex.forEach((L,i)=>{if(L.text!==lines[i]){keepWT(L,lines[i]);L.text=lines[i]}});
+    else{
+      const tpl=subTpl();let s0=ex.length?Math.min(...ex.map(L=>L.start)):Tnow(),e0=ex.length?Math.max(...ex.map(L=>L.end)):total();
+      if(e0-s0<1){s0=0;e0=Math.max(total(),1)}
+      layers=layers.filter(L=>L.t!=='sub');sel=null;
+      const wts=lines.map(l=>l.length+2),tot=wts.reduce((a,b)=>a+b,0)||1;let t=s0;
+      lines.forEach((l,i)=>{const d=(e0-s0)*wts[i]/tot;layers.push(mkSub(l,t,t+d,tpl));t+=d});
+    }
+    const f=subsSorted()[0];if(f)loadF(f);
+    renderTL(true);renderSL();select(f||null);checkpoint();toast(lines.length+' subtitle diterapkan',2500);return;
   }
-  const f=subsSorted()[0];if(f)loadF(f);
-  renderTL(true);renderSL();select(f||null);checkpoint();toast(lines.length+' subtitle diterapkan',2500);
+  const del=new Set();
+  NK.rows.forEach(r=>{
+    const t=r.inp.value.trim().replace(/\s+/g,' ');
+    if(!t){del.add(r.L);return}
+    if(t!==r.L.text.replace(/\s+/g,' ').trim()){keepWT(r.L,t);r.L.text=t}
+  });
+  hideNsk();ovClose(hideNsk);
+  if(del.size){layers=layers.filter(L=>!del.has(L));if(sel&&del.has(sel))sel=null}
+  renderTL(true);renderSL();updUI();req();checkpoint();toast('Keterangan disimpan',2000);
 }
 $('asub_txt').onclick=openNsk;
 $('nsk_n').onclick=()=>{hideNsk();ovClose(hideNsk)};
 $('nsk_y').onclick=applyNsk;
+$('nsk_paste').onclick=()=>{
+  NK.paste=!NK.paste;
+  if(NK.paste){if(playing)pause();$('nsk_t').value=NK.rows.map(r=>r.inp.value).join('\n');$('nsk_t').hidden=false;$('nsk_list').hidden=true;$('nsk_paste').textContent='↩ Kembali ke daftar'}
+  else{renderNskList();$('nsk_t').hidden=true;$('nsk_list').hidden=false;$('nsk_paste').textContent='📋 Tempel naskah'}
+};
+$('nsk_fill').onclick=()=>{
+  if(NK.paste){$('nsk_t').value=$('nsk_t').value.replace(FILLER,' ').replace(/[ \t]{2,}/g,' ').replace(/ *\n */g,'\n');return}
+  NK.rows.forEach(r=>{r.inp.value=r.inp.value.replace(FILLER,' ').replace(/\s{2,}/g,' ').trim()});
+  toast('Kata pengisi dihapus dari daftar. Tekan Terapkan untuk menyimpan.',2500);
+};

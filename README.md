@@ -72,6 +72,8 @@ Aplikasi membaca suara dari video langsung, bukan lewat mikrofon.
 - **Cara 1 (tanpa unduhan):** Chrome yang mendukung membaca jalur audio langsung. Video diputar dan dibaca bersamaan, jadi prosesnya sepanjang durasi video. Butuh internet. Belum semua browser HP mendukung.
 - **Cara 2 (model offline):** kalau cara 1 tidak tersedia atau gagal, aplikasi menawarkan model suara. Sebelum mengunduh, aplikasi menampilkan perkiraan ukuran (sekitar 40, 80, atau 250 MB), ruang kosong, dan pilihan **Unduh sekarang** atau **Nanti saja**. Pilihan itu bisa dilanjutkan kapan saja lewat tombol **Model offline** di tab Sub. Setelah diunduh, model dipakai tanpa internet. Di HP, prosesnya bisa beberapa kali lebih lama dari durasi video.
 - Hasil muncul di jendela dengan tombol **Pakai** atau **Buang**. Setelah dipakai, koreksi lewat tombol **Naskah** (satu baris satu subtitle, atau tempel naskah panjang lalu Terapkan).
+- **Edit keterangan:** tombol **Naskah** (dan otomatis setelah **Pakai**) membuka daftar seperti di CapCut: tiap baris punya waktu ucap (▶ untuk memutar dari baris itu, ⌖ untuk menyetel waktu mulai ke posisi garis tengah), teks bisa diedit, ada pratinjau kecil dengan sorotan kata, dan tombol **Hapus kata pengisi** (eh, hmm, anu, dan sejenisnya).
+- **Sorotan kata mengikuti waktu ucap:** model offline mencatat waktu tiap kata. Cara 1 mencatat saat tiap kata muncul. Kalau kata tidak punya waktu sendiri, sorotan dibagi menurut panjang kata dalam satu kalimat.
 - Semua pengaturan subtitle tetap ada: 1/2/3 baris, sorotan kata, font, warna, rata teks.
 - Pilihan mendengarkan lewat mikrofon sudah dihapus.
 

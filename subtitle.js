@@ -8,8 +8,10 @@ function drawSub(c,L,w,h,T){
   const maxW=w*.86,sp=c.measureText(' ').width,ww=words.map(x=>c.measureText(x).width),lines=[];let ln=[],cw=0;
   words.forEach((x,i)=>{const add=(ln.length?sp:0)+ww[i];if(ln.length&&cw+add>maxW){lines.push(ln);ln=[];cw=0}cw+=(ln.length?sp:0)+ww[i];ln.push(i)});
   if(ln.length)lines.push(ln);
-  const wt=words.map(x=>x.length+2),tot=wt.reduce((a,b)=>a+b,0),f=(T-L.start)/dur*tot;
-  let acc=0,wi=0;for(let i=0;i<words.length;i++){acc+=wt[i];wi=i;if(f<acc)break}
+  const WT=(L.wt&&L.wt.length===words.length)?L.wt:null;let wi=0;
+  if(WT){for(let i=0;i<words.length;i++){if(T>=WT[i].t0)wi=i;else break}}
+  else{const wt=words.map(x=>x.length+2),tot=wt.reduce((a,b)=>a+b,0),f=(T-L.start)/dur*tot;
+    let acc=0;for(let i=0;i<words.length;i++){acc+=wt[i];wi=i;if(f<acc)break}}
   const li=lines.findIndex(l=>l.includes(wi)),pg=Math.floor(li/L.n),pl=lines.slice(pg*L.n,pg*L.n+L.n);
   const lw=pl.map(l=>l.reduce((a,i,k)=>a+ww[i]+(k?sp:0),0)),bw=Math.max(...lw),lh=px*1.25;
   L._w=Math.max(bw,px);L._h=pl.length*lh;

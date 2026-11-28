@@ -13,8 +13,11 @@ self.onmessage=async e=>{
       }
       post({type:'ready'});
     }else if(m.cmd==='run'){
-      const out=await asr(m.audio,{language:'indonesian',task:'transcribe',return_timestamps:true,chunk_length_s:29,stride_length_s:5});
-      post({type:'result',out});
+      const base={language:'indonesian',task:'transcribe',chunk_length_s:29,stride_length_s:5};
+      let out=null,words=false;
+      if(!m.seg){try{out=await asr(m.audio,{...base,return_timestamps:'word'});words=true}catch(e){out=null}}
+      if(!out)out=await asr(m.audio,{...base,return_timestamps:true});
+      post({type:'result',out,words});
     }
   }catch(err){post({type:'error',msg:String((err&&err.message)||err)})}
 };

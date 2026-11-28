@@ -189,7 +189,13 @@
   <p class="hint" id="mdl_st"></p><div class="lv" id="mdl_pw" hidden><i id="mdl_bar"></i></div>
   <div class="row"><button id="mdl_later">Nanti saja</button><button id="mdl_go" class="pri">Unduh sekarang</button></div>
   <div class="row" id="mdl_r2" hidden><button id="mdl_del" style="flex:1">Hapus model dari perangkat</button></div></div></div>
-<div id="nsk" hidden><div class="box"><p>Naskah subtitle</p><textarea id="nsk_t" rows="9" placeholder="Satu baris = satu subtitle. Tempel naskah panjang di sini lalu tekan Terapkan, waktu dibagi otomatis."></textarea><div class="row"><button id="nsk_n">Batal</button><button id="nsk_y" class="pri">Terapkan</button></div></div></div>
+<div id="nsk" hidden><div class="box nskb">
+  <div class="nh"><b>Edit keterangan</b><button id="nsk_y" class="pri">✓ Terapkan</button></div>
+  <canvas id="nsk_pv"></canvas>
+  <div id="nsk_list"></div>
+  <textarea id="nsk_t" rows="8" hidden placeholder="Tempel naskah di sini. Satu baris = satu subtitle. Waktu dibagi otomatis."></textarea>
+  <div class="row"><button id="nsk_paste">📋 Tempel naskah</button><button id="nsk_fill">🧹 Hapus kata pengisi</button><button id="nsk_n">Batal</button></div>
+</div></div>
 <div id="toast" hidden></div>
 <div id="cf" hidden><div class="box"><p id="cft"></p><div class="row"><button id="cfn">Batal</button><button id="cfy" class="pri">Keluar</button></div></div></div>
 <div id="lock" hidden><div>Sedang menyimpan video...</div><div>Jangan tutup halaman atau matikan layar.</div><button id="lockx">Batalkan</button></div>

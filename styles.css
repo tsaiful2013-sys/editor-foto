@@ -163,3 +163,13 @@ input[type=color].dot{background:none}
 #mdl .opt small{color:var(--mut)}
 #mdl .lv{height:6px;border-radius:4px;background:var(--bd);overflow:hidden;margin:6px 0}#mdl .lv i{display:block;height:100%;width:0;background:#5b9bff;transition:width .3s}
 #mdl .row{margin:8px 0 0}#mdl .row button{flex:1;padding:10px}
+#nsk .nskb{width:min(480px,96%);max-height:94vh;display:flex;flex-direction:column;padding:10px 12px}
+#nsk .nh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#nsk .nh b{font-size:1rem}
+#nsk_pv{align-self:center;height:22vh;max-width:100%;background:#000;border-radius:8px}
+#nsk_list{flex:1;min-height:80px;overflow-y:auto;margin:8px 0}
+#nsk .nr{display:flex;gap:6px;align-items:center;padding:4px 2px;border-bottom:1px solid var(--bd)}
+#nsk .nr.on{background:rgba(91,155,255,.18);border-radius:8px}
+#nsk .np{flex:none;min-width:74px;padding:6px 6px;font-variant-numeric:tabular-nums}
+#nsk .ns{flex:none;padding:6px 8px}
+#nsk .nt{flex:1;min-width:0;padding:7px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font:inherit;font-size:.9rem}
+#nsk .nskb .row{margin:4px 0 0;flex-wrap:nowrap}#nsk .nskb .row button{flex:1;padding:9px 4px;font-size:.72rem}
