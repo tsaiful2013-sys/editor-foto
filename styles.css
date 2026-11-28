@@ -173,3 +173,9 @@ input[type=color].dot{background:none}
 #nsk .ns{flex:none;padding:6px 8px}
 #nsk .nt{flex:1;min-width:0;padding:7px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font:inherit;font-size:.9rem}
 #nsk .nskb .row{margin:4px 0 0;flex-wrap:nowrap}#nsk .nskb .row button{flex:1;padding:9px 4px;font-size:.72rem}
+.nudge{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-bottom:5px}
+.stp{display:flex;align-items:center;gap:3px;font-size:.68rem;color:var(--mut)}
+.stp button{padding:4px 0;min-width:30px;font-size:1rem;line-height:1.1;touch-action:manipulation}
+.stp input{width:46px;padding:4px 2px;text-align:center;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font:inherit;font-size:.8rem;-moz-appearance:textfield}
+.stp input::-webkit-outer-spin-button,.stp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stp #p_modet{margin:0 4px 0 2px;color:var(--ac);font-weight:700}
