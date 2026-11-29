@@ -47,7 +47,7 @@ function draw(){
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;fit()}
   const c=cv.getContext('2d');
   c.fillStyle='#000';c.fillRect(0,0,W,H);
-  if(mode==='foto')c.drawImage(showOrig?img:proc,0,0,W,H);
+  if(mode==='foto'){const bs=showOrig?img:proc;c.save();c.translate(W/2+ptf.x*W,H/2+ptf.y*H);c.rotate(ptf.r);c.scale(ptf.s,ptf.s);c.drawImage(bs,-W/2,-H/2,W,H);c.restore()}
   else if(v){
     let src=v,sw=v.videoWidth,sh=v.videoHeight;
     if(!showOrig&&fxOn()){const g=glFrame(v);if(g){src=g;sw=g.width;sh=g.height}}
@@ -90,15 +90,15 @@ cv.addEventListener('pointerdown',e=>{
   cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(ptrs.size===1){const L=hit(pos(e)),was=sel===L&&!!L;select(L);
     tap={t:Date.now(),x:e.clientX,y:e.clientY,L,was,moved:false};
-    drag=L?{L,sx:e.clientX,sy:e.clientY,lx:L.x,ly:L.y,ix:L.ix||0,iy:L.iy||0}:(mode==='video'&&clips.length?{base:true,sx:e.clientX,sy:e.clientY,t0:{...(tfAt(clips[cur],vid(cur).currentTime)||TF0())}}:null)}
-  else if(ptrs.size===2&&!sel&&mode==='video'&&clips.length){const[a,b]=[...ptrs.values()];pinch={base:true,d0:Math.hypot(b.x-a.x,b.y-a.y)||1,a0:Math.atan2(b.y-a.y,b.x-a.x),t0:{...(tfAt(clips[cur],vid(cur).currentTime)||TF0())}};tap=null;drag=null}
+    drag=L?{L,sx:e.clientX,sy:e.clientY,lx:L.x,ly:L.y,ix:L.ix||0,iy:L.iy||0}:(mode==='video'&&clips.length?{base:true,sx:e.clientX,sy:e.clientY,t0:{...(tfAt(clips[cur],vid(cur).currentTime)||TF0())}}:mode==='foto'?{base:true,sx:e.clientX,sy:e.clientY,t0:{...ptf}}:null)}
+  else if(ptrs.size===2&&!sel&&((mode==='video'&&clips.length)||mode==='foto')){const[a,b]=[...ptrs.values()];pinch={base:true,d0:Math.hypot(b.x-a.x,b.y-a.y)||1,a0:Math.atan2(b.y-a.y,b.x-a.x),t0:{...(mode==='foto'?ptf:(tfAt(clips[cur],vid(cur).currentTime)||TF0()))}};tap=null;drag=null}
   else if(ptrs.size===2&&sel){const[a,b]=[...ptrs.values()];
     pinch={L:sel,d0:Math.hypot(b.x-a.x,b.y-a.y)||1,a0:Math.atan2(b.y-a.y,b.x-a.x),s0:isIn(sel)?sel.iz:sel.t!=='img'?sel.size:sel.wf,r0:sel.rot};tap=null;drag=null}
 });
 cv.addEventListener('pointermove',e=>{
   if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pinch&&ptrs.size>=2){const[a,b]=[...ptrs.values()],d=Math.hypot(b.x-a.x,b.y-a.y),an=Math.atan2(b.y-a.y,b.x-a.x),L=pinch.L,s=pinch.s0*d/pinch.d0;
-    if(pinch.base){const r0=pinch.t0.r+(an-pinch.a0),mm=((r0+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;setTf({s:pinch.t0.s*d/pinch.d0,r:Math.abs(mm)<.06?0:r0});req();return}
+    if(pinch.base){const r0=pinch.t0.r+(an-pinch.a0),mm=((r0+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;setBase({s:pinch.t0.s*d/pinch.d0,r:Math.abs(mm)<.06?0:r0});req();return}
     if(isIn(L))L.iz=clamp(s,1,5);
     else{if(L.t!=='img')L.size=clamp(s,.015,.6);else L.wf=clamp(s,.04,1.5);
       const r=pinch.r0+(an-pinch.a0),m=((r+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;L.rot=Math.abs(m)<.06?0:r}
@@ -106,7 +106,7 @@ cv.addEventListener('pointermove',e=>{
   else if(drag&&ptrs.size===1){
     if(tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>6)tap.moved=true;
     const dx=(e.clientX-drag.sx)/ds,dy=(e.clientY-drag.sy)/ds,L=drag.L;
-    if(drag.base){if(tap&&tap.moved){setTf({x:drag.t0.x+dx/W,y:drag.t0.y+dy/H});req()}return}
+    if(drag.base){if(tap&&tap.moved){setBase({x:drag.t0.x+dx/W,y:drag.t0.y+dy/H});req()}return}
     if(isIn(L)){const cs=Math.cos(L.rot),sn=Math.sin(L.rot),pw=L.wf*W,ph=pw/arOf(L),rx=dx*cs+dy*sn,ry=-dx*sn+dy*cs;
       L.ix=clamp(drag.ix+rx/pw,-(L._mx||0),L._mx||0);L.iy=clamp(drag.iy+ry/ph,-(L._my||0),L._my||0)}
     else{L.x=drag.lx+dx/W;L.y=drag.ly+dy/H;snap(L)}

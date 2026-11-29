@@ -27,7 +27,8 @@ Lalu buka http://localhost:8000
 | styles.css | seluruh tampilan |
 | core.js | variabel dasar, tombol Back, konfirmasi keluar, mulai dan reset proyek |
 | foto.js | muat foto, penajaman foto cadangan (CPU) |
-| gl.js | penajaman real time (WebGL) untuk foto dan video |
+| gl.js | pengolah warna real time (WebGL) untuk foto dan video: shader, kurva, filter |
+| kurva.js | editor kurva warna, kelompok pengaturan Perbaiki, filter siap pakai, posisi foto utama |
 | media.js | audio, muat video, pemutaran |
 | timeline.js | garis waktu video: klip, potong, hapus, geser, zoom |
 | suara.js | pita suara voice over: belah, 3 lapis, geser, volume |
@@ -63,6 +64,26 @@ Tekan lama (sekitar 0,3 detik) di ujung kiri atau kanan pita video atau pita sua
 - **Pita suara**: sama, tekan lama di ujung kiri atau kanan, lalu geser. Isi suara tetap di tempatnya, hanya panjangnya yang berubah.
 - Beda dengan memindah pita: tekan lama di **bagian tengah** pita lalu geser. Ujung yang aktif ditandai warna kuning.
 - Kode: `timeline.js` (pita video) dan `subtitle.js` (pita suara).
+
+## Pengaturan warna lengkap (foto dan video)
+
+Tab **Perbaiki** dibagi lima kelompok:
+- **Dasar:** ketajaman, kurangi noise, kecerahan, kontras, cahaya terang (highlight), bayangan.
+- **Warna:** saturasi, vibrance, hangat (warm), tint, hue, hitam putih.
+- **Efek:** pudar (matte), vinyet, butiran (grain).
+- **Kurva:** kurva warna seperti di aplikasi edit foto. Pilih Semua, Merah, Hijau, atau Biru. Ketuk kurva untuk menambah titik, seret untuk mengubah, ketuk dua kali titik untuk menghapus. Ada pilihan cepat Lurus, Kontras S, Matte, Cerah, Gelap.
+- **Filter:** Normal, Cerah, Hangat, Dingin, Dramatis, Vintage, Hitam putih, Noir, Matte, Sinematik, Pastel. Filter mengatur ulang tampilan warna, tetapi ketajaman dan noise tidak diubah.
+- Semua pengaturan berjalan di GPU (real time), ikut tersimpan di proyek, dan bisa di-undo. Proyek lama tetap terbuka dengan pengaturan baru bernilai netral.
+- Tombol **Otomatis** memakai pengaturan awal dasar dan mengembalikan pengaturan baru ke netral.
+- Perangkat tanpa WebGL memakai cara cadangan yang hanya mendukung pengaturan dasar.
+
+## Foto utama bisa dicubit
+
+Di editor foto, saat tidak ada teks atau foto kecil yang dipilih: seret satu jari untuk menggeser foto utama, cubit dua jari untuk memperbesar, memperkecil, dan memutar. Tombol **↺ Posisi foto** di tab Perbaiki mengembalikan ke posisi awal. Posisi ikut tersimpan dan bisa di-undo. (Di editor video, cubit video utama sudah ada sebelumnya, lengkap dengan keyframe.)
+
+## Font
+
+Sekarang ada 40 pilihan font: serif elegan tegak dan miring, tulisan tangan (script), serta huruf tebal modern. Font dimuat dari Google Fonts, jadi butuh internet saat pertama dipakai.
 
 ## Subtitle otomatis (bahasa Indonesia, tanpa mikrofon)
 

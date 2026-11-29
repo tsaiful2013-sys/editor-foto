@@ -179,3 +179,5 @@ input[type=color].dot{background:none}
 .stp input{width:46px;padding:4px 2px;text-align:center;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font:inherit;font-size:.8rem;-moz-appearance:textfield}
 .stp input::-webkit-outer-spin-button,.stp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .stp #p_modet{margin:0 4px 0 2px;color:var(--ac);font-weight:700}
+.chips.wrap{flex-wrap:wrap;overflow:visible}
+#crv_cv{display:block;width:150px;height:150px;margin:4px auto;border-radius:8px;background:var(--bg);border:1px solid var(--bd);touch-action:none}

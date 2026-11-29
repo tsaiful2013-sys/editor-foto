@@ -42,7 +42,7 @@ function process(){
     busy=false;if(pend){pend=false;process()}
   },30);
 }
-['sharp','den','br','ct','sat'].forEach(id=>{const el=$(id),b=el.parentNode.querySelector('b');b.textContent=el.value;
+['sharp','den','br','ct','sat','hi','sd','vb','wm','tn','hu','bw','fd','vg','gr'].forEach(id=>{const el=$(id),b=el.parentNode.querySelector('b');b.textContent=el.value;
   el.addEventListener('input',()=>{b.textContent=el.value;if(mode==='video')req();else photoChanged(true)});
   el.addEventListener('change',()=>{if(mode==='foto')photoChanged(false)})});
 $('up').addEventListener('change',()=>{if(!img||mode!=='foto')return;setPhotoSize();proc=null;photoChanged(false)});
