@@ -82,6 +82,7 @@
         <div id="sctl" hidden>
           <textarea id="s_text" rows="2" placeholder="Ketik teks subtitle. Kata disorot satu per satu mengikuti waktu."></textarea>
           <div class="row" id="nrow"><button data-n="1">1 baris</button><button data-n="2">2 baris</button><button data-n="3">3 baris</button></div>
+          <div class="row"><button id="s_bd" style="font-weight:900;min-width:46px">B</button><button id="s_iy" style="font-style:italic;font-family:serif;min-width:46px">I</button></div>
           <div class="row" id="sal"><button data-al="left">Rata kiri</button><button data-al="center">Tengah</button><button data-al="right">Rata kanan</button></div>
           <div class="chips" id="fchips2"></div>
           <div class="sr"><span>Huruf</span><div class="sw" id="sw_sfill"></div></div>
@@ -99,7 +100,7 @@
       <div id="tab_fix">
         <div class="row"><button id="auto" class="pri">Otomatis</button><button id="orig">Tahan: lihat asli</button>
           <select id="up"><option value="1">Resolusi asli</option><option value="2" selected>Resolusi 2x</option><option value="3">Resolusi 3x</option></select></div>
-        <div class="chips" id="fxg"><button class="chip on" data-g="dasar">Dasar</button><button class="chip" data-g="warna">Warna</button><button class="chip" data-g="efek">Efek</button><button class="chip" data-g="kurva">Kurva</button><button class="chip" data-g="filter">Filter</button><button class="chip" id="ph_reset" hidden>↺ Posisi foto</button></div>
+        <div class="chips" id="fxg"><button class="chip on" data-g="dasar">Dasar</button><button class="chip" data-g="warna">Warna</button><button class="chip" data-g="efek">Efek</button><button class="chip" data-g="kurva">Kurva</button><button class="chip" data-g="filter">Filter</button><button class="chip" data-g="latar">Latar</button><button class="chip" id="bcrop">✂ Crop</button><button class="chip" id="ph_reset" hidden>↺ Posisi foto</button></div>
         <div class="g2" id="g_dasar">
           <div class="s"><label>Ketajaman<b></b></label><input id="sharp" type="range" min="0" max="100" value="60"></div>
           <div class="s"><label>Kurangi noise<b></b></label><input id="den" type="range" min="0" max="100" value="25"></div>
@@ -128,6 +129,15 @@
           <p class="hint">Ketuk kurva untuk menambah titik, seret untuk mengubah, ketuk dua kali titik untuk menghapus.</p>
         </div>
         <div class="chips wrap" id="g_filter" hidden></div>
+        <div id="g_latar" hidden>
+          <div class="chips" id="bg_mode"><button class="chip on" data-bm="solid">Warna</button><button class="chip" data-bm="blur">Blur dari foto/video</button><button class="chip" data-bm="grad">Gradasi</button></div>
+          <div class="sr" id="bg_r1"><span>Warna 1</span><div class="sw" id="sw_bg1"></div></div>
+          <div class="sr" id="bg_r2" hidden><span>Warna 2</span><div class="sw" id="sw_bg2"></div></div>
+          <div class="g2">
+            <div class="s" id="bg_blurw" hidden><label>Kekuatan blur<b id="bg_blur_v"></b></label><input id="bg_blur" type="range" min="1" max="100" value="60"></div>
+            <div class="s" id="bg_angw" hidden><label>Arah gradasi<b id="bg_ang_v"></b></label><input id="bg_ang" type="range" min="0" max="360" value="180"></div>
+          </div>
+        </div>
         <p class="hint" id="hfoto"></p>
         <p class="hint" id="hvid" hidden></p>
       </div>
@@ -138,6 +148,7 @@
         <p class="hint" id="thint"></p>
         <div id="tctl" hidden>
           <div class="chips" id="fchips"></div>
+          <div class="row"><button id="t_bd" style="font-weight:900;min-width:46px">B</button><button id="t_iy" style="font-style:italic;font-family:serif;min-width:46px">I</button></div>
           <div class="row" id="alrow"><button data-al="left">Rata kiri</button><button data-al="center">Tengah</button><button data-al="right">Rata kanan</button></div>
           <div class="sr"><span>Huruf</span><div class="sw" id="sw_fill"></div></div>
           <div class="sr"><span>Tepi</span><div class="sw" id="sw_str"></div></div>
@@ -151,7 +162,7 @@
       <div id="tab_pic" hidden>
         <div class="row"><label class="btn pri pick">+ Foto<input id="fadd" type="file" accept="image/*" multiple></label><label class="btn pick" id="ovlbl" hidden>+ Video<input id="ovadd" type="file" accept="video/*" multiple></label>
           <select id="gridsel"><option value="0">Grid mati</option><option value="3">Grid 3x3</option><option value="4">Grid 4x4</option><option value="6">Grid 6x6</option></select>
-          <span id="pbtn" class="row" style="margin:0" hidden><button id="m_fr" class="on">Geser bingkai</button><button id="m_in">Atur isi foto</button><button id="p_sh">Bayangan</button><button id="p_front">Depan</button><button id="p_del">Hapus</button></span></div>
+          <span id="pbtn" class="row" style="margin:0" hidden><button id="m_fr" class="on">Geser bingkai</button><button id="m_in">Atur isi foto</button><button id="p_sh">Bayangan</button><button id="p_front">Depan</button><button id="p_crop">✂ Crop</button><button id="p_del">Hapus</button></span></div>
         <p class="hint" id="phint"></p>
         <div id="pctl" hidden>
           <div class="chips" id="schips"></div>
@@ -225,6 +236,12 @@
   <textarea id="nsk_t" rows="8" hidden placeholder="Tempel naskah di sini. Satu baris = satu subtitle. Waktu dibagi otomatis."></textarea>
   <div class="row"><button id="nsk_paste">📋 Tempel naskah</button><button id="nsk_fill">🧹 Hapus kata pengisi</button><button id="nsk_n">Batal</button></div>
 </div></div>
+<div id="crp" hidden><div class="box crpb">
+  <div class="nh"><b id="crp_t">Crop</b><button id="crp_y" class="pri">✓ Terapkan</button></div>
+  <div class="chips" id="crp_ar"><button class="chip on" data-r="0">Bebas</button><button class="chip" data-r="1">1:1</button><button class="chip" data-r="1.3333">4:3</button><button class="chip" data-r="0.75">3:4</button><button class="chip" data-r="1.7778">16:9</button><button class="chip" data-r="0.5625">9:16</button></div>
+  <canvas id="crp_cv"></canvas>
+  <div class="row"><button id="crp_rs">Reset crop</button><button id="crp_n">Batal</button></div>
+</div></div>
 <div id="toast" hidden></div>
 <div id="cf" hidden><div class="box"><p id="cft"></p><div class="row"><button id="cfn">Batal</button><button id="cfy" class="pri">Keluar</button></div></div></div>
 <div id="lock" hidden><div>Sedang menyimpan video...</div><div>Jangan tutup halaman atau matikan layar.</div><button id="lockx">Batalkan</button></div>
@@ -240,6 +257,8 @@
 <script src="subtitle.js"></script>
 <script src="kanvas.js"></script>
 <script src="panel.js"></script>
+<script src="latar.js"></script>
+<script src="crop.js"></script>
 <script src="hasil.js"></script>
 <script src="menu-awal.js"></script>
 <script src="keyframe.js"></script>

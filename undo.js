@@ -1,6 +1,6 @@
 /* --- urungkan dan ulangi --- */
 const FXK=['up','sharp','den','br','ct','sat','hi','sd','vb','wm','tn','hu','bw','fd','vg','gr'];
-const fxVals=()=>{const o={};FXK.forEach(k=>o[k]=+$(k).value);o.crv=crvGet();o.ptf={...ptf};return o};
+const fxVals=()=>{const o={};FXK.forEach(k=>o[k]=+$(k).value);o.crv=crvGet();o.ptf={...ptf};o.bgs={...bgs};o.pcrop={...pcrop};return o};
 function lightObj(o,skip){const r={};for(const k in o){if(k[0]==='_'||skip.indexOf(k)>=0)continue;r[k]=o[k]}return r}
 function serState(){
   return{fx:fxVals(),grid:gridN,ratio:$('ratio').value,fit:fitMode,

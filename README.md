@@ -28,6 +28,8 @@ Lalu buka http://localhost:8000
 | core.js | variabel dasar, tombol Back, konfirmasi keluar, mulai dan reset proyek |
 | foto.js | muat foto, penajaman foto cadangan (CPU) |
 | gl.js | pengolah warna real time (WebGL) untuk foto dan video: shader, kurva, filter |
+| latar.js | latar belakang foto/video (blur, warna, gradasi) dan tombol tebal/miring huruf |
+| crop.js | crop foto utama, klip video utama, serta foto/video tambahan |
 | kurva.js | editor kurva warna, kelompok pengaturan Perbaiki, filter siap pakai, posisi foto utama |
 | media.js | audio, muat video, pemutaran |
 | timeline.js | garis waktu video: klip, potong, hapus, geser, zoom |
@@ -76,6 +78,20 @@ Tab **Perbaiki** dibagi lima kelompok:
 - Semua pengaturan berjalan di GPU (real time), ikut tersimpan di proyek, dan bisa di-undo. Proyek lama tetap terbuka dengan pengaturan baru bernilai netral.
 - Tombol **Otomatis** memakai pengaturan awal dasar dan mengembalikan pengaturan baru ke netral.
 - Perangkat tanpa WebGL memakai cara cadangan yang hanya mendukung pengaturan dasar.
+
+## Latar belakang saat foto/video diperkecil
+
+Di tab **Perbaiki > Latar**: **Warna** (satu warna solid), **Blur dari foto/video** (latar dibuat dari gambar yang sedang dikerjakan, lalu dikaburkan, dengan pengatur kekuatan blur), atau **Gradasi** (dua warna dan arah). Latar muncul saat foto atau video dicubit mengecil, digeser, diputar, atau tampil dengan mode Muat semua. Pilihan ikut tersimpan di proyek dan bisa di-undo. Bawaannya hitam seperti sebelumnya.
+
+## Crop
+
+- **Foto utama / klip video utama:** tombol **✂ Crop** di tab Perbaiki. Untuk video, yang di-crop adalah klip yang sedang berada di garis tengah, dan gambarnya diambil dari frame saat itu.
+- **Foto atau video tambahan:** pilih lalu tekan **✂ Crop** di tab Foto.
+- Seret sudut atau sisi kotak untuk mengubah ukuran, seret bagian dalam untuk memindah. Pilihan rasio: Bebas, 1:1, 4:3, 3:4, 16:9, 9:16. **Reset crop** mengembalikan ke utuh. Crop bisa di-undo dan tersimpan di proyek.
+
+## Font tebal dan miring
+
+Tombol **B** (tebal) dan **I** (miring) ada di tab Teks dan tab Sub. Untuk font yang tidak punya versi tebal atau miring resmi, browser membuat tampilan tiruan.
 
 ## Foto utama bisa dicubit
 

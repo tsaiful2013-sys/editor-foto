@@ -65,7 +65,7 @@ CPRE.forEach(([n,p])=>{const b=document.createElement('button');b.className='chi
 /* kelompok pengaturan di tab Perbaiki */
 document.querySelectorAll('#fxg [data-g]').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#fxg [data-g]').forEach(x=>x.classList.toggle('on',x===b));
-  ['dasar','warna','efek','kurva','filter'].forEach(g=>{$('g_'+g).hidden=g!==b.dataset.g});
+  ['dasar','warna','efek','kurva','filter','latar'].forEach(g=>{$('g_'+g).hidden=g!==b.dataset.g});
   if(b.dataset.g==='kurva')drawCrv();
 });
 

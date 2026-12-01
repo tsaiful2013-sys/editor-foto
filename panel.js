@@ -18,7 +18,7 @@ function updUI(){
   $('pctl').hidden=!p;$('pbtn').hidden=!p;$('phint').hidden=p;$('vctl').hidden=!v;
   $('sctl').hidden=!sb;$('sbtn').hidden=!sb;
   $('m_fr').classList.toggle('on',!inner);$('m_in').classList.toggle('on',inner);
-  if(sel){sync();$('t_sh').classList.toggle('on',!!sel.sh);$('p_sh').classList.toggle('on',!!sel.sh);
+  if(sel){sync();$('t_sh').classList.toggle('on',!!sel.sh);syncBI();$('p_sh').classList.toggle('on',!!sel.sh);
     [...$('fchips').children].forEach((c,i)=>c.classList.toggle('on',!!t&&i===sel.fi));
     [...$('fchips2').children].forEach((c,i)=>c.classList.toggle('on',!!sb&&i===sel.fi));
     [...$('schips').children].forEach((c,i)=>c.classList.toggle('on',!!p&&SHAPES[i][0]===sel.shape));

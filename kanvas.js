@@ -33,7 +33,8 @@ function drawLayer(c,L,w,h,T){
     c.save();shp(c,L.shape,pw,ph,r);c.clip();
     const cov=Math.max(pw/eW(L),ph/eH(L))*L.iz,dw=eW(L)*cov,dh=eH(L)*cov,mx=(dw-pw)/2,my=(dh-ph)/2;
     L._mx=mx/pw;L._my=my/ph;
-    if(!L.vid||L.el.readyState>=2)c.drawImage(L.el,-dw/2+clamp(L.ix*pw,-mx,mx),-dh/2+clamp(L.iy*ph,-my,my),dw,dh);
+    if(!L.vid||L.el.readyState>=2){const dx=-dw/2+clamp(L.ix*pw,-mx,mx),dy=-dh/2+clamp(L.iy*ph,-my,my),cr=L.crop;
+      if(cr){const fw=L.el.videoWidth||L.el.width,fh=L.el.videoHeight||L.el.height;c.drawImage(L.el,cr.x*fw,cr.y*fh,cr.w*fw,cr.h*fh,dx,dy,dw,dh)}else c.drawImage(L.el,dx,dy,dw,dh)}
     c.restore();
   }
   c.restore();
@@ -47,12 +48,17 @@ function draw(){
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;fit()}
   const c=cv.getContext('2d');
   c.fillStyle='#000';c.fillRect(0,0,W,H);
-  if(mode==='foto'){const bs=showOrig?img:proc;c.save();c.translate(W/2+ptf.x*W,H/2+ptf.y*H);c.rotate(ptf.r);c.scale(ptf.s,ptf.s);c.drawImage(bs,-W/2,-H/2,W,H);c.restore()}
+  if(mode==='foto'){const bs=showOrig?img:proc;if(ptf.s<1||ptf.r||ptf.x||ptf.y)drawBg(c,bs,bs.width||bs.naturalWidth,bs.height||bs.naturalHeight);c.save();c.translate(W/2+ptf.x*W,H/2+ptf.y*H);c.rotate(ptf.r);c.scale(ptf.s,ptf.s);c.drawImage(bs,-W/2,-H/2,W,H);c.restore()}
   else if(v){
     let src=v,sw=v.videoWidth,sh=v.videoHeight;
     if(!showOrig&&fxOn()){const g=glFrame(v);if(g){src=g;sw=g.width;sh=g.height}}
-    const k=fitMode==='cover'?Math.max(W/sw,H/sh):Math.min(W/sw,H/sh);
-    const tf=tfAt(clips[cur],v.currentTime)||TF0();c.save();c.translate(W/2+tf.x*W,H/2+tf.y*H);c.rotate(tf.r);c.scale(tf.s,tf.s);c.drawImage(src,-sw*k/2,-sh*k/2,sw*k,sh*k);c.restore();
+    const cr=clips[cur].crop,csw=cr?sw*cr.w:sw,csh=cr?sh*cr.h:sh;
+    const k=fitMode==='cover'?Math.max(W/csw,H/csh):Math.min(W/csw,H/csh);
+    const tf=tfAt(clips[cur],v.currentTime)||TF0();
+    if(fitMode!=='cover'||tf.s<1||tf.r||tf.x||tf.y)drawBg(c,src,sw,sh);
+    c.save();c.translate(W/2+tf.x*W,H/2+tf.y*H);c.rotate(tf.r);c.scale(tf.s,tf.s);
+    if(cr)c.drawImage(src,cr.x*sw,cr.y*sh,csw,csh,-csw*k/2,-csh*k/2,csw*k,csh*k);else c.drawImage(src,-sw*k/2,-sh*k/2,sw*k,sh*k);
+    c.restore();
   }
   if(!showOrig){const TT=mode==='video'?Tnow():0;layers.forEach(L=>drawLayer(c,L,W,H,TT))}
   if(!exporting&&!showOrig&&!previewing&&$('nsk').hidden){
@@ -127,7 +133,7 @@ const ta=$('ted');
 function posTa(){
   const L=editing,F=FONTS[L.fi],px=L.size*W*ds,n=ta.value.split('\n').length;
   ta.style.left=L.x*100+'%';ta.style.top=L.y*100+'%';
-  ta.style.fontFamily=F.f+',serif';ta.style.fontWeight=F.w;ta.style.fontStyle=F.i?'italic':'normal';ta.style.fontSize=px+'px';
+  ta.style.fontFamily=F.f+',serif';ta.style.fontWeight=L.bd?Math.max(700,F.w):F.w;ta.style.fontStyle=(F.i||L.iy)?'italic':'normal';ta.style.fontSize=px+'px';
   ta.style.textAlign=L.al||'center';ta.style.width=Math.max(L._w*ds+4,60)+'px';ta.style.height=n*px*1.2+'px';
   ta.style.transform='translate(-50%,-50%) rotate('+L.rot+'rad)';
 }

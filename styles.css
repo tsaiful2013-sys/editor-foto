@@ -181,3 +181,8 @@ input[type=color].dot{background:none}
 .stp #p_modet{margin:0 4px 0 2px;color:var(--ac);font-weight:700}
 .chips.wrap{flex-wrap:wrap;overflow:visible}
 #crv_cv{display:block;width:150px;height:150px;margin:4px auto;border-radius:8px;background:var(--bg);border:1px solid var(--bd);touch-action:none}
+#crp{position:fixed;inset:0;z-index:32;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px}
+#crp .crpb{background:var(--card);color:var(--fg);padding:10px 12px;border-radius:12px;width:min(480px,96%);max-height:94vh;display:flex;flex-direction:column}
+#crp .nh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#crp .nh b{font-size:1rem}
+#crp canvas{align-self:center;touch-action:none;background:#000;border-radius:6px;max-width:100%}
+#crp .row{margin:8px 0 0}#crp .row button{flex:1;padding:9px 4px}
