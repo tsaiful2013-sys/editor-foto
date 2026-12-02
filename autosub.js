@@ -342,7 +342,8 @@ function renderNskList(){
     const inp=document.createElement('input');inp.className='nt';inp.value=L.text.replace(/\s*\n\s*/g,' ');
     const st=document.createElement('button');st.className='ns';st.textContent='⌖';st.title='Setel waktu mulai ke posisi garis tengah';
     st.onclick=()=>{const d=Tnow()-L.start;L.start+=d;L.end+=d;if(L.wt)L.wt=L.wt.map(z=>({t0:z.t0+d,t1:z.t1+d}));b.textContent='▶ '+mmss(L.start);req()};
-    row.appendChild(b);row.appendChild(inp);row.appendChild(st);box.appendChild(row);NK.rows.push({L,row,inp});
+    const xd=document.createElement('button');xd.className='ns';xd.textContent='✕';xd.title='Hapus kalimat ini';xd.onclick=()=>{inp.value='';row.style.display='none'};
+    row.appendChild(b);row.appendChild(inp);row.appendChild(st);row.appendChild(xd);box.appendChild(row);NK.rows.push({L,row,inp});
   });
 }
 function nskTick(){

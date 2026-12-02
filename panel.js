@@ -59,7 +59,7 @@ $('fadd').addEventListener('change',e=>{
     i.onload=()=>{const k=Math.min(1,1000/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');
       c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);
       const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);
-      const o=(idx%3-1)*.06,L={t:'img',bid:uid(),el:c,shape:'asli',iz:1,ix:0,iy:0,x:.5+o,y:.5+o,wf:.35,rot:0,bw:6,bc:'#ffffff',rad:6,sh:true,_w:0,_h:0,_mx:0,_my:0};
+      const o=(idx%3-1)*.06,L={t:'img',bid:uid(),el:c,shape:'asli',iz:1,ix:0,iy:0,x:.5+o,y:.5+o,wf:.35,rot:0,bw:6,bc:'#ffffff',rad:6,sh:true,_w:0,_h:0,_mx:0,_my:0,start:mode==='video'?Tnow():0,end:null};
       layers.push(L);inner=false;select(L)};
     i.src=u});
   e.target.value='';

@@ -24,7 +24,7 @@ function drawLayer(c,L,w,h,T){
       c.fillStyle=L.fill;c.fillText(s,ax,y)});
   }else{
     const pw=L.wf*w,ph=pw/arOf(L),bw=pw*L.bw/200,r=Math.min(pw,ph)*L.rad/100;
-    L._w=pw+2*bw;L._h=ph+2*bw;L._act=!L.vid||(T>=L.start&&T<L.start+L.b-L.a);if(!L._act){c.restore();return}
+    L._w=pw+2*bw;L._h=ph+2*bw;L._act=L.vid?(T>=L.start&&T<L.start+L.b-L.a):(mode==='foto'||L.start==null||(T>=L.start&&(L.end==null||T<L.end)));if(!L._act){c.restore();return}
     if(bw>0||L.sh){c.save();
       if(L.sh){c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=pw*.04;c.shadowOffsetY=pw*.015}
       shp(c,L.shape,pw,ph,r);c.fillStyle=L.bc;c.fill();

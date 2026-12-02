@@ -76,15 +76,16 @@
       </div>
 
       <div id="tab_sub" hidden>
-        <div class="row"><button id="addsub" class="pri">+ Subtitle</button><span id="sbtn" class="row" style="margin:0" hidden><button id="s_del">Hapus</button><button id="s_go">Ke awal</button></span></div>
+        <div class="row"><button id="addsub" class="pri">+ Subtitle</button><span id="sbtn" class="row" style="margin:0" hidden><button id="s_del">Hapus</button></span></div>
         <div class="row"><button id="asub_vid">🔊 Dari suara video</button><button id="asub_txt">📝 Naskah</button><button id="asub_mdl">⬇ Model offline</button></div>
         <div class="chips" id="slist"></div>
         <div id="sctl" hidden>
-          <textarea id="s_text" rows="2" placeholder="Ketik teks subtitle. Kata disorot satu per satu mengikuti waktu."></textarea>
+          <textarea id="s_text" rows="2"></textarea>
           <div class="row" id="nrow"><button data-n="1">1 baris</button><button data-n="2">2 baris</button><button data-n="3">3 baris</button></div>
           <div class="row"><button id="s_bd" style="font-weight:900;min-width:46px">B</button><button id="s_iy" style="font-style:italic;font-family:serif;min-width:46px">I</button></div>
           <div class="row" id="sal"><button data-al="left">Rata kiri</button><button data-al="center">Tengah</button><button data-al="right">Rata kanan</button></div>
           <div class="chips" id="fchips2"></div>
+          <div hidden>
           <div class="sr"><span>Huruf</span><div class="sw" id="sw_sfill"></div></div>
           <div class="sr"><span>Sorot</span><div class="sw" id="sw_shl"></div></div>
           <div class="sr"><span>Tepi</span><div class="sw" id="sw_sstr"></div></div>
@@ -93,6 +94,7 @@
             <div class="s"><label>Selesai (detik)<b id="s_end_v"></b></label><input id="s_end" type="range" min="0" max="10" step="0.1" value="5"></div>
             <div class="s"><label>Ukuran<b id="s_size_v"></b></label><input id="s_size" type="range" min="2" max="14"></div>
             <div class="s"><label>Posisi tegak<b id="s_y_v"></b></label><input id="s_y" type="range" min="5" max="95"></div>
+          </div>
           </div>
         </div>
       </div>

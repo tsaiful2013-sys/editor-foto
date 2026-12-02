@@ -103,6 +103,8 @@ function dragApply(){
   if(dragKind==='audio'){audioApply();return}
   if(dragKind==='trimC'){trimApply();return}
   if(dragKind==='trimA'){trimAApply();return}
+  if(dragKind==='trimX'){trimXApply();return}
+  if(dragKind==='moveX'){moveXApply();return}
   const els=[...$('tlclips').children],i=dragIdx;if(!els[i])return;
   const sc=$('tlscroll'),dx=(dragX-dsx)+(sc.scrollLeft-dss),w=clips.map(c=>len(c)*pps),lf=[];let acc=0;
   w.forEach(x=>{lf.push(acc);acc+=x});
@@ -131,6 +133,8 @@ function endLP(){
   if(dragKind==='audio'){endAudioDrag();return}
   if(dragKind==='trimC'){endTrimC();return}
   if(dragKind==='trimA'){endTrimA();return}
+  if(dragKind==='trimX'){endTrimX();return}
+  if(dragKind==='moveX'){endMoveX();return}
   dragging=false;noClick=Date.now()+350;const i=dragIdx,j=dj;dragIdx=-1;
   if(j!==i){const[m]=clips.splice(i,1);clips.splice(j,0,m);cur=j;renderTL();seekT(startOf(j)+.02)}
   else{renderTL(true);updClipUI()}
@@ -146,6 +150,7 @@ $('zo').onclick=()=>{pps=Math.max(18,pps/1.4);renderTL()};
 $('c_vol').oninput=()=>{const c=clips[cur];if(!c)return;c.vol=+$('c_vol').value/100;$('c_vol_v').textContent=$('c_vol').value;applyGain(cur)};
 $('c_mute').onclick=()=>{const c=clips[cur];if(!c)return;c.mute=!c.mute;applyGain(cur);renderTL(true);updClipUI()};
 $('c_split').onclick=()=>{
+  if(splitX())return;
   const c=clips[cur];if(!c)return;pause();const t=vid(cur).currentTime;
   if(t-c.a>.2&&c.b-t>.2){clips.splice(cur+1,0,{...c,a:t,tf:{...c.tf},kf:(c.kf||[]).map(k=>({...k}))});c.b=t;renderTL();updClipUI();updTime()}
   else alert('Geser garis tengah ke bagian dalam klip dulu, lalu tekan Potong.');

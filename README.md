@@ -79,6 +79,15 @@ Tab **Perbaiki** dibagi lima kelompok:
 - Tombol **Otomatis** memakai pengaturan awal dasar dan mengembalikan pengaturan baru ke netral.
 - Perangkat tanpa WebGL memakai cara cadangan yang hanya mendukung pengaturan dasar.
 
+## Pita foto/video tambahan dan subtitle di garis waktu (editor video)
+
+Foto dan video tambahan serta subtitle punya pita sendiri di bawah pita video utama.
+- **Titik muncul dan hilang:** tekan lama (sekitar 0,3 detik) di bagian tengah pita, lalu geser kiri atau kanan. Foto tambahan yang baru dimasukkan muncul mulai posisi garis tengah.
+- **Trim satu jari:** seret pegangan putih di ujung kiri atau kanan pita (pegangan menonjol keluar dari pita, jadi pita yang pendek tetap mudah ditangkap). Untuk video tambahan, isi videonya tetap pada tempatnya saat ujung kiri digeser. Tombol **+** di kanan atas memperbesar skala garis waktu supaya pita pendek makin lebar.
+- **Potong:** pilih pita (ketuk), geser garis tengah ke dalam pita, lalu tekan **✂ Potong**. Berlaku untuk foto tambahan, video tambahan, dan subtitle (teks subtitle dibagi menurut kata).
+- **Hapus subtitle:** pilih kalimatnya lalu tekan **Hapus**. Di daftar **Naskah** setiap baris punya tombol **✕**.
+- Tab Sub kini lebih ringkas: ukuran subtitle diatur dengan cubit di layar, posisi dengan menyeret, dan waktu lewat pita.
+
 ## Latar belakang saat foto/video diperkecil
 
 Di tab **Perbaiki > Latar**: **Warna** (satu warna solid), **Blur dari foto/video** (latar dibuat dari gambar yang sedang dikerjakan, lalu dikaburkan, dengan pengatur kekuatan blur), atau **Gradasi** (dua warna dan arah). Latar muncul saat foto atau video dicubit mengecil, digeser, diputar, atau tampil dengan mode Muat semua. Pilihan ikut tersimpan di proyek dan bisa di-undo. Bawaannya hitam seperti sebelumnya.
