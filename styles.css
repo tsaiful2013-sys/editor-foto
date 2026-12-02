@@ -190,3 +190,8 @@ input[type=color].dot{background:none}
 .xg.L{left:-9px}.xg.R{right:-9px}
 .xg::before{content:"";position:absolute;top:3px;bottom:3px;left:7px;width:4px;border-radius:2px;background:#fff;opacity:.9;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .xb.lift{z-index:6;box-shadow:0 4px 14px #0009}
+.xb.v{background-color:#8b5cf6;background-size:auto 100%;background-repeat:repeat-x;background-position:left center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.xb.sel{touch-action:none;box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(0,0,0,.45)}
+.xg{width:26px}.xg.L{left:-13px}.xg.R{right:-13px}
+.xg::before{left:10px;width:6px;top:2px;bottom:2px;opacity:.8}
+.xb.sel .xg::before{width:8px;left:9px;opacity:1;background:#ffd84a;box-shadow:0 0 0 1.5px rgba(0,0,0,.6)}

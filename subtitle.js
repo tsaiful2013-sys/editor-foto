@@ -44,20 +44,38 @@ function winOf(L){
   if(L.vid)return{s:L.start,e:L.start+L.b-L.a};
   const s0=L.start||0;return{s:s0,e:L.end==null?Math.max(total(),s0+.5):L.end};
 }
+const THU=new WeakMap();
+function thumbOf(L){
+  try{
+    const el=L.el,w=el.videoWidth||el.width,h=el.videoHeight||el.height,key=JSON.stringify(L.crop||0),c0=THU.get(el);
+    if(c0&&c0.k===key)return c0.u;
+    if(!w||!h||(L.vid&&el.readyState<2))return '';
+    const c=document.createElement('canvas'),cr=L.crop;c.height=52;c.width=Math.max(8,Math.round(52*w/h));
+    c.getContext('2d').drawImage(el,cr?cr.x*w:0,cr?cr.y*h:0,cr?cr.w*w:w,cr?cr.h*h:h,0,0,c.width,c.height);
+    const u=c.toDataURL('image/jpeg',.6);THU.set(el,{k:key,u});return u;
+  }catch(e){return ''}
+}
 function renderX(){
   const x=$('tlx');if(mode!=='video'||dragging)return;x.innerHTML='';
-  const it=[];
-  layers.forEach(L=>{if(L.t==='img'||L.t==='sub')it.push({k:L.t==='sub'?'s':'v',w:winOf(L),r:L})});
-  const hasV=it.some(m=>m.k==='v'),hasS=it.some(m=>m.k==='s'),hasA=vos.length>0,RH=17;
-  x.style.display=(it.length||hasA)?'block':'none';$('panel').classList.toggle('xl',hasA);
-  const top=(hasV?RH:0)+(hasS?RH:0);
-  it.forEach(m=>{
-    const d=document.createElement('div');d.className='xb '+m.k+(m.r===sel?' sel':'');d._L=m.r;
-    d.style.left=half()+m.w.s*pps+'px';d.style.width=Math.max(8,(m.w.e-m.w.s)*pps)+'px';
-    d.style.top=(m.k==='v'?0:(hasV?RH:0))+1+'px';
+  const ovs=layers.filter(L=>L.t==='img').map(L=>({L,w:winOf(L)})).sort((p,q)=>p.w.s-q.w.s),ends=[];
+  ovs.forEach(m=>{let k=ends.findIndex(e=>e<=m.w.s+1e-6);if(k<0)k=Math.min(ends.length,3);ends[k]=Math.max(ends[k]||0,m.w.e);m.lane=k});
+  const nl=ends.length,OH=30,RS=19,subs=layers.filter(L=>L.t==='sub'),hasA=vos.length>0;
+  x.style.display=(nl||subs.length||hasA)?'block':'none';$('panel').classList.toggle('xl',hasA);
+  const top=nl*OH+(subs.length?RS:0);
+  const mk=(L,w,cls,top0,h)=>{
+    const d=document.createElement('div');d.className='xb '+cls+(L===sel?' sel':'');d._L=L;
+    d.style.left=half()+w.s*pps+'px';d.style.width=Math.max(14,(w.e-w.s)*pps)+'px';d.style.top=top0+'px';d.style.height=h+'px';
     ['L','R'].forEach(sd=>{const g=document.createElement('i');g.className='xg '+sd;g.dataset.side=sd;d.appendChild(g)});
-    d.onclick=()=>{if(Date.now()<noClick)return;select(m.r);$('tlscroll').scrollTo({left:m.w.s*pps,behavior:'smooth'})};
-    x.appendChild(d)});
+    d.onclick=()=>{
+      if(Date.now()<noClick)return;select(L);
+      const sec=Math.max(.2,w.e-w.s);
+      if(sec*pps<90){pps=clamp(140/sec,pps,220);renderTL();renderX()}   /* pita pendek dilebarkan otomatis */
+      $('tlscroll').scrollTo({left:w.s*pps,behavior:'smooth'});
+    };
+    x.appendChild(d);return d;
+  };
+  ovs.forEach(m=>{const d=mk(m.L,m.w,'v',m.lane*OH+2,OH-4),u=thumbOf(m.L);if(u)d.style.backgroundImage='url('+u+')'});
+  subs.forEach(L=>mk(L,winOf(L),'s',nl*OH+1,RS-4));
   if(hasA){
     for(let i=0;i<3;i++){const ln=document.createElement('div');ln.className='ln';ln.style.top=top+i*LH+'px';x.appendChild(ln)}
     vos.forEach(o=>{
@@ -150,7 +168,9 @@ $('tlx').addEventListener('pointerdown',e=>{
   const b=e.target.closest('.xb');if(!b||!b._L||dragging)return;
   const g=e.target.closest('.xg');
   if(g){e.preventDefault();startTrimX(b._L,g.dataset.side,e.clientX,b);return}
-  lpX=e.clientX;lpY=e.clientY;clearTimeout(lpT);lpT=setTimeout(()=>startMoveX(b._L,b),300);
+  lpX=e.clientX;lpY=e.clientY;clearTimeout(lpT);
+  if(b.classList.contains('sel')){e.preventDefault();startMoveX(b._L,b)}   /* pita terpilih: langsung geser */
+  else lpT=setTimeout(()=>startMoveX(b._L,b),300);
 });
 function startTrimX(L,side,cx,el){
   pause();dragging=true;dragKind='trimX';dragX=cx;dsx=cx;select(L);
@@ -196,7 +216,7 @@ function endMoveX(){
 function splitX(){
   const L=sel;if(mode!=='video'||!L||(L.t!=='img'&&L.t!=='sub'))return false;
   const T=Tnow(),w=winOf(L);
-  if(T-w.s<.3||w.e-T<.3){toast('Geser garis tengah ke bagian dalam item itu dulu, lalu tekan Potong.',2800);return true}
+  if(T-w.s<.3||w.e-T<.3){toast('Garis tengah harus berada di dalam pita yang dipilih. Ketuk area kosong untuk memotong video utama.',3200);return true}
   pause();const i=layers.indexOf(L);
   if(L.t==='sub'){
     const ws=L.text.split(/\s+/).filter(Boolean);

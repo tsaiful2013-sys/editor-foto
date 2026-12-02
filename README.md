@@ -82,6 +82,7 @@ Tab **Perbaiki** dibagi lima kelompok:
 ## Pita foto/video tambahan dan subtitle di garis waktu (editor video)
 
 Foto dan video tambahan serta subtitle punya pita sendiri di bawah pita video utama.
+- **Jalur bertingkat:** foto dan video tambahan tampil sebagai pita ungu berminiatur, masing-masing di barisnya sendiri bila waktunya bertumpuk. Ketuk pita untuk memilihnya: pita pendek otomatis dilebarkan, ujungnya menampilkan pegangan kuning, dan pita yang terpilih langsung bisa digeser tanpa menahan.
 - **Titik muncul dan hilang:** tekan lama (sekitar 0,3 detik) di bagian tengah pita, lalu geser kiri atau kanan. Foto tambahan yang baru dimasukkan muncul mulai posisi garis tengah.
 - **Trim satu jari:** seret pegangan putih di ujung kiri atau kanan pita (pegangan menonjol keluar dari pita, jadi pita yang pendek tetap mudah ditangkap). Untuk video tambahan, isi videonya tetap pada tempatnya saat ujung kiri digeser. Tombol **+** di kanan atas memperbesar skala garis waktu supaya pita pendek makin lebar.
 - **Potong:** pilih pita (ketuk), geser garis tengah ke dalam pita, lalu tekan **✂ Potong**. Berlaku untuk foto tambahan, video tambahan, dan subtitle (teks subtitle dibagi menurut kata).
