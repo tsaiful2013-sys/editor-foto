@@ -34,14 +34,9 @@ function updUI(){
   b.onclick=()=>{if(sel&&(sel.t==='text'||sel.t==='sub')){sel.fi=i;loadF(sel);updUI();req()}};$(cid).appendChild(b)}));
 SHAPES.forEach(([k,n])=>{const b=document.createElement('button');b.className='chip';b.style.fontSize='.78rem';b.textContent=n;
   b.onclick=()=>{if(sel&&sel.t==='img'){sel.shape=k;updUI();req()}};$('schips').appendChild(b)});
-function swatches(id,fn){
-  const el=$(id);COLORS.forEach(c=>{const b=document.createElement('button');b.className='dot';b.style.background=c;b.onclick=()=>fn(c);el.appendChild(b)});
-  const i=document.createElement('input');i.type='color';i.className='dot';i.value='#ffffff';i.oninput=()=>fn(i.value);el.appendChild(i);
-}
 swatches('sw_fill',c=>{if(sel&&sel.t==='text'){sel.fill=c;req()}});
 swatches('sw_str',c=>{if(sel&&sel.t==='text'){sel.stroke=c;if(!sel.sw)sel.sw=12;sync();req()}});
 swatches('sw_bc',c=>{if(sel&&sel.t==='img'){sel.bc=c;if(!sel.bw)sel.bw=6;sync();req()}});
-function bind(id,fn){const el=$(id);el.oninput=()=>{if(!sel)return;fn(+el.value);$(id+'_v').textContent=el.value;if(editing)posTa();renderX();req()}}
 bind('t_size',v=>sel.size=v/100);bind('t_sw',v=>sel.sw=v);
 bind('p_size',v=>sel.wf=v/100);bind('p_iz',v=>sel.iz=v/100);bind('p_bw',v=>sel.bw=v);bind('p_rad',v=>sel.rad=v);
 const tog=()=>{if(sel){sel.sh=!sel.sh;updUI();req()}};$('t_sh').onclick=tog;$('p_sh').onclick=tog;

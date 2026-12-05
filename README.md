@@ -50,7 +50,7 @@ Lalu buka http://localhost:8000
 | pratinjau.js | pratinjau layar penuh |
 | pwa.js, sw.js, manifest.webmanifest, icon-* | pemasangan di layar utama dan mode offline |
 
-**Penting:** urutan tag `<script>` di `index.html` tidak boleh diubah, karena file-file itu saling berbagi variabel.
+**Penting:** urutan tag `<script>` di `index.html` tidak boleh diubah, karena file-file itu saling berbagi variabel. Fungsi yang dipanggil langsung saat file dimuat (seperti `swatches` dan `bind`) harus berada di file yang dimuat lebih awal, yaitu `core.js`.
 
 ## Memperbarui
 

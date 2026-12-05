@@ -88,3 +88,9 @@ function begin(m,keep){
   requestAnimationFrame(fit);
 }
 
+/* dipindah dari panel.js: dipanggil saat dimuat oleh overlay.js dan subtitle.js, jadi harus sudah ada lebih dulu */
+function swatches(id,fn){
+  const el=$(id);COLORS.forEach(c=>{const b=document.createElement('button');b.className='dot';b.style.background=c;b.onclick=()=>fn(c);el.appendChild(b)});
+  const i=document.createElement('input');i.type='color';i.className='dot';i.value='#ffffff';i.oninput=()=>fn(i.value);el.appendChild(i);
+}
+function bind(id,fn){const el=$(id);el.oninput=()=>{if(!sel)return;fn(+el.value);$(id+'_v').textContent=el.value;if(editing)posTa();renderX();req()}}
