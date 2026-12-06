@@ -165,7 +165,7 @@ async function buildPCM(){
     s.buffer=buf;s.connect(oc.destination);s.start(0,a,b-a);return (await oc.startRendering()).getChannelData(0);
   };
   if(SBS.kind==='vo'){const o=SBS.vo;return{data:await to16(o.buf,o.a,o.b),off:o.start,fails:[]}}
-  const out=new Float32Array(Math.ceil(total()*R)+R),cache={},fails=[];
+  const endT=Math.max(total(),...vos.map(o=>o.start+(o.b-o.a))),out=new Float32Array(Math.ceil(endT*R)+R),cache={},fails=[];
   for(let i=0;i<clips.length;i++){
     const c=clips[i];if(c.mute)continue;
     sbMsg('Membaca suara klip '+(i+1)+' dari '+clips.length+'…');sbBar(.02+.08*i/clips.length);
@@ -175,6 +175,15 @@ async function buildPCM(){
       out.set(seg.subarray(0,Math.max(0,Math.min(seg.length,out.length-at))),at);
     }catch(e){console.error(e);fails.push(i+1)}
   }
+  /* voice over ikut dicampur ke suara yang dikenali, pada titik mulainya masing-masing */
+  for(let k=0;k<vos.length;k++){
+    const o=vos[k];sbMsg('Membaca suara voice over '+(k+1)+' dari '+vos.length+'…');
+    try{
+      const seg=await to16(o.buf,o.a,o.b),at=Math.round(o.start*R),g=o.vol==null?1:o.vol,n=Math.max(0,Math.min(seg.length,out.length-at));
+      for(let i=0;i<n;i++)out[at+i]+=seg[i]*g;
+    }catch(e){console.error(e);fails.push('VO')}
+  }
+  for(let i=0;i<out.length;i++){if(out[i]>1)out[i]=1;else if(out[i]<-1)out[i]=-1}
   return{data:out,off:0,fails};
 }
 function whisperSegments(out){
@@ -215,7 +224,7 @@ async function runB(){
     if(SBS.ph!=='run')return;
     const st=pcmStats(pcm.data);
     if(st.rms<.0015&&st.pk<.02){
-      sbFail((pcm.fails.length?'Suara klip '+pcm.fails.join(', ')+' tidak bisa dibaca (format audio tidak didukung browser ini). ':'')+'Suara video terbaca hening, jadi tidak ada ucapan yang bisa dikenali. Pastikan video punya suara bicara dan klipnya tidak dibisukan.',false);return;
+      sbFail((pcm.fails.length?'Suara '+pcm.fails.map(f=>f==='VO'?'voice over':'klip '+f).join(', ')+' tidak bisa dibaca (format audio tidak didukung browser ini). ':'')+'Suara video terbaca hening, jadi tidak ada ucapan yang bisa dikenali. Pastikan video punya suara bicara dan klipnya tidak dibisukan.',false);return;
     }
     sbMsg('Memuat model suara…');sbBar(.12);
     await loadModel(k,f=>{sbBar(.12+f*.1)});
