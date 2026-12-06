@@ -164,8 +164,8 @@ async function buildPCM(){
     const len=Math.max(1,Math.ceil((b-a)*R)),oc=new OfflineAudioContext(1,len,R),s=oc.createBufferSource();
     s.buffer=buf;s.connect(oc.destination);s.start(0,a,b-a);return (await oc.startRendering()).getChannelData(0);
   };
-  if(SBS.kind==='vo'){const o=SBS.vo;return{data:await to16(o.buf,o.a,o.b),off:o.start}}
-  const out=new Float32Array(Math.ceil(total()*R)+R),cache={};
+  if(SBS.kind==='vo'){const o=SBS.vo;return{data:await to16(o.buf,o.a,o.b),off:o.start,fails:[]}}
+  const out=new Float32Array(Math.ceil(total()*R)+R),cache={},fails=[];
   for(let i=0;i<clips.length;i++){
     const c=clips[i];if(c.mute)continue;
     sbMsg('Membaca suara klip '+(i+1)+' dari '+clips.length+'…');sbBar(.02+.08*i/clips.length);
@@ -173,9 +173,9 @@ async function buildPCM(){
       if(!cache[c.src]){const ab=await (await fetch(c.src)).arrayBuffer();cache[c.src]=await actx.decodeAudioData(ab)}
       const seg=await to16(cache[c.src],c.a,c.b),at=Math.round(startOf(i)*R);
       out.set(seg.subarray(0,Math.max(0,Math.min(seg.length,out.length-at))),at);
-    }catch(e){console.error(e)}
+    }catch(e){console.error(e);fails.push(i+1)}
   }
-  return{data:out,off:0};
+  return{data:out,off:0,fails};
 }
 function whisperSegments(out){
   const ch=(out&&out.chunks)||[];
@@ -200,12 +200,23 @@ function whisperWords(out){
   });
   flush();return list;
 }
+/* penjaga: suara hening atau teks bukan ucapan (misalnya [Musik]) biasanya karangan model, bukan ucapan sungguhan */
+const nonSpeech=t=>/^\s*[\[\(].*[\]\)]\s*\.?\s*$/.test(String(t));
+function pcmStats(d){let pk=0,ss=0;for(let i=0;i<d.length;i++){const v=Math.abs(d[i]);if(v>pk)pk=v;ss+=v*v}return{pk,rms:Math.sqrt(ss/Math.max(1,d.length))}}
+function quietOK(d,p){
+  if(!d)return true;const R=16000,a=Math.max(0,Math.floor(p.t0*R)),b=Math.min(d.length,Math.ceil(p.t1*R));
+  if(b-a<R*.2)return true;return pcmStats(d.subarray(a,b)).rms>=.004;
+}
 async function runB(){
   const k=curModel(),t0=Date.now();
   try{
     sbMsg('Menyiapkan suara…');sbBar(.02);
     const pcm=await buildPCM();
     if(SBS.ph!=='run')return;
+    const st=pcmStats(pcm.data);
+    if(st.rms<.0015&&st.pk<.02){
+      sbFail((pcm.fails.length?'Suara klip '+pcm.fails.join(', ')+' tidak bisa dibaca (format audio tidak didukung browser ini). ':'')+'Suara video terbaca hening, jadi tidak ada ucapan yang bisa dikenali. Pastikan video punya suara bicara dan klipnya tidak dibisukan.',false);return;
+    }
     sbMsg('Memuat model suara…');sbBar(.12);
     await loadModel(k,f=>{sbBar(.12+f*.1)});
     if(SBS.ph!=='run')return;
@@ -220,7 +231,7 @@ async function runB(){
     }
     clearInterval(SBS.tick);if(SBS.ph!=='run')return;
     const off=pcm.off;
-    SBS.phrases=list.filter(p=>/[A-Za-z0-9]/.test(p.text)).map(p=>({text:capFirst(p.text),t0:p.t0+off,t1:p.t1+off,exact:true,wt:p.wt?p.wt.map(z=>({t0:z.t0+off,t1:z.t1+off})):null}));
+    SBS.phrases=list.filter(p=>/[A-Za-z0-9]/.test(p.text)&&!nonSpeech(p.text)&&quietOK(keep,p)).map(p=>({text:capFirst(p.text),t0:p.t0+off,t1:p.t1+off,exact:true,wt:p.wt?p.wt.map(z=>({t0:z.t0+off,t1:z.t1+off})):null}));
     SBS.ph='done';sbDone();
   }catch(e){
     clearInterval(SBS.tick);console.error(e);
