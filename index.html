@@ -46,7 +46,7 @@
       <div id="cwrap"><canvas id="cv"></canvas><textarea id="ted" hidden wrap="off" spellcheck="false"></textarea></div>
     </div>
     <div id="rail">
-      <button data-t="clip" hidden>Klip</button><button data-t="vo" hidden>Suara</button><button data-t="fix">Perbaiki</button><button data-t="txt">Teks</button><button data-t="sub" hidden>Sub</button><button data-t="pic">Foto</button><button data-t="out">Simpan</button><button id="bpv" class="pri">Pratinjau</button>
+      <button data-t="clip" hidden>Klip</button><button data-t="vo" hidden>Suara</button><button data-t="fix">Perbaiki</button><button data-t="txt">Teks</button><button data-t="sub" hidden>Sub</button><button data-t="pic">Foto</button><button data-t="stk">Stiker</button><button data-t="out">Simpan</button><button id="bpv" class="pri">Pratinjau</button>
       <div id="ur"><button id="bundo" disabled title="Urungkan">↶</button><button id="bredo" disabled title="Ulangi">↷</button></div>
     </div>
   </div>
@@ -190,6 +190,19 @@
         </div>
       </div>
 
+      <div id="tab_stk" hidden>
+        <div class="chips wrap" id="k_list"></div>
+        <div id="kctl" hidden>
+          <div class="row" id="kt_row"><input id="k_txt" type="text" maxlength="40" style="flex:1;min-width:0;padding:6px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font-size:.85rem"></div>
+          <div class="sr" id="kc_row"><span>Warna</span><div class="sw" id="sw_k"></div></div>
+          <div class="chips" id="k_anim"></div>
+          <div class="g2">
+            <div class="s"><label>Kecepatan<b id="k_sp_v"></b></label><input id="k_sp" type="range" min="2" max="30" value="10"></div>
+            <div class="s"><label>Ukuran<b id="k_sz_v"></b></label><input id="k_sz" type="range" min="5" max="100" value="34"></div>
+          </div>
+          <div class="row"><button id="k_rot">↻ Putar 90°</button><button id="k_front">Depan</button><button id="k_del">Hapus</button></div>
+        </div>
+      </div>
       <div id="tab_out" hidden>
         <div id="foto_out">
           <div class="row"><button class="pri" id="bview" style="flex:1;padding:10px">Simpan foto</button><button id="bshare" style="flex:1;padding:10px">Bagikan</button></div>
@@ -246,7 +259,7 @@
 </div></div>
 <div id="toast" hidden></div>
 <div id="cf" hidden><div class="box"><p id="cft"></p><div class="row"><button id="cfn">Batal</button><button id="cfy" class="pri">Keluar</button></div></div></div>
-<div id="lock" hidden><div>Sedang menyimpan video...</div><div>Jangan tutup halaman atau matikan layar.</div><button id="lockx">Batalkan</button></div>
+<div id="lock" hidden><div id="lockt">Sedang menyimpan video...</div><div>Jangan tutup halaman atau matikan layar.</div><button id="lockx">Batalkan</button></div>
 
 <script src="core.js"></script>
 <script src="foto.js"></script>
@@ -261,7 +274,9 @@
 <script src="panel.js"></script>
 <script src="latar.js"></script>
 <script src="crop.js"></script>
+<script src="stiker.js"></script>
 <script src="hasil.js"></script>
+<script src="ekspor.js"></script>
 <script src="menu-awal.js"></script>
 <script src="keyframe.js"></script>
 <script src="undo.js"></script>

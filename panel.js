@@ -1,12 +1,12 @@
 /* ---------- panel ---------- */
 function showTab(t){
   document.querySelectorAll('#rail button').forEach(b=>b.classList.toggle('act',b.dataset.t===t));
-  ['clip','vo','sub','fix','txt','pic','out'].forEach(n=>$('tab_'+n).hidden=n!==t);
+  ['clip','vo','sub','fix','txt','pic','stk','out'].forEach(n=>$('tab_'+n).hidden=n!==t);
 }
 document.querySelectorAll('#rail button[data-t]').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
-function select(L){sel=L;if(L)showTab(L.t==='text'?'txt':L.t==='sub'?'sub':'pic');updUI();req()}
+function select(L){sel=L;if(L)showTab(L.t==='text'?'txt':L.t==='sub'?'sub':L.t==='stk'?'stk':'pic');updUI();req()}
 function sync(){
-  if(!sel)return;const set=(id,v)=>{$(id).value=v;$(id+'_v').textContent=Math.round(v)},s1=(id,v)=>{$(id).value=v;$(id+'_v').textContent=(+v).toFixed(1)};
+  if(!sel)return;if(sel.t==='stk'){syncStk();return}const set=(id,v)=>{$(id).value=v;$(id+'_v').textContent=Math.round(v)},s1=(id,v)=>{$(id).value=v;$(id+'_v').textContent=(+v).toFixed(1)};
   if(sel.t==='text'){set('t_size',sel.size*100);set('t_sw',sel.sw)}
   else if(sel.t==='sub'){set('s_size',sel.size*100);set('s_y',sel.y*100);$('s_start').max=$('s_end').max=Math.max(1,total());s1('s_start',sel.start);s1('s_end',sel.end)}
   else{set('p_size',sel.wf*100);set('p_iz',sel.iz*100);set('p_bw',sel.bw);set('p_rad',sel.rad);syncNudge();
@@ -16,7 +16,7 @@ function updUI(){
   const t=sel&&sel.t==='text',p=sel&&sel.t==='img',sb=sel&&sel.t==='sub',v=p&&sel.vid;
   $('tctl').hidden=!t;$('tbtn').hidden=!t;$('thint').hidden=t;
   $('pctl').hidden=!p;$('pbtn').hidden=!p;$('phint').hidden=p;$('vctl').hidden=!v;
-  $('sctl').hidden=!sb;$('sbtn').hidden=!sb;
+  $('sctl').hidden=!sb;$('sbtn').hidden=!sb;$('kctl').hidden=!(sel&&sel.t==='stk');
   $('m_fr').classList.toggle('on',!inner);$('m_in').classList.toggle('on',inner);
   if(sel){sync();$('t_sh').classList.toggle('on',!!sel.sh);syncBI();$('p_sh').classList.toggle('on',!!sel.sh);
     [...$('fchips').children].forEach((c,i)=>c.classList.toggle('on',!!t&&i===sel.fi));

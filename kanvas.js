@@ -13,6 +13,7 @@ function shp(c,s,w,h,r){
 }
 function drawLayer(c,L,w,h,T){
   if(L.t==='sub'){drawSub(c,L,w,h,T);return}
+  if(L.t==='stk'){drawStk(c,L,w,h,T);return}
   c.save();c.translate(L.x*w,L.y*h);c.rotate(L.rot);
   if(L.t==='text'){
     const px=L.size*w;c.font=fstr(L,px);c.textAlign=L.al||'center';c.textBaseline='middle';c.lineJoin='round';c.miterLimit=2;

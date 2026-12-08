@@ -29,6 +29,8 @@ Lalu buka http://localhost:8000
 | foto.js | muat foto, penajaman foto cadangan (CPU) |
 | gl.js | pengolah warna real time (WebGL) untuk foto dan video: shader, kurva, filter |
 | latar.js | latar belakang foto/video (blur, warna, gradasi) dan tombol tebal/miring huruf |
+| stiker.js | stiker panah dan penunjuk yang bergerak (23 pilihan, termasuk yang bertulisan Beli di sini, dll.) |
+| ekspor.js | ekspor MP4 1080x1920 yang halus (frame demi frame, H.264 + AAC) dengan cadangan cara lama |
 | crop.js | crop foto utama, klip video utama, serta foto/video tambahan |
 | kurva.js | editor kurva warna, kelompok pengaturan Perbaiki, filter siap pakai, posisi foto utama |
 | media.js | audio, muat video, pemutaran |
@@ -88,6 +90,18 @@ Foto dan video tambahan serta subtitle punya pita sendiri di bawah pita video ut
 - **Potong:** pilih pita (ketuk), geser garis tengah ke dalam pita, lalu tekan **✂ Potong**. Berlaku untuk foto tambahan, video tambahan, dan subtitle (teks subtitle dibagi menurut kata).
 - **Hapus subtitle:** pilih kalimatnya lalu tekan **Hapus**. Di daftar **Naskah** setiap baris punya tombol **✕**.
 - Tab Sub kini lebih ringkas: ukuran subtitle diatur dengan cubit di layar, posisi dengan menyeret, dan waktu lewat pita.
+
+## Stiker panah dan penunjuk yang bergerak
+
+Tab **Stiker** (foto maupun video). Ketuk stiker untuk menambahkannya; stiker baru muncul mulai posisi garis tengah selama 4 detik.
+- **23 pilihan:** panah blok (bawah, kanan), panah lengkung, panah putus-putus yang berjalan, panah garis, panah >>> yang berkedip bergantian, tangan menunjuk (kanan, kiri, bawah, atas), keranjang, tas belanja, api, tanda seru, dan 6 lencana bertulisan: **Beli di sini** (dengan panah atau tangan), **Beli di keranjang** (dengan keranjang atau panah), dan **Klik untuk beli** (dengan tangan atau panah). Tulisannya bisa diubah di kolom teks.
+- **Gerakan:** Diam, Tunjuk, Lompat, Geser, Denyut, Goyang, dengan pengatur kecepatan. Stiker yang dipilih bergerak sebagai pratinjau; saat video diputar, dipratinjau, atau diekspor, geraknya mengikuti waktu video.
+- **Atur seperti foto tambahan:** seret untuk memindah, cubit untuk memperbesar dan memutar, tombol **↻ Putar 90°**, pilihan warna, dan pengatur ukuran.
+- **Di garis waktu:** stiker punya pita oranye. Geser titik muncul, trim dengan pegangan kuning, dan **✂ Potong** seperti foto tambahan.
+
+## Ekspor MP4 1080×1920 yang halus
+
+Tombol **Simpan video** (tab Simpan) sekarang membuat **MP4 (H.264 + AAC), 30 fps**: 1080×1920 untuk layar 9:16, 1920×1080 untuk 16:9, 1080×1080 untuk 1:1, 1080×1350 untuk 4:5. Gambar dibuat frame demi frame, jadi tidak patah-patah walau HP lambat; ekspor bisa lebih lama dari durasi video, dan ada penunjuk persen serta perkiraan sisa waktu. Butuh Chrome yang mendukung WebCodecs dan internet sekali untuk memuat pustaka pembuat MP4. Kalau tidak didukung, aplikasi otomatis memakai cara lama (merekam waktu nyata, 720p).
 
 ## Latar belakang saat foto/video diperkecil
 

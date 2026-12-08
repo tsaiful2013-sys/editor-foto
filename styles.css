@@ -195,3 +195,5 @@ input[type=color].dot{background:none}
 .xg{width:26px}.xg.L{left:-13px}.xg.R{right:-13px}
 .xg::before{left:10px;width:6px;top:2px;bottom:2px;opacity:.8}
 .xb.sel .xg::before{width:8px;left:9px;opacity:1;background:#ffd84a;box-shadow:0 0 0 1.5px rgba(0,0,0,.6)}
+.xb.k{background-color:#f97316}
+#k_list .chip{padding:2px;background:var(--bg)}#k_list canvas{display:block}
