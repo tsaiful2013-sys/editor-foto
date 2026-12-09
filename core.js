@@ -22,7 +22,7 @@ const COLORS=['#ffffff','#111111','#d4af37','#f5e6c8','#8c3b2e','#e75480','#1f3a
 const RATIOS={'9:16':[720,1280],'16:9':[1280,720],'1:1':[720,720],'4:5':[720,900]};
 const NFX={hi:0,sd:0,vb:0,wm:0,tn:0,hu:0,bw:0,fd:0,vg:0,gr:0,crv:null};
 const PRE={up:2,sharp:60,den:25,br:5,ct:12,sat:10,...NFX},NEU={up:1,sharp:0,den:0,br:0,ct:0,sat:0,...NFX};
-let ptf={s:1,x:0,y:0,r:0};
+let ptf={s:1,x:0,y:0,r:0},curTab='fix';
 const BGD={m:'solid',c1:'#000000',c2:'#1f3a5f',blur:60,ang:180};let bgs={...BGD},pcrop={x:0,y:0,w:1,h:1};
 let mode=null,img=null,proc=null,showOrig=false,busy=false,pend=false,fxDirty=false,fxDraft=false,phTex=null,phSrc=null;
 let clips=[],cur=0,playing=false,vids={},gains={},actx=null,recDest=null,voGain=null,vos=[],voSrcs=[],voMr=null,voStart=0,exRec=null,exCancel=false,exporting=false,resBlob=null,resExt='jpg';
