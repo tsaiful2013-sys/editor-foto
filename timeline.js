@@ -58,7 +58,7 @@ $('tlclips').addEventListener('click',e=>{
   if(Date.now()<noClick)return;
   const b=e.target.closest('.cb');if(!b)return;
   const i=+b.dataset.i;if(playing)pause();
-  $('tlscroll').scrollTo({left:(startOf(i)+len(clips[i])/2)*pps,behavior:'smooth'});
+  /* sengaja tidak menggeser garis waktu: posisi garis potong dijaga tetap */
 });
 let dsx=0,dss=0,dj=0,lpEdge=null,trimSt=null;
 $('tlclips').addEventListener('contextmenu',e=>e.preventDefault());

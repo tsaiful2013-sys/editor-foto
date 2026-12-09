@@ -70,7 +70,7 @@ function renderX(){
       if(Date.now()<noClick)return;select(L);
       const sec=Math.max(.2,w.e-w.s);
       if(sec*pps<90){pps=clamp(140/sec,pps,220);renderTL();renderX()}   /* pita pendek dilebarkan otomatis */
-      $('tlscroll').scrollTo({left:w.s*pps,behavior:'smooth'});
+      /* tidak menggeser garis waktu agar posisi garis potong tetap */
     };
     x.appendChild(d);return d;
   };
@@ -87,6 +87,7 @@ function renderX(){
     x.style.height=top+3*LH+2+'px';
   }else x.style.height=top?top+2+'px':'0';
   $('panel').style.setProperty('--xh',(x.style.display==='none'?0:(parseFloat(x.style.height)||0)+2)+'px');
+  try{fit();req()}catch(e){}   /* ukuran layar video disesuaikan lagi agar tidak menutupi tombol putar */
 }
 $('tlx').addEventListener('contextmenu',e=>e.preventDefault());
 $('tlx').addEventListener('pointerdown',e=>{
