@@ -74,7 +74,7 @@ function loop(){
       updClipUI();
     }else{pause();if(exporting)finishExport();else seekT(0);return}
   }
-  syncOv(Tnow(),true);draw();updTime();requestAnimationFrame(loop);
+  syncOv(Tnow(),true);draw();updTime();if(window.expHook)window.expHook();requestAnimationFrame(loop);
 }
 $('pp').onclick=()=>playing?pause():play();
 function updTime(ns){const T=Tnow();$('tlab').textContent=fmt(T)+' / '+fmt(total());if(!ns)syncScroll(T);if(previewing){const t=total();$('pvbar').firstChild.style.width=(t?T/t*100:0)+'%'}}

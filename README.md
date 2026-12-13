@@ -100,9 +100,20 @@ Tab **Stiker** (foto maupun video). Ketuk stiker untuk menambahkannya; stiker ba
 - **Atur seperti foto tambahan:** seret untuk memindah, cubit untuk memperbesar dan memutar, tombol **↻ Putar 90°**, pilihan warna, dan pengatur ukuran.
 - **Di garis waktu:** stiker punya pita oranye. Geser titik muncul, trim dengan pegangan kuning, dan **✂ Potong** seperti foto tambahan.
 
-## Ekspor MP4 1080×1920 yang halus
+## Ekspor MP4 yang halus dan lebih cepat
 
-Tombol **Simpan video** (tab Simpan) sekarang membuat **MP4 (H.264 + AAC), 30 fps**: 1080×1920 untuk layar 9:16, 1920×1080 untuk 16:9, 1080×1080 untuk 1:1, 1080×1350 untuk 4:5. Gambar dibuat frame demi frame, jadi tidak patah-patah walau HP lambat; ekspor bisa lebih lama dari durasi video, dan ada penunjuk persen serta perkiraan sisa waktu. Butuh Chrome yang mendukung WebCodecs dan internet sekali untuk memuat pustaka pembuat MP4. Kalau tidak didukung, aplikasi otomatis memakai cara lama (merekam waktu nyata, 720p).
+Di tab **Simpan** pilih resolusi **1080p (Full HD)** atau **720p (HD)**, lalu tekan **Simpan video**. Hasilnya MP4 (H.264 + AAC), 30 fps. Ukuran mengikuti rasio layar: 9:16 menjadi 1080×1920 (atau 720×1280), 16:9 menjadi 1920×1080, 1:1 menjadi 1080×1080, 4:5 menjadi 1080×1350.
+- **Cara kerja:** video diputar pelan dan setiap frame ditangkap tepat pada waktunya, tanpa lompat per frame, sehingga jauh lebih cepat daripada cara lama. Kecepatan putar menyesuaikan otomatis dengan kemampuan HP supaya tidak ada frame yang terlewat. Suara dicampur terpisah, jadi tetap sinkron. Layar dijaga tetap menyala selama proses.
+- **Cadangan otomatis:** kalau cara cepat gagal, dicoba cara presisi (lompat ke waktu tepat tiap frame, lebih lambat), lalu cara lama (rekam waktu nyata, 720p).
+- Butuh Chrome yang mendukung WebCodecs dan internet sekali untuk memuat pustaka pembuat MP4.
+
+## Subtitle mengikuti posisi
+
+Saat posisi satu subtitle digeser, semua subtitle ikut pindah ke posisi baru itu.
+
+## Font Parfumerie Script
+
+Parfumerie Script adalah font berlisensi (bawaan Canva), jadi tidak bisa disertakan di sini. Pilihan **Parfumerie Script** di aplikasi memakai font **Ballet** yang mirip. Kalau Anda punya berkas font itu dan berhak memakainya, simpan di folder `fonts/` repositori dengan nama `ParfumerieScript.woff2`, `ParfumerieScript.otf`, atau `ParfumerieScript.ttf`, maka aplikasi otomatis memakainya. Ada juga pilihan Ballet, Pinyon Script, Luxurious Script, Monsieur La Doulaise, dan Imperial Script.
 
 ## Latar belakang saat foto/video diperkecil
 

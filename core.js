@@ -15,7 +15,9 @@ const FONTS=[
 {n:'Pacifico',f:'Pacifico',w:400,i:0},{n:'Kaushan',f:'"Kaushan Script"',w:400,i:0},{n:'Courgette',f:'Courgette',w:400,i:0},
 {n:'Lobster',f:'Lobster',w:400,i:0},{n:'Caveat',f:'Caveat',w:700,i:0},{n:'Permanent Marker',f:'"Permanent Marker"',w:400,i:0},{n:'Amatic',f:'"Amatic SC"',w:700,i:0},
 {n:'Poppins',f:'Poppins',w:600,i:0},{n:'Raleway',f:'Raleway',w:700,i:0},{n:'Josefin',f:'"Josefin Sans"',w:600,i:0},{n:'Quicksand',f:'Quicksand',w:700,i:0},
-{n:'Oswald',f:'Oswald',w:600,i:0},{n:'Bebas Neue',f:'"Bebas Neue"',w:400,i:0},{n:'Anton',f:'Anton',w:400,i:0},{n:'Righteous',f:'Righteous',w:400,i:0}
+{n:'Oswald',f:'Oswald',w:600,i:0},{n:'Bebas Neue',f:'"Bebas Neue"',w:400,i:0},{n:'Anton',f:'Anton',w:400,i:0},{n:'Righteous',f:'Righteous',w:400,i:0},
+{n:'Parfumerie Script',f:'"Parfumerie Script","Ballet","Pinyon Script"',w:400,i:0},{n:'Ballet',f:'Ballet',w:400,i:0},{n:'Pinyon Script',f:'"Pinyon Script"',w:400,i:0},
+{n:'Luxurious Script',f:'"Luxurious Script"',w:400,i:0},{n:'Monsieur La Doulaise',f:'"Monsieur La Doulaise"',w:400,i:0},{n:'Imperial Script',f:'"Imperial Script"',w:400,i:0}
 ];
 const SHAPES=[['asli','Asli'],['kotak','Kotak'],['p34','Potret 3:4'],['l43','Lanskap 4:3'],['bulat','Bulat'],['oval','Oval'],['hati','Hati']];
 const COLORS=['#ffffff','#111111','#d4af37','#f5e6c8','#8c3b2e','#e75480','#1f3a5f','#2e7d5b'];

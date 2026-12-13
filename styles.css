@@ -197,3 +197,5 @@ input[type=color].dot{background:none}
 .xb.sel .xg::before{width:8px;left:9px;opacity:1;background:#ffd84a;box-shadow:0 0 0 1.5px rgba(0,0,0,.6)}
 .xb.k{background-color:#f97316}
 #k_list .chip{padding:2px;background:var(--bg)}#k_list canvas{display:block}
+/* font Parfumerie Script (berlisensi): taruh berkas fontnya di folder fonts/ bila Anda punya haknya; kalau tidak ada, dipakai font Ballet yang mirip */
+@font-face{font-family:"Parfumerie Script";src:local("Parfumerie Script"),url("fonts/ParfumerieScript.woff2") format("woff2"),url("fonts/ParfumerieScript.otf") format("opentype"),url("fonts/ParfumerieScript.ttf") format("truetype");font-display:swap}

@@ -116,7 +116,7 @@ cv.addEventListener('pointermove',e=>{
     if(drag.base){if(tap&&tap.moved){setBase({x:drag.t0.x+dx/W,y:drag.t0.y+dy/H});req()}return}
     if(isIn(L)){const cs=Math.cos(L.rot),sn=Math.sin(L.rot),pw=L.wf*W,ph=pw/arOf(L),rx=dx*cs+dy*sn,ry=-dx*sn+dy*cs;
       L.ix=clamp(drag.ix+rx/pw,-(L._mx||0),L._mx||0);L.iy=clamp(drag.iy+ry/ph,-(L._my||0),L._my||0)}
-    else{L.x=drag.lx+dx/W;L.y=drag.ly+dy/H;snap(L)}
+    else{L.x=drag.lx+dx/W;L.y=drag.ly+dy/H;snap(L);if(L.t==='sub')layers.forEach(o=>{if(o.t==='sub'){o.x=L.x;o.y=L.y}})}
     req()}
 });
 function up(e){
