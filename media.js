@@ -48,7 +48,7 @@ function stopVO(){voSrcs.forEach(s=>{try{s.stop()}catch(e){}});voSrcs=[]}
 function play(){
   if(mode!=='video'||!clips.length||playing)return;ensureAudio();actx.resume();
   if(Tnow()>=total()-.08)seekT(0);
-  playing=true;applyGain(cur);vid(cur).play().catch(()=>{});startVO(Tnow());$('pp').textContent='❚❚';loop();
+  playing=true;applyGain(cur);vid(cur).playbackRate=spdOf(clips[cur])*rateMul;vid(cur).play().catch(()=>{});startVO(Tnow());$('pp').textContent='❚❚';loop();
 }
 function pause(){
   if(voMr&&voMr.state==='recording')voMr.stop();
@@ -60,7 +60,7 @@ function seekT(t,ns){
   while(i<clips.length-1&&t>=acc+len(clips[i])){acc+=len(clips[i]);i++}
   const was=playing;if(was)pause();
   if(i!==cur)vid(cur).pause();
-  cur=i;vid(cur).currentTime=clips[i].a+(t-acc);updClipUI();updTime(ns);syncOv(t,false);req();
+  cur=i;vid(cur).currentTime=clips[i].a+(t-acc)*spdOf(clips[i]);vid(cur).playbackRate=spdOf(clips[i])*rateMul;updClipUI();updTime(ns);syncOv(t,false);req();
   if(was)play();
 }
 function loop(){
@@ -68,7 +68,7 @@ function loop(){
   const c=clips[cur],v=vid(cur);
   if(v.currentTime>=c.b-.05||v.ended){
     if(cur<clips.length-1){
-      const n=clips[cur+1],nv=vids[n.src];cur++;applyGain(cur);
+      const n=clips[cur+1],nv=vids[n.src];cur++;applyGain(cur);nv.playbackRate=spdOf(n)*rateMul;
       if(nv!==v){v.pause();nv.currentTime=n.a;nv.play().catch(()=>{})}
       else if(Math.abs(v.currentTime-n.a)>.15)v.currentTime=n.a;
       updClipUI();

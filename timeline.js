@@ -14,11 +14,15 @@ function renderTL(keep){
     const d=document.createElement('div');d.className='cb'+(i===cur?' sel':'')+(i===dragIdx?' lift':'');d.style.width=len(c)*pps+'px';d.dataset.i=i;
     const th=thumbs[c.src];
     if(th){const inn=document.createElement('div'),s0=Math.floor(c.a/th.step),s1=Math.ceil(c.b/th.step);inn.className='ci';
-      inn.style.marginLeft=-(c.a-s0*th.step)*pps+'px';
-      for(let k=s0;k<s1;k++){const t=document.createElement('div');t.className='th';t.style.width=th.step*pps+'px';if(th.imgs[k])t.style.backgroundImage='url('+th.imgs[k]+')';inn.appendChild(t)}
+      inn.style.marginLeft=-(c.a-s0*th.step)/spdOf(c)*pps+'px';
+      for(let k=s0;k<s1;k++){const t=document.createElement('div');t.className='th';t.style.width=th.step/spdOf(c)*pps+'px';if(th.imgs[k])t.style.backgroundImage='url('+th.imgs[k]+')';inn.appendChild(t)}
       d.appendChild(inn)}
     if(c.mute){const m=document.createElement('span');m.className='mlb';m.textContent='bisu';d.appendChild(m)}
-    (c.kf||[]).forEach(k=>{if(k.t<c.a||k.t>c.b)return;const m=document.createElement('i');m.className='kfm';m.style.left=(k.t-c.a)*pps+'px';d.appendChild(m)});
+    (c.kf||[]).forEach(k=>{if(k.t<c.a||k.t>c.b)return;const m=document.createElement('i');m.className='kfm';m.style.left=(k.t-c.a)/spdOf(c)*pps+'px';d.appendChild(m)});
+    const td=Math.min(c.td||.5,len(c)/2);
+    if(c.tin&&c.tin!=='none'){const m=document.createElement('i');m.className='trm l';m.style.width=td*pps+'px';d.appendChild(m)}
+    if(c.tout&&c.tout!=='none'){const m=document.createElement('i');m.className='trm r';m.style.width=td*pps+'px';d.appendChild(m)}
+    if(c.spd&&c.spd!==1){const m=document.createElement('span');m.className='mlb';m.style.left='auto';m.style.right='26px';m.textContent=c.spd+'×';d.appendChild(m)}
     const hl=document.createElement('b');hl.className='hd l';const hr=document.createElement('b');hr.className='hd r';d.appendChild(hl);d.appendChild(hr);
     box.appendChild(d)});
   drawRuler();renderX();if(!keep)syncScroll(Tnow());
@@ -45,7 +49,7 @@ function updClipUI(){
   [...$('tlclips').children].forEach((d,i)=>d.classList.toggle('sel',i===cur));
   const c=clips[cur];if(!c)return;
   $('c_vol').value=c.vol*100;$('c_vol_v').textContent=Math.round(c.vol*100);
-  $('c_mute').textContent=c.mute?'Bunyikan':'Bisukan';$('c_mute').classList.toggle('on',c.mute);updKf();
+  $('c_mute').textContent=c.mute?'Bunyikan':'Bisukan';$('c_mute').classList.toggle('on',c.mute);updKf();if(typeof syncClipFx==='function')syncClipFx();
 }
 $('tlscroll').addEventListener('scroll',()=>{
   const sl=$('tlscroll').scrollLeft;
@@ -80,12 +84,12 @@ function startTrim(){
   try{if(navigator.vibrate)navigator.vibrate(25)}catch(err){}
 }
 function trimApply(){
-  const t=trimSt;if(!t)return;const c=clips[t.i],dt=(dragX-dsx)/pps;
+  const t=trimSt;if(!t)return;const c=clips[t.i],sp=spdOf(c),dt=(dragX-dsx)/pps*sp;
   if(t.side==='L')c.a=clamp(t.a0+dt,0,t.b0-.2);else c.b=clamp(t.b0+dt,t.a0+.2,c.dur);
   const blk=t.blk,th=thumbs[c.src],inn=blk.firstChild&&blk.firstChild.classList&&blk.firstChild.classList.contains('ci')?blk.firstChild:null;
   blk.style.width=len(c)*pps+'px';
-  if(inn&&th)inn.style.marginLeft=-(c.a-t.s0*th.step)*pps+'px';
-  if(t.side==='L')$('tlscroll').scrollLeft=dss-(c.a-t.a0)*pps;
+  if(inn&&th)inn.style.marginLeft=-(c.a-t.s0*th.step)/sp*pps+'px';
+  if(t.side==='L')$('tlscroll').scrollLeft=dss-(c.a-t.a0)/sp*pps;
   try{vid(t.i).currentTime=t.side==='L'?c.a:Math.max(c.a,c.b-.05)}catch(err){}
   req();
 }
@@ -152,7 +156,7 @@ $('c_mute').onclick=()=>{const c=clips[cur];if(!c)return;c.mute=!c.mute;applyGai
 $('c_split').onclick=()=>{
   if(splitX())return;
   const c=clips[cur];if(!c)return;pause();const t=vid(cur).currentTime;
-  if(t-c.a>.2&&c.b-t>.2){clips.splice(cur+1,0,{...c,a:t,tf:{...c.tf},kf:(c.kf||[]).map(k=>({...k}))});c.b=t;renderTL();updClipUI();updTime()}
+  if(t-c.a>.2&&c.b-t>.2){clips.splice(cur+1,0,{...c,a:t,tin:'none',tf:{...c.tf},kf:(c.kf||[]).map(k=>({...k}))});c.b=t;c.tout='none';renderTL();updClipUI();updTime()}
   else alert('Geser garis tengah ke bagian dalam klip dulu, lalu tekan Potong.');
 };
 $('c_del').onclick=()=>{

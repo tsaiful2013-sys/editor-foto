@@ -147,9 +147,9 @@ $('s_text').addEventListener('input',()=>{if(sel&&sel.t==='sub'){sel.text=$('s_t
 document.querySelectorAll('#nrow button').forEach(b=>b.onclick=()=>{if(sel&&sel.t==='sub'){sel.n=+b.dataset.n;updUI();req()}});
 document.querySelectorAll('#sal button').forEach(b=>b.onclick=()=>{if(sel&&sel.t==='sub'){sel.al=b.dataset.al;updUI();req()}});
 document.querySelectorAll('#alrow button').forEach(b=>b.onclick=()=>{if(sel&&sel.t==='text'){sel.al=b.dataset.al;updUI();req();if(editing)posTa()}});
-swatches('sw_sfill',c=>{if(sel&&sel.t==='sub'){layers.forEach(o=>{if(o.t==='sub')o.fill=c});req()}});
-swatches('sw_shl',c=>{if(sel&&sel.t==='sub'){layers.forEach(o=>{if(o.t==='sub')o.hl=c});req()}});
-swatches('sw_sstr',c=>{if(sel&&sel.t==='sub'){layers.forEach(o=>{if(o.t==='sub'){o.stroke=c;if(!o.sw)o.sw=14}});req()}});
+swatches('sw_sfill',c=>{if(sel&&sel.t==='sub'){sel.fill=c;req()}});
+swatches('sw_shl',c=>{if(sel&&sel.t==='sub'){sel.hl=c;req()}});
+swatches('sw_sstr',c=>{if(sel&&sel.t==='sub'){sel.stroke=c;if(!sel.sw)sel.sw=14;req()}});
 bind('s_size',v=>sel.size=v/100);bind('s_y',v=>sel.y=v/100);
 bind('s_start',v=>sel.start=Math.min(v,sel.end-.3));bind('s_end',v=>sel.end=Math.max(v,sel.start+.3));
 function delSel(){

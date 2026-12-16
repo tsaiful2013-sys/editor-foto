@@ -12,7 +12,9 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const getMuxer=async()=>window.MP4MUXER||(window.MP4MUXER=await import(MUXER_URL));
 function expSize(){const t=EXPR[$('exp_res').value==='720'?'720':'1080'];return t[$('ratio').value]||t['9:16']}
 function setRate(r){
+  rateMul=r;
   Object.values(vids).forEach(v=>{try{v.playbackRate=r}catch(e){}});
+  try{vid(cur).playbackRate=spdOf(clips[cur])*r}catch(e){}
   layers.forEach(L=>{if(L.vid)try{L.el.playbackRate=r}catch(e){}});
 }
 function seekVid(v,t){
@@ -25,16 +27,16 @@ function seekVid(v,t){
 }
 async function seekFrame(T){
   let i=0,acc=0;while(i<clips.length-1&&T>=acc+len(clips[i])){acc+=len(clips[i]);i++}
-  cur=i;const v=vid(i);await seekVid(v,clips[i].a+(T-acc));
+  cur=i;const v=vid(i);await seekVid(v,clips[i].a+(T-acc)*spdOf(clips[i]));
   for(const L of layers){if(L.t==='img'&&L.vid){const w=winOf(L);if(T>=w.s&&T<w.e)await seekVid(L.el,L.a+(T-L.start))}}
   for(let k=0;k<100&&v.readyState<2;k++)await sleep(10);
 }
 async function mixAudio(){
   const RA=48000,N=Math.max(1,Math.ceil(total()*RA)),oc=new OfflineAudioContext(2,N,RA),dec={};
-  const add=(buf,start,off,dur,gain)=>{if(!buf||dur<=0)return;const s=oc.createBufferSource(),g=oc.createGain();s.buffer=buf;g.gain.value=gain;s.connect(g);g.connect(oc.destination);s.start(Math.max(0,start),Math.max(0,off),dur)};
+  const add=(buf,start,off,dur,gain,sp)=>{if(!buf||dur<=0)return;const s=oc.createBufferSource(),g=oc.createGain(),t0=Math.max(0,start);s.buffer=buf;if(sp&&sp!==1){s.playbackRate.value=sp;s.detune.value=-1200*Math.log2(sp)}g.gain.value=gain;s.connect(g);g.connect(oc.destination);s.start(t0,Math.max(0,off));s.stop(t0+dur)};
   for(let i=0;i<clips.length;i++){
     const c=clips[i];if(c.mute)continue;
-    try{if(!dec[c.src])dec[c.src]=await actx.decodeAudioData(await (await fetch(c.src)).arrayBuffer());add(dec[c.src],startOf(i),c.a,len(c),c.vol==null?1:c.vol)}catch(e){console.error(e)}
+    try{if(!dec[c.src])dec[c.src]=await actx.decodeAudioData(await (await fetch(c.src)).arrayBuffer());add(dec[c.src],startOf(i),c.a,len(c),c.vol==null?1:c.vol,spdOf(c))}catch(e){console.error(e)}
   }
   for(const o of vos)add(o.buf,o.start,o.a,o.b-o.a,o.vol==null?1:o.vol);
   for(const L of layers){

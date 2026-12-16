@@ -55,11 +55,13 @@ function draw(){
     if(!showOrig&&fxOn()){const g=glFrame(v);if(g){src=g;sw=g.width;sh=g.height}}
     const cr=clips[cur].crop,csw=cr?sw*cr.w:sw,csh=cr?sh*cr.h:sh;
     const k=fitMode==='cover'?Math.max(W/csw,H/csh):Math.min(W/csw,H/csh);
+    const tr=trProg(clips[cur]);if(tr){c.save();trPre(c,tr,W,H)}
     const tf=tfAt(clips[cur],v.currentTime)||TF0();
     if(fitMode!=='cover'||tf.s<1||tf.r||tf.x||tf.y)drawBg(c,src,sw,sh);
     c.save();c.translate(W/2+tf.x*W,H/2+tf.y*H);c.rotate(tf.r);c.scale(tf.s,tf.s);
     if(cr)c.drawImage(src,cr.x*sw,cr.y*sh,csw,csh,-csw*k/2,-csh*k/2,csw*k,csh*k);else c.drawImage(src,-sw*k/2,-sh*k/2,sw*k,sh*k);
     c.restore();
+    if(tr){trPost(c,tr,W,H);c.restore()}
   }
   if(!showOrig){const TT=mode==='video'?Tnow():0;layers.forEach(L=>drawLayer(c,L,W,H,TT))}
   if(!exporting&&!showOrig&&!previewing&&$('nsk').hidden){

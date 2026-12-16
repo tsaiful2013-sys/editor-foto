@@ -17,7 +17,7 @@ function updUI(){
   const t=sel&&sel.t==='text',p=sel&&sel.t==='img',sb=sel&&sel.t==='sub',v=p&&sel.vid;
   $('tctl').hidden=!t;$('tbtn').hidden=!t;$('thint').hidden=t;
   $('pctl').hidden=!p;$('pbtn').hidden=!p;$('phint').hidden=p;$('vctl').hidden=!v;
-  $('sctl').hidden=!sb;$('sbtn').hidden=!sb;$('kctl').hidden=!(sel&&sel.t==='stk');
+  $('sctl').hidden=!sb;$('sbtn').hidden=!sb;$('kctl').hidden=!(sel&&sel.t==='stk');if(sel&&sel.t==='sub'&&typeof syncSubCol==='function')syncSubCol();
   $('m_fr').classList.toggle('on',!inner);$('m_in').classList.toggle('on',inner);
   if(sel){sync();$('t_sh').classList.toggle('on',!!sel.sh);syncBI();$('p_sh').classList.toggle('on',!!sel.sh);
     [...$('fchips').children].forEach((c,i)=>c.classList.toggle('on',!!t&&i===sel.fi));

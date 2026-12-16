@@ -31,6 +31,7 @@ Lalu buka http://localhost:8000
 | latar.js | latar belakang foto/video (blur, warna, gradasi) dan tombol tebal/miring huruf |
 | stiker.js | stiker panah dan penunjuk yang bergerak (23 pilihan, termasuk yang bertulisan Beli di sini, dll.) |
 | ekspor.js | ekspor MP4 1080x1920 yang halus (frame demi frame, H.264 + AAC) dengan cadangan cara lama |
+| klipfx.js | kecepatan klip, transisi masuk/keluar, dan warna subtitle (berlaku untuk semua subtitle) |
 | crop.js | crop foto utama, klip video utama, serta foto/video tambahan |
 | kurva.js | editor kurva warna, kelompok pengaturan Perbaiki, filter siap pakai, posisi foto utama |
 | media.js | audio, muat video, pemutaran |
@@ -106,6 +107,17 @@ Di tab **Simpan** pilih resolusi **1080p (Full HD)** atau **720p (HD)**, lalu te
 - **Cara kerja:** video diputar pelan dan setiap frame ditangkap tepat pada waktunya, tanpa lompat per frame, sehingga jauh lebih cepat daripada cara lama. Kecepatan putar menyesuaikan otomatis dengan kemampuan HP supaya tidak ada frame yang terlewat. Suara dicampur terpisah, jadi tetap sinkron. Layar dijaga tetap menyala selama proses.
 - **Cadangan otomatis:** kalau cara cepat gagal, dicoba cara presisi (lompat ke waktu tepat tiap frame, lebih lambat), lalu cara lama (rekam waktu nyata, 720p).
 - Butuh Chrome yang mendukung WebCodecs dan internet sekali untuk memuat pustaka pembuat MP4.
+
+## Kecepatan klip dan transisi
+
+Tab **Klip**, untuk klip yang sedang dipilih (yang berada di garis tengah):
+- **Kecepatan:** geser dari 0,25× sampai 3×, atau ketuk 0,5× / 1× / 1,5× / 2× / 3×. Panjang klip di garis waktu ikut berubah, dan angka kecepatan tampil di pita klip. Suara mengikuti kecepatan dengan nada dijaga mendekati asli.
+- **Transisi:** pilihan **Masuk** dan **Keluar** untuk tiap klip: Pudar hitam, Pudar putih, Geser (kiri, kanan, atas, bawah), Zoom besar, Zoom kecil, Tirai (kiri, atas), dan Putar. **Lama transisi** diatur dengan slider (0,2 sampai 2 detik). Setelah memilih, transisinya diputar sebentar sebagai pratinjau. Tandanya terlihat sebagai gradasi putih di ujung pita klip. Saat klip dipotong, transisi masuk tetap di potongan pertama dan transisi keluar di potongan kedua.
+- Kecepatan dan transisi ikut terekam di undo, proyek tersimpan, hasil ekspor, dan subtitle otomatis.
+
+## Warna subtitle
+
+Di tab **Sub** ada tiga kotak warna: **Huruf**, **Sorot**, dan **Tepi**. Ketuk kotaknya untuk memilih warna. Perubahan berlaku untuk **semua subtitle**.
 
 ## Subtitle mengikuti posisi
 

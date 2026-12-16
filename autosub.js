@@ -160,9 +160,9 @@ async function startB(){
 }
 async function buildPCM(){
   ensureAudio();const R=16000;
-  const to16=async(buf,a,b)=>{
-    const len=Math.max(1,Math.ceil((b-a)*R)),oc=new OfflineAudioContext(1,len,R),s=oc.createBufferSource();
-    s.buffer=buf;s.connect(oc.destination);s.start(0,a,b-a);return (await oc.startRendering()).getChannelData(0);
+  const to16=async(buf,a,b,sp)=>{
+    sp=sp||1;const len=Math.max(1,Math.ceil((b-a)/sp*R)),oc=new OfflineAudioContext(1,len,R),s=oc.createBufferSource();
+    s.buffer=buf;if(sp!==1){s.playbackRate.value=sp;s.detune.value=-1200*Math.log2(sp)}s.connect(oc.destination);s.start(0,a);return (await oc.startRendering()).getChannelData(0);
   };
   if(SBS.kind==='vo'){const o=SBS.vo;return{data:await to16(o.buf,o.a,o.b),off:o.start,fails:[]}}
   const endT=Math.max(total(),...vos.map(o=>o.start+(o.b-o.a))),out=new Float32Array(Math.ceil(endT*R)+R),cache={},fails=[];
@@ -171,7 +171,7 @@ async function buildPCM(){
     sbMsg('Membaca suara klip '+(i+1)+' dari '+clips.length+'…');sbBar(.02+.08*i/clips.length);
     try{
       if(!cache[c.src]){const ab=await (await fetch(c.src)).arrayBuffer();cache[c.src]=await actx.decodeAudioData(ab)}
-      const seg=await to16(cache[c.src],c.a,c.b),at=Math.round(startOf(i)*R);
+      const seg=await to16(cache[c.src],c.a,c.b,spdOf(c)),at=Math.round(startOf(i)*R);
       out.set(seg.subarray(0,Math.max(0,Math.min(seg.length,out.length-at))),at);
     }catch(e){console.error(e);fails.push(i+1)}
   }

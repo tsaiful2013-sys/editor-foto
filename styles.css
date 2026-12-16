@@ -199,3 +199,7 @@ input[type=color].dot{background:none}
 #k_list .chip{padding:2px;background:var(--bg)}#k_list canvas{display:block}
 /* font Parfumerie Script (berlisensi): taruh berkas fontnya di folder fonts/ bila Anda punya haknya; kalau tidak ada, dipakai font Ballet yang mirip */
 @font-face{font-family:"Parfumerie Script";src:local("Parfumerie Script"),url("fonts/ParfumerieScript.woff2") format("woff2"),url("fonts/ParfumerieScript.otf") format("opentype"),url("fonts/ParfumerieScript.ttf") format("truetype");font-display:swap}
+.trm{position:absolute;top:0;bottom:0;left:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,rgba(255,255,255,.6),rgba(255,255,255,0))}
+.trm.r{left:auto;right:0;transform:scaleX(-1)}
+.cl{display:flex;align-items:center;gap:6px;font-size:.82rem}
+.cl input[type=color]{width:46px;height:32px;padding:0;border:1px solid var(--bd);border-radius:8px;background:none}

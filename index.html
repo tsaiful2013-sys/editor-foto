@@ -59,7 +59,11 @@
     <div id="tcs">
       <div id="tab_clip" hidden>
         <div class="row"><button id="kf_add" class="pri">◆ Tambah keyframe</button><button id="kf_reset">Reset posisi</button><span id="kf_info" class="hint"></span></div>
-        <div class="g2"><div class="s"><label>Volume klip<b id="c_vol_v"></b></label><input id="c_vol" type="range" min="0" max="100" value="100"></div></div>
+        <div class="g2"><div class="s"><label>Volume klip<b id="c_vol_v"></b></label><input id="c_vol" type="range" min="0" max="100" value="100"></div>
+          <div class="s"><label>Kecepatan<b id="c_spd_v"></b></label><input id="c_spd" type="range" min="25" max="300" step="5" value="100"></div></div>
+        <div class="chips" id="c_spd_ch"></div>
+        <div class="row"><select id="c_tin"></select><select id="c_tout"></select></div>
+        <div class="g2"><div class="s"><label>Lama transisi<b id="c_td_v"></b></label><input id="c_td" type="range" min="2" max="20" value="5"></div></div>
         <div class="row"><select id="ratio"><option value="9:16">Layar 9:16</option><option value="16:9">Layar 16:9</option><option value="1:1">Layar 1:1</option><option value="4:5">Layar 4:5</option></select>
           <select id="fitm"><option value="cover">Isi penuh</option><option value="contain">Muat semua</option></select></div>
         <p class="hint"></p>
@@ -86,10 +90,11 @@
           <div class="row"><button id="s_bd" style="font-weight:900;min-width:46px">B</button><button id="s_iy" style="font-style:italic;font-family:serif;min-width:46px">I</button></div>
           <div class="row" id="sal"><button data-al="left">Rata kiri</button><button data-al="center">Tengah</button><button data-al="right">Rata kanan</button></div>
           <div class="chips" id="fchips2"></div>
+          <div class="row" id="scol" style="gap:12px;align-items:center;flex-wrap:wrap"><label class="cl">Huruf <input type="color" id="s_cf" value="#ffffff"></label><label class="cl">Sorot <input type="color" id="s_ch" value="#ffd60a"></label><label class="cl">Tepi <input type="color" id="s_cs" value="#000000"></label></div>
+          <div hidden>
           <div class="sr"><span>Huruf</span><div class="sw" id="sw_sfill"></div></div>
           <div class="sr"><span>Sorot</span><div class="sw" id="sw_shl"></div></div>
           <div class="sr"><span>Tepi</span><div class="sw" id="sw_sstr"></div></div>
-          <div hidden>
           <div class="g2">
             <div class="s"><label>Mulai (detik)<b id="s_start_v"></b></label><input id="s_start" type="range" min="0" max="10" step="0.1" value="0"></div>
             <div class="s"><label>Selesai (detik)<b id="s_end_v"></b></label><input id="s_end" type="range" min="0" max="10" step="0.1" value="5"></div>
@@ -281,6 +286,7 @@
 <script src="menu-awal.js"></script>
 <script src="keyframe.js"></script>
 <script src="undo.js"></script>
+<script src="klipfx.js"></script>
 <script src="proyek.js"></script>
 <script src="rekam.js"></script>
 <script src="autosub.js"></script>
