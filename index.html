@@ -82,7 +82,7 @@
 
       <div id="tab_sub" hidden>
         <div class="row"><button id="addsub" class="pri">+ Subtitle</button><span id="sbtn" class="row" style="margin:0" hidden><button id="s_del">Hapus</button></span></div>
-        <div class="row"><button id="asub_vid">🔊 Dari suara video</button><button id="asub_txt">📝 Naskah</button><button id="asub_mdl">⬇ Model offline</button></div>
+        <div class="row"><button id="asub_vid">🔊 Dari suara video</button><button id="asub_txt">📝 Naskah</button><button id="asub_mdl">⬇ Model offline</button><button id="asub_kamus">📖 Kamus</button></div>
         <div class="chips" id="slist"></div>
         <div id="sctl" hidden>
           <textarea id="s_text" rows="2"></textarea>
@@ -246,10 +246,31 @@
   <p class="mt">Dipakai untuk membuat subtitle dari file video tanpa mikrofon. Cukup diunduh sekali, lalu bisa dipakai kapan saja tanpa internet.</p>
   <label class="opt"><input type="radio" name="mdlsel" value="tiny"><span><b>Ringan</b> · sekitar 40 MB<br><small>Paling cepat, akurasi bahasa Indonesia paling rendah.</small></span></label>
   <label class="opt"><input type="radio" name="mdlsel" value="base" checked><span><b>Seimbang</b> · sekitar 80 MB<br><small>Disarankan untuk HP.</small></span></label>
-  <label class="opt"><input type="radio" name="mdlsel" value="small"><span><b>Akurat</b> · sekitar 250 MB<br><small>Paling tepat, tetapi lambat dan berat di HP.</small></span></label>
+  <label class="opt"><input type="radio" name="mdlsel" value="small"><span><b>Akurat</b> · sekitar 250 MB<br><small>Paling tepat, tetapi lambat dan berat. Butuh HP yang kuat; di HP biasa aplikasi bisa tertutup sendiri.</small></span></label>
   <p class="hint" id="mdl_st"></p><div class="lv" id="mdl_pw" hidden><i id="mdl_bar"></i></div>
   <div class="row"><button id="mdl_later">Nanti saja</button><button id="mdl_go" class="pri">Unduh sekarang</button></div>
   <div class="row" id="mdl_r2" hidden><button id="mdl_del" style="flex:1">Hapus model dari perangkat</button></div></div></div>
+<div id="krv" hidden><div class="box">
+  <div class="nh"><b>Periksa teks dulu</b><button id="kr_ok" class="pri">✓ Masukkan ke video</button></div>
+  <p class="hint" id="kr_hint"></p>
+  <div id="kr_list"></div>
+  <div class="row"><input id="kr_f" placeholder="Cari kata"><input id="kr_r" placeholder="Ganti dengan"><button id="kr_all">Ganti semua</button></div>
+  <div class="row"><button id="kr_kamus">📖 Kamus</button><button id="kr_no">Batal</button></div>
+</div></div>
+<div id="kmd" hidden><div class="box">
+  <div class="nh"><b>📖 Kamus saya</b><button id="km_save" class="pri">Simpan</button></div>
+  <div class="bd">
+    <p class="hint" id="km_info"></p>
+    <label>Istilah tambahan (satu per baris)</label>
+    <textarea id="km_terms" rows="4" placeholder="contoh: Nani Gorden"></textarea>
+    <label>Koreksi: salah = benar (satu per baris)</label>
+    <textarea id="km_kor" rows="5" placeholder="contoh: gordon = gorden"></textarea>
+    <label class="cl"><input type="checkbox" id="km_auto"> Koreksi otomatis kata yang mirip</label>
+    <label class="cl"><input type="checkbox" id="km_cek"> Periksa dulu sebelum masuk video</label>
+    <div class="row"><button id="km_exp">⬆ Ekspor</button><button id="km_imp">⬇ Impor</button><button id="km_close">Tutup</button></div>
+    <input type="file" id="km_file" accept=".json,application/json" hidden>
+  </div>
+</div></div>
 <div id="nsk" hidden><div class="box nskb">
   <div class="nh"><b>Edit keterangan</b><button id="nsk_y" class="pri">✓ Terapkan</button></div>
   <canvas id="nsk_pv"></canvas>
@@ -290,6 +311,7 @@
 <script src="proyek.js"></script>
 <script src="rekam.js"></script>
 <script src="autosub.js"></script>
+<script src="kamus.js"></script>
 <script src="folder.js"></script>
 <script src="pratinjau.js"></script>
 <script src="pwa.js"></script>

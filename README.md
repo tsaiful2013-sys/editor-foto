@@ -32,6 +32,7 @@ Lalu buka http://localhost:8000
 | stiker.js | stiker panah dan penunjuk yang bergerak (23 pilihan, termasuk yang bertulisan Beli di sini, dll.) |
 | ekspor.js | ekspor MP4 1080x1920 yang halus (frame demi frame, H.264 + AAC) dengan cadangan cara lama |
 | klipfx.js | kecepatan klip, transisi masuk/keluar, dan warna subtitle (berlaku untuk semua subtitle) |
+| kamus.js | kamus istilah (gorden, internet, elektronik, pertukangan, rumah tangga, kata ajakan beli), koreksi otomatis teks subtitle, layar Periksa dulu, dan belajar dari koreksi |
 | crop.js | crop foto utama, klip video utama, serta foto/video tambahan |
 | kurva.js | editor kurva warna, kelompok pengaturan Perbaiki, filter siap pakai, posisi foto utama |
 | media.js | audio, muat video, pemutaran |
@@ -118,6 +119,18 @@ Tab **Klip**, untuk klip yang sedang dipilih (yang berada di garis tengah):
 ## Warna subtitle
 
 Di tab **Sub** ada tiga kotak warna: **Huruf**, **Sorot**, dan **Tepi**. Ketuk kotaknya untuk memilih warna. Perubahan berlaku untuk **semua subtitle**.
+
+## Kamus dan periksa teks subtitle
+
+Hasil suara-ke-teks disaring dulu sebelum masuk video (untuk suara video maupun voice over). Semuanya berjalan di HP, gratis, dan tanpa internet.
+- **Koreksi otomatis:** kata yang salah dengar diperbaiki memakai kamus bawaan (sekitar 460 istilah: gorden, internet/modem, elektronik, pertukangan, alat rumah tangga, merek, dan kata ajakan beli) serta daftar salah-dengar umum, misalnya gordon menjadi gorden, smoking menjadi smokring, check out menjadi checkout. Kata umum tidak diubah.
+- **Layar Periksa dulu:** setelah menekan **Pakai**, muncul daftar kalimat. Kalimat yang diubah otomatis diberi warna kuning dan keterangan perubahannya. Tombol ↩ mengembalikan teks asli dari mesin, tombol ✕ membuang kalimat. **Ganti semua** mengganti satu kata di semua kalimat. Tekan **Masukkan ke video** bila sudah benar.
+- **Belajar dari koreksi:** perbaikan yang Anda ketik diingat dan dipakai otomatis lain kali.
+- **Kamus saya** (tombol 📖 Kamus di tab Sub): tambah istilah, tambah koreksi (salah = benar), matikan koreksi otomatis atau layar periksa, serta ekspor/impor ke berkas `kamus-saya.json` untuk cadangan atau pindah HP. Data kamus tersimpan di HP dan tidak terhapus oleh pembaruan aplikasi.
+
+## Model suara offline tidak terhapus saat pembaruan
+
+Sebelumnya, setiap pembaruan aplikasi ikut menghapus semua cache, termasuk model suara yang sudah diunduh. Sekarang service worker hanya menghapus cache aplikasinya sendiri (yang berawalan `studio-`). Aplikasi juga meminta browser menjaga data situs agar tidak dibersihkan sendiri. Tombol **Hapus cache** di menu awal tetap menyimpan model.
 
 ## Subtitle mengikuti posisi
 
