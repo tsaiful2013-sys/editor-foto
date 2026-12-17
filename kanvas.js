@@ -102,14 +102,14 @@ cv.addEventListener('pointerdown',e=>{
     drag=L?{L,sx:e.clientX,sy:e.clientY,lx:L.x,ly:L.y,ix:L.ix||0,iy:L.iy||0}:(mode==='video'&&clips.length?{base:true,sx:e.clientX,sy:e.clientY,t0:{...(tfAt(clips[cur],vid(cur).currentTime)||TF0())}}:mode==='foto'?{base:true,sx:e.clientX,sy:e.clientY,t0:{...ptf}}:null)}
   else if(ptrs.size===2&&!sel&&((mode==='video'&&clips.length)||mode==='foto')){const[a,b]=[...ptrs.values()];pinch={base:true,d0:Math.hypot(b.x-a.x,b.y-a.y)||1,a0:Math.atan2(b.y-a.y,b.x-a.x),t0:{...(mode==='foto'?ptf:(tfAt(clips[cur],vid(cur).currentTime)||TF0()))}};tap=null;drag=null}
   else if(ptrs.size===2&&sel){const[a,b]=[...ptrs.values()];
-    pinch={L:sel,d0:Math.hypot(b.x-a.x,b.y-a.y)||1,a0:Math.atan2(b.y-a.y,b.x-a.x),s0:isIn(sel)?sel.iz:sel.t!=='img'?sel.size:sel.wf,r0:sel.rot};tap=null;drag=null}
+    pinch={L:sel,d0:Math.hypot(b.x-a.x,b.y-a.y)||1,a0:Math.atan2(b.y-a.y,b.x-a.x),s0:isIn(sel)?sel.iz:(sel.t!=='img'&&sel.t!=='stk')?sel.size:sel.wf,r0:sel.rot};tap=null;drag=null}
 });
 cv.addEventListener('pointermove',e=>{
   if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pinch&&ptrs.size>=2){const[a,b]=[...ptrs.values()],d=Math.hypot(b.x-a.x,b.y-a.y),an=Math.atan2(b.y-a.y,b.x-a.x),L=pinch.L,s=pinch.s0*d/pinch.d0;
     if(pinch.base){const r0=pinch.t0.r+(an-pinch.a0),mm=((r0+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;setBase({s:pinch.t0.s*d/pinch.d0,r:Math.abs(mm)<.06?0:r0});req();return}
     if(isIn(L))L.iz=clamp(s,1,5);
-    else{if(L.t!=='img')L.size=clamp(s,.015,.6);else L.wf=clamp(s,.04,1.5);
+    else{if(L.t!=='img'&&L.t!=='stk'){L.size=clamp(s,.015,.6);if(L.t==='sub')layers.forEach(o=>{if(o.t==='sub')o.size=L.size})}else L.wf=clamp(s,.04,1.5);
       const r=pinch.r0+(an-pinch.a0),m=((r+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;L.rot=Math.abs(m)<.06?0:r}
     sync();req()}
   else if(drag&&ptrs.size===1){
