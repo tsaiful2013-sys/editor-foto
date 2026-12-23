@@ -1,8 +1,8 @@
 /* ---------- panel ---------- */
 function showTab(t){
   document.querySelectorAll('#rail button').forEach(b=>b.classList.toggle('act',b.dataset.t===t));
-  ['clip','vo','sub','fix','txt','pic','stk','out'].forEach(n=>$('tab_'+n).hidden=n!==t);
-  curTab=t;if(mode==='video')renderX();
+  ['clip','vo','sub','fix','txt','pic','stk','fx','out'].forEach(n=>$('tab_'+n).hidden=n!==t);
+  curTab=t;if(mode==='video')renderX();if(t==='fx'&&typeof syncFx==='function')syncFx();
 }
 document.querySelectorAll('#rail button[data-t]').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
 function select(L){sel=L;if(L)showTab(L.t==='text'?'txt':L.t==='sub'?'sub':L.t==='stk'?'stk':'pic');updUI();req()}

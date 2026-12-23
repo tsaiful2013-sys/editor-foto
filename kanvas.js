@@ -62,6 +62,7 @@ function draw(){
     if(cr)c.drawImage(src,cr.x*sw,cr.y*sh,csw,csh,-csw*k/2,-csh*k/2,csw*k,csh*k);else c.drawImage(src,-sw*k/2,-sh*k/2,sw*k,sh*k);
     c.restore();
     if(tr){trPost(c,tr,W,H);c.restore()}
+    if(clips[cur].fxk)fxApply(c,W,H,clips[cur]);
   }
   if(!showOrig){const TT=mode==='video'?Tnow():0;layers.forEach(L=>drawLayer(c,L,W,H,TT))}
   if(!exporting&&!showOrig&&!previewing&&$('nsk').hidden){

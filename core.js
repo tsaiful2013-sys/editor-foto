@@ -81,7 +81,7 @@ function setFx(o){
 function begin(m,keep){
   layers=[];sel=null;inner=false;proc=null;clips=[];cur=0;vos=[];selVO=null;showOrig=false;ptf={s:1,x:0,y:0,r:0};bgs={...BGD};pcrop={x:0,y:0,w:1,h:1};if(m==='video')img=null;
   mode=m;const v=m==='video';if(!keep){newProject(m);gridN=0;$('gridsel').value='0'}
-  ['clip','vo','sub'].forEach(t=>document.querySelector('#rail [data-t="'+t+'"]').hidden=!v);
+  ['clip','vo','sub','fx'].forEach(t=>document.querySelector('#rail [data-t="'+t+'"]').hidden=!v);
   $('tbar').hidden=!v;$('tl').hidden=!v;$('ttool').hidden=!v;$('panel').classList.toggle('v',v);$('up').hidden=v;
   $('hfoto').hidden=v;$('ph_reset').hidden=v;$('bcrop').textContent=v?'✂ Crop klip':'✂ Crop foto';$('hvid').hidden=!v;$('ovlbl').hidden=!v;$('foto_out').hidden=v;$('vid_out').hidden=!v;
   setFx(v?NEU:PRE);renderVO();

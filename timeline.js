@@ -23,6 +23,7 @@ function renderTL(keep){
     if(c.tin&&c.tin!=='none'){const m=document.createElement('i');m.className='trm l';m.style.width=td*pps+'px';d.appendChild(m)}
     if(c.tout&&c.tout!=='none'){const m=document.createElement('i');m.className='trm r';m.style.width=td*pps+'px';d.appendChild(m)}
     if(c.spd&&c.spd!==1){const m=document.createElement('span');m.className='mlb';m.style.left='auto';m.style.right='26px';m.textContent=c.spd+'×';d.appendChild(m)}
+    if(c.fxk){const m=document.createElement('span');m.className='mlb';m.style.left='auto';m.style.right='52px';m.textContent='✦';d.appendChild(m)}
     const hl=document.createElement('b');hl.className='hd l';const hr=document.createElement('b');hr.className='hd r';d.appendChild(hl);d.appendChild(hr);
     box.appendChild(d)});
   drawRuler();renderX();if(!keep)syncScroll(Tnow());

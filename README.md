@@ -33,6 +33,7 @@ Lalu buka http://localhost:8000
 | ekspor.js | ekspor MP4 1080x1920 yang halus (frame demi frame, H.264 + AAC) dengan cadangan cara lama |
 | klipfx.js | kecepatan klip, transisi masuk/keluar, dan warna subtitle (berlaku untuk semua subtitle) |
 | kamus.js | kamus istilah (gorden, internet, elektronik, pertukangan, rumah tangga, kata ajakan beli), koreksi otomatis teks subtitle, layar Periksa dulu, dan belajar dari koreksi |
+| efek.js | efek untuk klip video (bersinar, bergetar, blur, dan lainnya) |
 | crop.js | crop foto utama, klip video utama, serta foto/video tambahan |
 | kurva.js | editor kurva warna, kelompok pengaturan Perbaiki, filter siap pakai, posisi foto utama |
 | media.js | audio, muat video, pemutaran |
@@ -119,6 +120,10 @@ Tab **Klip**, untuk klip yang sedang dipilih (yang berada di garis tengah):
 ## Warna subtitle
 
 Di tab **Sub** ada tiga kotak warna: **Huruf**, **Sorot**, dan **Tepi**. Ketuk kotaknya untuk memilih warna. Perubahan berlaku untuk **semua subtitle**.
+
+## Efek klip
+
+Tab **Efek** (khusus editor video) memberi satu efek pada klip yang sedang dipilih (yang berada di garis tengah): **Bersinar**, **Bersinar denyut**, **Bergetar**, **Gempa**, **Blur**, **Blur bergetar**, **Getar RGB**, **Glitch**, **Zoom denyut**, **Goyang**, **Kilat**, **Mosaik**, **Cermin**, dan **Film lama**. Atur **Kekuatan** dan **Kecepatan** dengan slider. Efek berlaku untuk seluruh klip; untuk sebagian video saja, potong klipnya dulu. Klip berefek ditandai ✦ di pita. Efek tampil di pratinjau, hasil, dan ekspor, serta ikut tersimpan di proyek dan undo.
 
 ## Kamus dan periksa teks subtitle
 
