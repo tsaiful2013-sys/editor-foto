@@ -34,6 +34,7 @@ Lalu buka http://localhost:8000
 | klipfx.js | kecepatan klip, transisi masuk/keluar, dan warna subtitle (berlaku untuk semua subtitle) |
 | kamus.js | kamus istilah (gorden, internet, elektronik, pertukangan, rumah tangga, kata ajakan beli), koreksi otomatis teks subtitle, layar Periksa dulu, dan belajar dari koreksi |
 | efek.js | efek untuk klip video (bersinar, bergetar, blur, dan lainnya) |
+| pilihan.js | pilihan kustom (kecil, bisa digulir, ada keterangan) pengganti daftar pilihan bawaan browser |
 | crop.js | crop foto utama, klip video utama, serta foto/video tambahan |
 | kurva.js | editor kurva warna, kelompok pengaturan Perbaiki, filter siap pakai, posisi foto utama |
 | media.js | audio, muat video, pemutaran |
@@ -120,6 +121,13 @@ Tab **Klip**, untuk klip yang sedang dipilih (yang berada di garis tengah):
 ## Warna subtitle
 
 Di tab **Sub** ada tiga kotak warna: **Huruf**, **Sorot**, dan **Tepi**. Ketuk kotaknya untuk memilih warna. Perubahan berlaku untuk **semua subtitle**.
+
+## Tab Animasi, tab Efek, dan pilihan kustom
+
+- **Animasi:** transisi **Masuk** dan **Keluar** untuk klip yang dipilih, plus **Lama transisi**. Kecepatan klip tetap di tab **Klip**.
+- **Efek:** daftar kecil yang bisa digulir; setiap efek punya keterangan singkat. Kekuatan dan kecepatan diatur dengan slider.
+- **Pilihan kustom:** semua daftar pilihan (transisi, rasio layar, isi penuh/muat semua, kualitas ekspor, resolusi foto, grid) memakai daftar kecil buatan aplikasi, bukan daftar hitam besar bawaan browser, lengkap dengan keterangan.
+- **Pemeriksaan versi:** di menu awal, bagian bawah, tertulis nomor versi. Kalau ada berkas yang belum diganti saat pembaruan, tertulis berkas apa yang perlu diganti.
 
 ## Efek klip
 

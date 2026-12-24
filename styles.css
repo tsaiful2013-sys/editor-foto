@@ -218,3 +218,12 @@ input[type=color].dot{background:none}
 #krv .kb{flex:none;padding:6px 8px}
 #krv .row button,#kmd .row button{flex:1;padding:9px 4px;font-size:.78rem}
 #krv .row input{flex:2;min-width:0;padding:7px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font:inherit;font-size:.85rem}
+/* pilihan kustom (pengganti daftar bawaan browser) */
+.pk{position:relative;flex:1;min-width:0}
+.pkb{width:100%;display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--fg);font-size:.82rem;text-align:left}
+.pkb .pkl{opacity:.6;font-size:.72rem;flex:none}.pkb .pkv{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.pkb i{opacity:.6;font-style:normal;font-size:.7rem;flex:none}
+#pkbg{position:fixed;inset:0;z-index:59;background:transparent}
+.pkp{position:fixed;z-index:60;background:var(--card);border:1px solid var(--bd);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.35);overflow-y:auto;padding:4px}
+.pkl2{max-height:190px;overflow-y:auto;border:1px solid var(--bd);border-radius:12px;padding:4px;background:var(--card);margin-bottom:6px}
+.pki{padding:7px 10px;border-radius:8px}.pki b{display:block;font-size:.84rem}.pki small{display:block;font-size:.72rem;color:var(--mut);line-height:1.25;margin-top:1px}
+.pki.on{background:rgba(91,155,255,.16);box-shadow:inset 3px 0 0 var(--ac)}

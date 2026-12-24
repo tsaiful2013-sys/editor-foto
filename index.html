@@ -36,6 +36,7 @@
     </div>
     <div class="tags"><span>Pertajam</span><span>Potong</span><span>Voice over</span><span>Subtitle</span><span>Overlay video</span><span>Bingkai</span><span>Grid</span></div>
     <div class="tags util"><label class="pick">Buka file proyek<input id="impf2" type="file"></label><span id="bfolder2">Folder penyimpanan</span><span id="bclean2">Bersihkan cache</span></div>
+    <div id="ver" class="hint" style="text-align:center;font-size:.7rem;margin-top:10px"></div>
     <div class="projs" id="projs" hidden><div class="ph">Proyek saya</div><div id="plist"></div></div>
   </div>
 </div>
@@ -47,7 +48,7 @@
       <div id="cwrap"><canvas id="cv"></canvas><textarea id="ted" hidden wrap="off" spellcheck="false"></textarea></div>
     </div>
     <div id="rail">
-      <button data-t="clip" hidden>Klip</button><button data-t="fx" hidden>Efek</button><button data-t="vo" hidden>Suara</button><button data-t="fix">Perbaiki</button><button data-t="txt">Teks</button><button data-t="sub" hidden>Sub</button><button data-t="pic">Foto</button><button data-t="stk">Stiker</button><button data-t="out">Simpan</button><button id="bpv" class="pri">Pratinjau</button>
+      <button data-t="clip" hidden>Klip</button><button data-t="an" hidden>Animasi</button><button data-t="fx" hidden>Efek</button><button data-t="vo" hidden>Suara</button><button data-t="fix">Perbaiki</button><button data-t="txt">Teks</button><button data-t="sub" hidden>Sub</button><button data-t="pic">Foto</button><button data-t="stk">Stiker</button><button data-t="out">Simpan</button><button id="bpv" class="pri">Pratinjau</button>
       <div id="ur"><button id="bundo" disabled title="Urungkan">↶</button><button id="bredo" disabled title="Ulangi">↷</button></div>
     </div>
   </div>
@@ -62,8 +63,6 @@
         <div class="g2"><div class="s"><label>Volume klip<b id="c_vol_v"></b></label><input id="c_vol" type="range" min="0" max="100" value="100"></div>
           <div class="s"><label>Kecepatan<b id="c_spd_v"></b></label><input id="c_spd" type="range" min="25" max="300" step="5" value="100"></div></div>
         <div class="chips" id="c_spd_ch"></div>
-        <div class="row"><select id="c_tin"></select><select id="c_tout"></select></div>
-        <div class="g2"><div class="s"><label>Lama transisi<b id="c_td_v"></b></label><input id="c_td" type="range" min="2" max="20" value="5"></div></div>
         <div class="row"><select id="ratio"><option value="9:16">Layar 9:16</option><option value="16:9">Layar 16:9</option><option value="1:1">Layar 1:1</option><option value="4:5">Layar 4:5</option></select>
           <select id="fitm"><option value="cover">Isi penuh</option><option value="contain">Muat semua</option></select></div>
         <p class="hint"></p>
@@ -196,8 +195,13 @@
         </div>
       </div>
 
+      <div id="tab_an" hidden>
+        <div class="row"><select id="c_tin"></select><select id="c_tout"></select></div>
+        <div class="g2"><div class="s"><label>Lama transisi<b id="c_td_v"></b></label><input id="c_td" type="range" min="2" max="20" value="5"></div></div>
+        <p class="hint">Transisi masuk tampil di awal klip dan transisi keluar di akhir klip. Setelah memilih, transisinya diputar sebentar sebagai contoh. Garis putih di ujung pita klip menandai transisi yang aktif.</p>
+      </div>
       <div id="tab_fx" hidden>
-        <div class="chips wrap" id="fx_ch"></div>
+        <div class="pkl2" id="fx_list"></div>
         <div class="g2">
           <div class="s"><label>Kekuatan<b id="fx_a_v"></b></label><input id="fx_a" type="range" min="5" max="100" value="60"></div>
           <div class="s"><label>Kecepatan<b id="fx_s_v"></b></label><input id="fx_s" type="range" min="2" max="30" value="10"></div>
@@ -317,6 +321,7 @@
 <script src="undo.js"></script>
 <script src="klipfx.js"></script>
 <script src="efek.js"></script>
+<script src="pilihan.js"></script>
 <script src="proyek.js"></script>
 <script src="rekam.js"></script>
 <script src="autosub.js"></script>

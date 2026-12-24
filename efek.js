@@ -1,7 +1,7 @@
 /* ---------- efek klip: bersinar, bergetar, blur, dan lainnya (seperti di CapCut) ----------
    Satu efek per klip, dengan kekuatan dan kecepatan. Efek berlaku untuk seluruh klip yang dipilih;
    untuk sebagian video saja, potong klipnya dulu. Tampil di pratinjau, hasil, dan ekspor. */
-const FXN=[['none','Tanpa'],['glow','Bersinar'],['glow_pulse','Bersinar denyut'],['shake','Bergetar'],['quake','Gempa'],['blur','Blur'],['blur_shake','Blur bergetar'],['rgb','Getar RGB'],['glitch','Glitch'],['zoom_pulse','Zoom denyut'],['wobble','Goyang'],['flash','Kilat'],['mosaic','Mosaik'],['mirror','Cermin'],['retro','Film lama']];
+const FXN=[['none','Tanpa','Tanpa efek'],['glow','Bersinar','Cahaya lembut menyala di bagian terang'],['glow_pulse','Bersinar denyut','Bersinar yang berdenyut pelan'],['shake','Bergetar','Getaran halus seperti kamera dipegang tangan'],['quake','Gempa','Getaran kuat, cocok untuk momen seru'],['blur','Blur','Buram lembut, cocok untuk latar'],['blur_shake','Blur bergetar','Buram sambil bergetar, kesan kaget'],['rgb','Getar RGB','Warna merah-hijau-biru bergeser, kesan digital'],['glitch','Glitch','Gambar rusak sesaat, garis melompat'],['zoom_pulse','Zoom denyut','Membesar-mengecil mengikuti irama'],['wobble','Goyang','Gambar miring ke kiri dan kanan'],['flash','Kilat','Kilatan putih berkala'],['mosaic','Mosaik','Gambar menjadi kotak-kotak'],['mirror','Cermin','Sisi kiri dicerminkan ke kanan'],['retro','Film lama','Warna sepia, kedip, dan goresan film']];
 const FXC=[];
 const fxr=x=>{x=Math.sin(x)*43758.5453;return x-Math.floor(x)};
 function fxTmp(i,w,h){let e=FXC[i];if(!e)e=FXC[i]=document.createElement('canvas');if(e.width!==w||e.height!==h){e.width=w;e.height=h}return e}
@@ -44,21 +44,42 @@ function fxApply(c,W,H,cl){
   }
   c.restore();
 }
-/* ---- tampilan pilihan efek ---- */
-FXN.forEach(([k,n])=>{const b=document.createElement('button');b.className='chip';b.dataset.k=k;b.textContent=n;b.onclick=()=>klipSetFx(k);$('fx_ch').appendChild(b)});
+/* ---- tampilan pilihan efek: daftar kecil yang bisa digulir, dengan keterangan ---- */
+FXN.forEach(([k,n,d])=>{const it=document.createElement('div');it.className='pki';it.dataset.k=k;const b=document.createElement('b'),s=document.createElement('small');b.textContent=n;s.textContent=d;it.appendChild(b);it.appendChild(s);it.onclick=()=>klipSetFx(k);$('fx_list').appendChild(it)});
 function klipSetFx(k){
   const c=clips[cur];if(!c)return;
   c.fxk=k==='none'?'':k;if(c.fxk){if(c.fxa==null)c.fxa=60;if(!c.fxs)c.fxs=10}
   syncFx();renderTL(true);checkpoint();req();
 }
 function syncFx(){
-  const c=clips[cur];if(!c)return;
-  [...$('fx_ch').children].forEach(b=>b.classList.toggle('on',b.dataset.k===(c.fxk||'none')));
+  const c=clips[cur];if(!c)return;let on=null;
+  [...$('fx_list').children].forEach(b=>{const o=b.dataset.k===(c.fxk||'none');b.classList.toggle('on',o);if(o)on=b});
+  if(on&&curTab==='fx'&&on.scrollIntoView)on.scrollIntoView({block:'nearest'});
   const a=c.fxa==null?60:c.fxa,s=c.fxs||10;$('fx_a').value=a;$('fx_a_v').textContent=a;$('fx_s').value=s;$('fx_s_v').textContent=(s/10)+'×';
 }
 $('fx_a').addEventListener('input',()=>{const c=clips[cur];if(!c)return;c.fxa=+$('fx_a').value;$('fx_a_v').textContent=c.fxa;req()});
 $('fx_s').addEventListener('input',()=>{const c=clips[cur];if(!c)return;c.fxs=+$('fx_s').value;$('fx_s_v').textContent=(c.fxs/10)+'×';req()});
 ['fx_a','fx_s'].forEach(id=>$(id).addEventListener('change',()=>checkpoint()));
 const syncClipFx0=syncClipFx;syncClipFx=function(){syncClipFx0();syncFx()};   /* ikut diperbarui saat klip berganti */
+/* tombol tab Animasi dan Efek serta tampilan tab dikelola di sini juga, supaya tetap muncul walau berkas lain belum diganti */
+const begin0=begin;begin=function(m,keep){const r=begin0(m,keep);['an','fx'].forEach(t=>{const b=document.querySelector('#rail [data-t="'+t+'"]');if(b)b.hidden=m!=='video'});return r};
+const showTab0=showTab;showTab=function(t){
+  showTab0(t);curTab=t;
+  if($('tab_an'))$('tab_an').hidden=t!=='an';if($('tab_fx'))$('tab_fx').hidden=t!=='fx';
+  if(t==='fx')syncFx();if(t==='an')syncClipFx();
+  if(mode==='video'&&typeof renderX==='function')renderX();
+};
 /* pratinjau bergerak saat tab Efek terbuka dan video berhenti */
 setInterval(()=>{const c=clips[cur];if(mode==='video'&&curTab==='fx'&&c&&c.fxk&&!playing&&!exporting&&!previewing)req()},70);
+/* pemeriksaan versi: tampil di menu awal kalau ada berkas yang belum diganti */
+(function(){
+  const miss=[],s=f=>{try{return String(f)}catch(e){return''}};
+  if(!/fxApply/.test(s(draw)))miss.push('kanvas.js');
+  if(!/fxk/.test(s(renderTL)))miss.push('timeline.js');
+  if(!/curTab/.test(s(renderX)))miss.push('subtitle.js');
+  if(typeof rateMul==='undefined')miss.push('core.js');
+  if(!/rateMul/.test(s(play)))miss.push('media.js');
+  const el=document.getElementById('ver');
+  if(el){el.textContent='Versi 1.3'+(miss.length?' · perlu diganti: '+miss.join(', '):'');if(miss.length)el.style.color='#ffb020'}
+  if(miss.length)console.warn('Berkas belum diperbarui:',miss.join(', '));
+})();
