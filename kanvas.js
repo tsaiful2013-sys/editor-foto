@@ -14,6 +14,7 @@ function shp(c,s,w,h,r){
 function drawLayer(c,L,w,h,T){
   if(L.t==='sub'){drawSub(c,L,w,h,T);return}
   if(L.t==='stk'){drawStk(c,L,w,h,T);return}
+  if(L.t==='text'){if(mode==='video'&&L.start!=null){const ww=winOf(L);L._act=T>=ww.s&&T<ww.e;if(!L._act)return}else L._act=true}
   if(L.t==='img'&&!L._inFx&&(L.fxk||(L.tin&&L.tin!=='none')||(L.tout&&L.tout!=='none')))return ovFxDraw(c,L,w,h,T);
   c.save();c.translate(L.x*w,L.y*h);c.rotate(L.rot);
   if(L.t==='text'){

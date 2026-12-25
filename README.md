@@ -142,6 +142,15 @@ Di tab **Sub** ada tiga kotak warna: **Huruf**, **Sorot**, dan **Tepi**. Ketuk k
 - **Pemeriksaan versi** di menu awal menyebut berkas yang belum terganti. Berkas tambahan (animov.js) tetap aman walaupun efek.js belum terganti, dan bagian tampilan tidak lagi bisa memutus pemutaran atau pemotongan.
 - **Video yang gagal dibaca** (kesalahan media) dibuka ulang otomatis dari berkas asalnya satu kali.
 
+## Tombol potong, hapus, bisukan, dan geser mengikuti pita aktif
+
+Baris tombol di bawah garis waktu (**Potong, Hapus, Bisukan, ← Geser, Geser →**) bekerja untuk pita yang sedang aktif, sesuai tab yang terbuka:
+- **Klip, Animasi, Efek, Perbaiki, Simpan:** klip utama.
+- **Suara:** voice over yang dipilih. **Teks:** teks. **Sub:** subtitle. **Overlay:** foto/video overlay. **Stiker:** stiker.
+- Tulisan kecil di atas tombol menunjukkan sasarannya. Kalau belum ada pita yang dipilih di tab itu, aplikasi meminta Anda mengetuk pitanya dulu.
+- **Geser** untuk klip utama menukar urutan klip. Untuk pita lain, tombol menggeser waktunya 0,1 detik per ketukan (tahan untuk bergeser terus). **Bisukan** hanya muncul untuk klip, voice over, dan video overlay.
+- **Teks** sekarang punya pita sendiri di tab Teks, sehingga lama munculnya bisa dipotong, digeser, dan dibelah. Teks baru muncul selama 4 detik dari posisi garis tengah.
+
 ## Penjaga dan catatan galat
 
 - Kalau satu bingkai gagal digambar, pemutaran tidak lagi berhenti; galatnya dicatat dan bingkai berikutnya tetap berjalan.

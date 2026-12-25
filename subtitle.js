@@ -57,7 +57,7 @@ function thumbOf(L){
 }
 function renderX(){
   const x=$('tlx');if(mode!=='video'||dragging)return;x.innerHTML='';
-  const ovs=layers.filter(L=>(L.t==='img'&&curTab==='pic')||(L.t==='stk'&&curTab==='stk')).map(L=>({L,w:winOf(L)})).sort((p,q)=>p.w.s-q.w.s),ends=[];
+  const ovs=layers.filter(L=>(L.t==='img'&&curTab==='pic')||(L.t==='stk'&&curTab==='stk')||(L.t==='text'&&curTab==='txt')).map(L=>({L,w:winOf(L)})).sort((p,q)=>p.w.s-q.w.s),ends=[];
   ovs.forEach(m=>{let k=ends.findIndex(e=>e<=m.w.s+1e-6);if(k<0)k=Math.min(ends.length,3);ends[k]=Math.max(ends[k]||0,m.w.e);m.lane=k});
   const nl=ends.length,OH=30,RS=19,subs=curTab==='sub'?layers.filter(L=>L.t==='sub'):[],hasA=vos.length>0&&curTab==='vo';
   x.style.display=(nl||subs.length||hasA)?'block':'none';$('panel').classList.remove('xl');
@@ -74,7 +74,7 @@ function renderX(){
     };
     x.appendChild(d);return d;
   };
-  ovs.forEach(m=>{const d=mk(m.L,m.w,m.L.t==='stk'?'v k':'v',m.lane*OH+2,OH-4),u=thumbOf(m.L);if(u)d.style.backgroundImage='url('+u+')'});
+  ovs.forEach(m=>{const d=mk(m.L,m.w,m.L.t==='stk'?'v k':m.L.t==='text'?'v t':'v',m.lane*OH+2,OH-4),u=thumbOf(m.L);if(u)d.style.backgroundImage='url('+u+')';if(m.L.t==='text'){const sp=document.createElement('span');sp.className='xlb';sp.textContent=String(m.L.text||'').replace(/\n/g,' ').slice(0,28);d.appendChild(sp)}});
   subs.forEach(L=>mk(L,winOf(L),'s',nl*OH+1,RS-4));
   if(hasA){
     for(let i=0;i<3;i++){const ln=document.createElement('div');ln.className='ln';ln.style.top=top+i*LH+'px';x.appendChild(ln)}
@@ -216,7 +216,7 @@ function endMoveX(){
 }
 /* potong: berlaku untuk foto/video tambahan dan subtitle yang sedang dipilih */
 function splitX(){
-  const L=sel;if(mode!=='video'||!L||(L.t!=='img'&&L.t!=='sub'&&L.t!=='stk'))return false;
+  const L=sel;if(mode!=='video'||!L||(L.t!=='img'&&L.t!=='sub'&&L.t!=='stk'&&L.t!=='text'))return false;
   const T=Tnow(),w=winOf(L);
   if(T-w.s<.3||w.e-T<.3){toast('Garis tengah harus berada di dalam pita yang dipilih. Ketuk area kosong untuk memotong video utama.',3200);return true}
   pause();const i=layers.indexOf(L);

@@ -71,14 +71,15 @@ if(vst)vst.addEventListener('error',e=>{
 /* pemeriksaan versi: menunjukkan berkas mana yang belum terganti (berlaku setelah semua berkas termuat) */
 window.addEventListener('load',()=>{
   const miss=[],s=f=>{try{return String(f)}catch(e){return''}},has=n=>{try{return typeof eval(n)!=='undefined'}catch(e){return false}};
-  [['fxApplyG','efek.js'],['klipSetFx','efek.js'],['pkEnhance','pilihan.js'],['ovFxDraw','animov.js'],['PhotoEl','animov.js'],['applySpd','klipfx.js'],['trProg','klipfx.js'],['kmBuild','kamus.js'],['drawStk','stiker.js']].forEach(([n,f])=>{if(!has(n))miss.push(f)});
+  [['fxApplyG','efek.js'],['klipSetFx','efek.js'],['pkEnhance','pilihan.js'],['ovFxDraw','animov.js'],['PhotoEl','animov.js'],['applySpd','klipfx.js'],['trProg','klipfx.js'],['kmBuild','kamus.js'],['drawStk','stiker.js'],['aksSync','aksi.js']].forEach(([n,f])=>{if(!has(n))miss.push(f)});
   if(!/fxApply/.test(s(draw)))miss.push('kanvas.js');
   if(!/fxk/.test(s(renderTL)))miss.push('timeline.js');
-  if(!/curTab/.test(s(renderX)))miss.push('subtitle.js');
+  if(!/curTab==='txt'/.test(s(renderX)))miss.push('subtitle.js');
+  if(!/L\.start!=null/.test(s(drawLayer)))miss.push('kanvas.js');
   if(!has('rateMul'))miss.push('core.js');
   if(!/rateMul/.test(s(play)))miss.push('media.js');
   if(!/isContextLost/.test(s(glFrame)))miss.push('gl.js');
   const el=document.getElementById('ver'),u=[...new Set(miss)];
-  if(el){el.textContent='Versi 1.6'+(u.length?' · perlu diganti: '+u.join(', '):'');el.style.color=u.length?'#ffb020':''}
+  if(el){el.textContent='Versi 1.7'+(u.length?' · perlu diganti: '+u.join(', '):'');el.style.color=u.length?'#ffb020':''}
   if(u.length)jagaLog('versi','Berkas belum diperbarui: '+u.join(', '));
 });

@@ -47,6 +47,7 @@ $('m_fr').onclick=()=>{inner=false;updUI();req()};$('m_in').onclick=()=>{inner=t
 $('t_edit').onclick=()=>{if(sel&&sel.t==='text')editText(sel)};
 $('addt').onclick=()=>{
   const L={t:'text',text:'Ketik di sini',fi:0,al:'center',fill:'#ffffff',stroke:'#000000',sw:12,sh:false,x:.5,y:.5,size:.08,rot:0,_w:0,_h:0};
+  if(mode==='video'){const T0=Tnow(),tt=total();L.start=T0;L.end=Math.min(tt,T0+4);if(L.end-L.start<1){L.start=Math.max(0,tt-4);L.end=tt}}
   layers.push(L);loadF(L);select(L);editText(L);
 };
 $('fadd').addEventListener('change',e=>{
