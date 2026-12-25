@@ -4,7 +4,7 @@ const JG={max:25};
 function jagaGet(){try{return JSON.parse(localStorage.getItem('sv_err')||'[]')}catch(e){return[]}}
 function jagaShow(){
   const el=document.getElementById('errlog');if(!el)return;
-  const n=jagaGet().length;el.textContent=n?'Catatan galat: '+n+' (ketuk untuk menyalin)':'';
+  const n=jagaGet().length;el.textContent=n?'Catatan galat: '+n+' (ketuk untuk menyalin dan mengosongkan)':'';
 }
 function jagaLog(tag,e){
   try{
@@ -62,24 +62,25 @@ if(vst)vst.addEventListener('error',e=>{
   el.onclick=async()=>{
     const head=['Studio Foto & Video','HP: '+navigator.userAgent,'RAM perkiraan: '+(navigator.deviceMemory||'?')+' GB, inti CPU: '+(navigator.hardwareConcurrency||'?')].join('\n');
     const txt=head+'\n\n'+jagaGet().map(x=>x.t+' ['+x.k+'] '+x.m+(x.n>1?' x'+x.n:'')+(x.s?'\n    '+x.s:'')).join('\n');
-    try{await navigator.clipboard.writeText(txt);if(typeof toast==='function')toast('Catatan galat disalin. Tempel di chat.',2800)}
+    try{await navigator.clipboard.writeText(txt);try{localStorage.removeItem('sv_err')}catch(x){}jagaShow();if(typeof toast==='function')toast('Catatan galat disalin dan dikosongkan. Tempel di chat.',3000)}
     catch(e){if(typeof toast==='function')toast('Tidak bisa menyalin otomatis.',2500)}
   };
   jagaShow();
 })();
 
 /* pemeriksaan versi: menunjukkan berkas mana yang belum terganti (berlaku setelah semua berkas termuat) */
-window.addEventListener('load',()=>{
+function jagaCheckVersi(){
   const miss=[],s=f=>{try{return String(f)}catch(e){return''}},has=n=>{try{return typeof eval(n)!=='undefined'}catch(e){return false}};
   [['fxApplyG','efek.js'],['klipSetFx','efek.js'],['pkEnhance','pilihan.js'],['ovFxDraw','animov.js'],['PhotoEl','animov.js'],['applySpd','klipfx.js'],['trProg','klipfx.js'],['kmBuild','kamus.js'],['drawStk','stiker.js'],['aksSync','aksi.js']].forEach(([n,f])=>{if(!has(n))miss.push(f)});
-  if(!/fxApply/.test(s(draw)))miss.push('kanvas.js');
+  if(!/fxApply/.test(s(draw0)))miss.push('kanvas.js');   /* draw0 = fungsi asli; draw sudah dibungkus oleh jaga.js */
+  if(!/L\.start!=null/.test(s(drawLayer)))miss.push('kanvas.js');
   if(!/fxk/.test(s(renderTL)))miss.push('timeline.js');
   if(!/curTab==='txt'/.test(s(renderX)))miss.push('subtitle.js');
-  if(!/L\.start!=null/.test(s(drawLayer)))miss.push('kanvas.js');
   if(!has('rateMul'))miss.push('core.js');
   if(!/rateMul/.test(s(play)))miss.push('media.js');
   if(!/isContextLost/.test(s(glFrame)))miss.push('gl.js');
   const el=document.getElementById('ver'),u=[...new Set(miss)];
-  if(el){el.textContent='Versi 1.7'+(u.length?' · perlu diganti: '+u.join(', '):'');el.style.color=u.length?'#ffb020':''}
-  if(u.length)jagaLog('versi','Berkas belum diperbarui: '+u.join(', '));
-});
+  if(el){el.textContent='Versi 1.7a'+(u.length?' · perlu diganti: '+u.join(', '):'');el.style.color=u.length?'#ffb020':''}
+  return u;
+}
+window.addEventListener('load',jagaCheckVersi);
