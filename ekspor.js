@@ -35,7 +35,7 @@ async function mixAudio(){
   const RA=48000,N=Math.max(1,Math.ceil(total()*RA)),oc=new OfflineAudioContext(2,N,RA),dec={};
   const add=(buf,start,off,dur,gain,sp)=>{if(!buf||dur<=0)return;const s=oc.createBufferSource(),g=oc.createGain(),t0=Math.max(0,start);s.buffer=buf;if(sp&&sp!==1){s.playbackRate.value=sp;s.detune.value=-1200*Math.log2(sp)}g.gain.value=gain;s.connect(g);g.connect(oc.destination);s.start(t0,Math.max(0,off));s.stop(t0+dur)};
   for(let i=0;i<clips.length;i++){
-    const c=clips[i];if(c.mute)continue;
+    const c=clips[i];if(c.mute||c.photo)continue;
     try{if(!dec[c.src])dec[c.src]=await actx.decodeAudioData(await (await fetch(c.src)).arrayBuffer());add(dec[c.src],startOf(i),c.a,len(c),c.vol==null?1:c.vol,spdOf(c))}catch(e){console.error(e)}
   }
   for(const o of vos)add(o.buf,o.start,o.a,o.b-o.a,o.vol==null?1:o.vol);

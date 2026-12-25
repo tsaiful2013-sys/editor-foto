@@ -14,6 +14,7 @@ function shp(c,s,w,h,r){
 function drawLayer(c,L,w,h,T){
   if(L.t==='sub'){drawSub(c,L,w,h,T);return}
   if(L.t==='stk'){drawStk(c,L,w,h,T);return}
+  if(L.t==='img'&&!L._inFx&&(L.fxk||(L.tin&&L.tin!=='none')||(L.tout&&L.tout!=='none')))return ovFxDraw(c,L,w,h,T);
   c.save();c.translate(L.x*w,L.y*h);c.rotate(L.rot);
   if(L.t==='text'){
     const px=L.size*w;c.font=fstr(L,px);c.textAlign=L.al||'center';c.textBaseline='middle';c.lineJoin='round';c.miterLimit=2;
@@ -51,7 +52,7 @@ function draw(){
   c.fillStyle='#000';c.fillRect(0,0,W,H);
   if(mode==='foto'){const bs=showOrig?img:proc;if(ptf.s<1||ptf.r||ptf.x||ptf.y)drawBg(c,bs,bs.width||bs.naturalWidth,bs.height||bs.naturalHeight);c.save();c.translate(W/2+ptf.x*W,H/2+ptf.y*H);c.rotate(ptf.r);c.scale(ptf.s,ptf.s);c.drawImage(bs,-W/2,-H/2,W,H);c.restore()}
   else if(v){
-    let src=v,sw=v.videoWidth,sh=v.videoHeight;
+    let src=v.dr||v,sw=v.videoWidth,sh=v.videoHeight;
     if(!showOrig&&fxOn()){const g=glFrame(v);if(g){src=g;sw=g.width;sh=g.height}}
     const cr=clips[cur].crop,csw=cr?sw*cr.w:sw,csh=cr?sh*cr.h:sh;
     const k=fitMode==='cover'?Math.max(W/csw,H/csh):Math.min(W/csw,H/csh);

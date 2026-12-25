@@ -35,6 +35,7 @@ Lalu buka http://localhost:8000
 | kamus.js | kamus istilah (gorden, internet, elektronik, pertukangan, rumah tangga, kata ajakan beli), koreksi otomatis teks subtitle, layar Periksa dulu, dan belajar dari koreksi |
 | efek.js | efek untuk klip video (bersinar, bergetar, blur, dan lainnya) |
 | pilihan.js | pilihan kustom (kecil, bisa digulir, ada keterangan) pengganti daftar pilihan bawaan browser |
+| animov.js | foto sebagai klip utama (jam virtual), animasi dan efek untuk foto/video overlay |
 | crop.js | crop foto utama, klip video utama, serta foto/video tambahan |
 | kurva.js | editor kurva warna, kelompok pengaturan Perbaiki, filter siap pakai, posisi foto utama |
 | media.js | audio, muat video, pemutaran |
@@ -122,12 +123,24 @@ Tab **Klip**, untuk klip yang sedang dipilih (yang berada di garis tengah):
 
 Di tab **Sub** ada tiga kotak warna: **Huruf**, **Sorot**, dan **Tepi**. Ketuk kotaknya untuk memilih warna. Perubahan berlaku untuk **semua subtitle**.
 
+## Foto sebagai klip utama, dan efek untuk overlay
+
+- **Foto sebagai klip utama:** tombol **+** di ujung pita klip (dan pilihan galeri di menu awal) menerima video **dan foto**. Foto menjadi klip bertanda "Foto" dengan lama bawaan 5 detik. Atur lama dengan slider **Lama foto** di tab Klip, atau tarik ujung pita klip. Foto bisa dipotong, digeser urutannya, diberi keyframe, crop, transisi, efek, dan ikut ekspor.
+- **Tab Overlay** (dulu bernama Foto di editor video): tempat menambah foto dan video yang ditumpuk di atas video utama.
+- **Animasi dan Efek untuk overlay:** pilih overlay (ketuk di layar atau pita), lalu buka tab **Animasi** atau **Efek**. Tulisan "Berlaku untuk" di bagian atas tab menunjukkan sasarannya. Tanpa overlay terpilih, pengaturan berlaku untuk klip utama.
+
 ## Tab Animasi, tab Efek, dan pilihan kustom
 
 - **Animasi:** transisi **Masuk** dan **Keluar** untuk klip yang dipilih, plus **Lama transisi**. Kecepatan klip tetap di tab **Klip**.
 - **Efek:** daftar kecil yang bisa digulir; setiap efek punya keterangan singkat. Kekuatan dan kecepatan diatur dengan slider.
 - **Pilihan kustom:** semua daftar pilihan (transisi, rasio layar, isi penuh/muat semua, kualitas ekspor, resolusi foto, grid) memakai daftar kecil buatan aplikasi, bukan daftar hitam besar bawaan browser, lengkap dengan keterangan.
 - **Pemeriksaan versi:** di menu awal, bagian bawah, tertulis nomor versi. Kalau ada berkas yang belum diganti saat pembaruan, tertulis berkas apa yang perlu diganti.
+
+## Penjaga dan catatan galat
+
+- Kalau satu bingkai gagal digambar, pemutaran tidak lagi berhenti; galatnya dicatat dan bingkai berikutnya tetap berjalan.
+- Kalau konteks WebGL (untuk penajaman dan koreksi warna) hilang karena memori HP penuh, aplikasi membuatnya ulang otomatis. Sebelumnya, kondisi ini membuat layar hitam sampai aplikasi dibuka ulang.
+- Kegagalan memutar video, kesalahan media, dan berhentinya aplikasi mendadak saat dipakai dicatat di HP. Di menu awal, ketuk tulisan **Catatan galat** untuk menyalinnya, lalu tempel di chat agar penyebabnya bisa dianalisis.
 
 ## Efek klip
 

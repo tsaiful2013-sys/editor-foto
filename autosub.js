@@ -167,7 +167,7 @@ async function buildPCM(){
   if(SBS.kind==='vo'){const o=SBS.vo;return{data:await to16(o.buf,o.a,o.b),off:o.start,fails:[]}}
   const endT=Math.max(total(),...vos.map(o=>o.start+(o.b-o.a))),out=new Float32Array(Math.ceil(endT*R)+R),cache={},fails=[];
   for(let i=0;i<clips.length;i++){
-    const c=clips[i];if(c.mute)continue;
+    const c=clips[i];if(c.mute||c.photo)continue;
     sbMsg('Membaca suara klip '+(i+1)+' dari '+clips.length+'…');sbBar(.02+.08*i/clips.length);
     try{
       if(!cache[c.src]){const ab=await (await fetch(c.src)).arrayBuffer();cache[c.src]=await actx.decodeAudioData(ab)}

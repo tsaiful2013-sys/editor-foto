@@ -27,6 +27,7 @@ function initGL(){
   if(gl)return gl;if(glFail)return null;
   try{
     glc=document.createElement('canvas');gl=glc.getContext('webgl',{preserveDrawingBuffer:true});if(!gl)throw'nogl';
+    glc.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;glc=null;gltex=null;lutTex=null;lutDirty=true;if(window.jagaLog)jagaLog('webgl','Konteks WebGL hilang (biasanya karena memori penuh); dibuat ulang otomatis')},false);
     const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
     const p=gl.createProgram();gl.attachShader(p,mk(gl.VERTEX_SHADER,VS));gl.attachShader(p,mk(gl.FRAGMENT_SHADER,FS));gl.linkProgram(p);
     if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw'link';gl.useProgram(p);
@@ -54,13 +55,14 @@ function setFxU(pw,ph){
   const u=crvActive();gl.uniform1f(U.ul,u?1:0);if(u&&lutDirty)uploadLut();
 }
 function glFrame(v){
+  if(gl&&gl.isContextLost&&gl.isContextLost()){gl=null;glc=null;gltex=null;lutTex=null;lutDirty=true;if(window.jagaLog)jagaLog('webgl','Konteks WebGL hilang (biasanya karena memori penuh); dibuat ulang otomatis')}
   if(!initGL())return null;
   const vw=v.videoWidth,vh=v.videoHeight,k=Math.min(1,1280/Math.max(vw,vh)),w=Math.round(vw*k),h=Math.round(vh*k);
   if(glc.width!==w||glc.height!==h){glc.width=w;glc.height=h}
   gl.viewport(0,0,w,h);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,gltex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
-  try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v)}catch(e){return null}
+  try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v.dr||v)}catch(e){return null}
   setFxU(1/vw,1/vh);
-  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);return glc;
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(gl.isContextLost&&gl.isContextLost())return null;return glc;
 }
 
 /* ---------- penajaman foto (WebGL, real time) ---------- */

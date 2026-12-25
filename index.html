@@ -30,13 +30,14 @@
       <div class="tile t2">
         <div class="art"><canvas id="art2"></canvas><span class="pill">VIDEO</span><div class="play"><i><svg width="16" height="16" viewBox="0 0 16 16"><path d="M5 2.5 L13 8 L5 13.5Z" fill="#4f46e5"/></svg></i></div></div>
         <h2>Edit Video</h2><p>Potong, suara, subtitle</p>
-        <label class="go pick">Pilih dari galeri<input id="vf1" type="file" accept="video/*" multiple></label>
+        <label class="go pick">Pilih dari galeri<input id="vf1" type="file" accept="video/*,image/*" multiple></label>
         <label class="go alt pick">Rekam dengan kamera<input id="vf2" type="file" accept="video/*" capture="environment"></label>
       </div>
     </div>
     <div class="tags"><span>Pertajam</span><span>Potong</span><span>Voice over</span><span>Subtitle</span><span>Overlay video</span><span>Bingkai</span><span>Grid</span></div>
     <div class="tags util"><label class="pick">Buka file proyek<input id="impf2" type="file"></label><span id="bfolder2">Folder penyimpanan</span><span id="bclean2">Bersihkan cache</span></div>
     <div id="ver" class="hint" style="text-align:center;font-size:.7rem;margin-top:10px"></div>
+    <div id="errlog" class="hint" style="text-align:center;font-size:.7rem;margin-top:4px;color:#ffb020;cursor:pointer"></div>
     <div class="projs" id="projs" hidden><div class="ph">Proyek saya</div><div id="plist"></div></div>
   </div>
 </div>
@@ -55,7 +56,7 @@
 
   <div id="panel">
     <div id="tbar" hidden><span id="tlab">0:00 / 0:00</span><button id="pp" class="pri">▶</button><span id="tzoom"><button id="zo">−</button><button id="zi">+</button></span></div>
-    <div id="tl" hidden><div id="tlscroll"><div id="tltrack"><div id="tlruler"></div><div id="tlrow"><div id="spl"></div><div id="tlclips"></div><label id="addtile" class="btn pick">+<input id="vadd" type="file" accept="video/*" multiple></label><div id="spr"></div></div><div id="tlx"></div></div></div><div id="phead"></div></div>
+    <div id="tl" hidden><div id="tlscroll"><div id="tltrack"><div id="tlruler"></div><div id="tlrow"><div id="spl"></div><div id="tlclips"></div><label id="addtile" class="btn pick">+<input id="vadd" type="file" accept="video/*,image/*" multiple></label><div id="spr"></div></div><div id="tlx"></div></div></div><div id="phead"></div></div>
     <div id="ttool" class="row" hidden><button id="c_split" class="pri">✂ Potong</button><button id="c_del">Hapus</button><button id="c_mute">Bisukan</button><button id="c_left">← Geser</button><button id="c_right">Geser →</button></div>
     <div id="tcs">
       <div id="tab_clip" hidden>
@@ -63,6 +64,7 @@
         <div class="g2"><div class="s"><label>Volume klip<b id="c_vol_v"></b></label><input id="c_vol" type="range" min="0" max="100" value="100"></div>
           <div class="s"><label>Kecepatan<b id="c_spd_v"></b></label><input id="c_spd" type="range" min="25" max="300" step="5" value="100"></div></div>
         <div class="chips" id="c_spd_ch"></div>
+        <div class="g2" id="c_pd_row" hidden><div class="s"><label>Lama foto (detik)<b id="c_pd_v"></b></label><input id="c_pdur" type="range" min="1" max="60" step="0.5" value="5"></div></div>
         <div class="row"><select id="ratio"><option value="9:16">Layar 9:16</option><option value="16:9">Layar 16:9</option><option value="1:1">Layar 1:1</option><option value="4:5">Layar 4:5</option></select>
           <select id="fitm"><option value="cover">Isi penuh</option><option value="contain">Muat semua</option></select></div>
         <p class="hint"></p>
@@ -196,11 +198,13 @@
       </div>
 
       <div id="tab_an" hidden>
+        <p class="hint" id="an_tg"></p>
         <div class="row"><select id="c_tin"></select><select id="c_tout"></select></div>
         <div class="g2"><div class="s"><label>Lama transisi<b id="c_td_v"></b></label><input id="c_td" type="range" min="2" max="20" value="5"></div></div>
         <p class="hint">Transisi masuk tampil di awal klip dan transisi keluar di akhir klip. Setelah memilih, transisinya diputar sebentar sebagai contoh. Garis putih di ujung pita klip menandai transisi yang aktif.</p>
       </div>
       <div id="tab_fx" hidden>
+        <p class="hint" id="fx_tg"></p>
         <div class="pkl2" id="fx_list"></div>
         <div class="g2">
           <div class="s"><label>Kekuatan<b id="fx_a_v"></b></label><input id="fx_a" type="range" min="5" max="100" value="60"></div>
@@ -322,10 +326,12 @@
 <script src="klipfx.js"></script>
 <script src="efek.js"></script>
 <script src="pilihan.js"></script>
+<script src="animov.js"></script>
 <script src="proyek.js"></script>
 <script src="rekam.js"></script>
 <script src="autosub.js"></script>
 <script src="kamus.js"></script>
+<script src="jaga.js"></script>
 <script src="folder.js"></script>
 <script src="pratinjau.js"></script>
 <script src="pwa.js"></script>
