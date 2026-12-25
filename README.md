@@ -136,6 +136,12 @@ Di tab **Sub** ada tiga kotak warna: **Huruf**, **Sorot**, dan **Tepi**. Ketuk k
 - **Pilihan kustom:** semua daftar pilihan (transisi, rasio layar, isi penuh/muat semua, kualitas ekspor, resolusi foto, grid) memakai daftar kecil buatan aplikasi, bukan daftar hitam besar bawaan browser, lengkap dengan keterangan.
 - **Pemeriksaan versi:** di menu awal, bagian bawah, tertulis nomor versi. Kalau ada berkas yang belum diganti saat pembaruan, tertulis berkas apa yang perlu diganti.
 
+## Pembaruan tanpa berkas yang tertinggal
+
+- **Service worker selalu memeriksa versi terbaru ke server** (bukan salinan lama dari cache browser), sehingga berkas yang baru diunggah tidak lagi tercampur dengan versi lama.
+- **Pemeriksaan versi** di menu awal menyebut berkas yang belum terganti. Berkas tambahan (animov.js) tetap aman walaupun efek.js belum terganti, dan bagian tampilan tidak lagi bisa memutus pemutaran atau pemotongan.
+- **Video yang gagal dibaca** (kesalahan media) dibuka ulang otomatis dari berkas asalnya satu kali.
+
 ## Penjaga dan catatan galat
 
 - Kalau satu bingkai gagal digambar, pemutaran tidak lagi berhenti; galatnya dicatat dan bingkai berikutnya tetap berjalan.

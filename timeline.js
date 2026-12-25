@@ -51,7 +51,7 @@ function updClipUI(){
   [...$('tlclips').children].forEach((d,i)=>d.classList.toggle('sel',i===cur));
   const c=clips[cur];if(!c)return;
   $('c_vol').value=c.vol*100;$('c_vol_v').textContent=Math.round(c.vol*100);
-  $('c_mute').textContent=c.mute?'Bunyikan':'Bisukan';$('c_mute').classList.toggle('on',c.mute);updKf();if(typeof syncClipFx==='function')syncClipFx();
+  $('c_mute').textContent=c.mute?'Bunyikan':'Bisukan';$('c_mute').classList.toggle('on',c.mute);updKf();try{if(typeof syncClipFx==='function')syncClipFx()}catch(e){if(window.jagaLog)jagaLog('ui',e)}
 }
 $('tlscroll').addEventListener('scroll',()=>{
   const sl=$('tlscroll').scrollLeft;

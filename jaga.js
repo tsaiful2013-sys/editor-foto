@@ -29,8 +29,25 @@ if(typeof HTMLMediaElement!=='undefined'){
     return r;
   };
 }
+JG.rec=new Set();
+function jagaRecover(v){
+  let file=null;const k=Object.keys(vids).find(x=>vids[x]===v);
+  if(k){const c=clips.find(c=>c.src===k);if(c)file=c.file}
+  if(!file){const L=layers.find(L=>L.el===v);if(L)file=L.file}
+  if(!file||!file.size)return false;
+  const t=v.currentTime||0;
+  try{
+    v.src=URL.createObjectURL(file);v.load();
+    v.addEventListener('loadedmetadata',()=>{try{v.currentTime=t}catch(x){}if(typeof req==='function')req()},{once:true});
+    jagaLog('pulih','Sumber video dibuka ulang setelah gagal dibaca');if(typeof toast==='function')toast('Memulihkan video…',2000);return true;
+  }catch(e){return false}
+}
 const vst=document.getElementById('vstore');
-if(vst)vst.addEventListener('error',e=>{const v=e.target;jagaLog('video','kesalahan media kode '+(v&&v.error?v.error.code+' '+(v.error.message||''):'?'))},true);
+if(vst)vst.addEventListener('error',e=>{
+  const v=e.target,code=v&&v.error?v.error.code:0;
+  jagaLog('video','kesalahan media kode '+(code?code+' '+(v.error.message||''):'?'));
+  if(code>=2&&!JG.rec.has(v)){JG.rec.add(v);setTimeout(()=>JG.rec.delete(v),30000);if(!jagaRecover(v)&&typeof toast==='function')toast('Video tidak terbaca (berkas dipindah/dihapus atau izin habis). Tambahkan lagi video itu.',4500)}
+},true);
 /* deteksi berhenti mendadak: 'v' = berhenti saat aplikasi terlihat (kemungkinan kehabisan memori), 'h' = ditutup sistem di latar belakang */
 (function(){
   let prev=null;try{prev=localStorage.getItem('sv_run')}catch(e){}
@@ -50,3 +67,18 @@ if(vst)vst.addEventListener('error',e=>{const v=e.target;jagaLog('video','kesala
   };
   jagaShow();
 })();
+
+/* pemeriksaan versi: menunjukkan berkas mana yang belum terganti (berlaku setelah semua berkas termuat) */
+window.addEventListener('load',()=>{
+  const miss=[],s=f=>{try{return String(f)}catch(e){return''}},has=n=>{try{return typeof eval(n)!=='undefined'}catch(e){return false}};
+  [['fxApplyG','efek.js'],['klipSetFx','efek.js'],['pkEnhance','pilihan.js'],['ovFxDraw','animov.js'],['PhotoEl','animov.js'],['applySpd','klipfx.js'],['trProg','klipfx.js'],['kmBuild','kamus.js'],['drawStk','stiker.js']].forEach(([n,f])=>{if(!has(n))miss.push(f)});
+  if(!/fxApply/.test(s(draw)))miss.push('kanvas.js');
+  if(!/fxk/.test(s(renderTL)))miss.push('timeline.js');
+  if(!/curTab/.test(s(renderX)))miss.push('subtitle.js');
+  if(!has('rateMul'))miss.push('core.js');
+  if(!/rateMul/.test(s(play)))miss.push('media.js');
+  if(!/isContextLost/.test(s(glFrame)))miss.push('gl.js');
+  const el=document.getElementById('ver'),u=[...new Set(miss)];
+  if(el){el.textContent='Versi 1.6'+(u.length?' · perlu diganti: '+u.join(', '):'');el.style.color=u.length?'#ffb020':''}
+  if(u.length)jagaLog('versi','Berkas belum diperbarui: '+u.join(', '));
+});

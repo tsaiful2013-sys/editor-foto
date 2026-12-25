@@ -1,5 +1,11 @@
 /* ---------- foto sebagai klip utama, serta animasi dan efek untuk foto/video overlay ---------- */
 /* Foto klip utama = "elemen video palsu" dengan jam virtual, sehingga pemutaran, potong, geser, ekspor, dan keyframe berjalan sama seperti video. */
+/* cadangan bila efek.js belum diganti: animov.js tetap bisa berjalan dan tidak merusak pemutaran */
+if(typeof fxTarget!=='function')window.fxTarget=function(){return(mode==='video'&&sel&&sel.t==='img')?sel:clips[cur]};
+if(typeof fxTargetName!=='function')window.fxTargetName=function(){
+  if(mode==='video'&&sel&&sel.t==='img')return sel.vid?'video overlay':'foto overlay';
+  const c=clips[cur];return c?(c.photo?'foto':'klip')+' utama '+(cur+1):'';
+};
 class PhotoEl{
   constructor(dr,w,h){this.dr=dr;this.videoWidth=w;this.videoHeight=h;this.readyState=4;this.seeking=false;this.muted=true;this.volume=0;this._t=0;this._p=false;this._w0=0;this._r=1}
   get currentTime(){return this._p?this._t+(performance.now()-this._w0)/1000*this._r:this._t}
@@ -52,7 +58,7 @@ function ovFxDraw(c,L,w,h,T){
   L._inFx=true;try{drawLayer(g,L,w,h,T)}finally{L._inFx=false}
   if(L._act===false)return;
   const win=winOf(L);
-  if(L.fxk)fxApplyG(g,w,h,L,fxTimeFor(T),true);
+  if(L.fxk&&typeof fxApplyG==='function')fxApplyG(g,w,h,L,fxTimeFor(T),true);
   const tr=trProgL(L,T,win.s,win.e);
   c.save();
   if(tr){
@@ -70,11 +76,13 @@ $('c_pdur').addEventListener('input',()=>{
 $('c_pdur').addEventListener('change',()=>checkpoint());
 const syncClipFx2=syncClipFx;
 syncClipFx=function(){
-  syncClipFx2();
-  const c=clips[cur];if(!c)return;const ph=!!c.photo;
-  $('c_pd_row').hidden=!ph;const g=$('c_vol').closest('.g2');if(g)g.hidden=ph;$('c_spd_ch').hidden=ph;
-  if(ph){const v=Math.round(len(c)*2)/2;$('c_pdur').value=v;$('c_pd_v').textContent=v+' dtk'}
-  if($('an_tg'))$('an_tg').textContent='Berlaku untuk: '+fxTargetName()+'. Pilih overlay di layar atau pita agar animasi berlaku untuknya; tanpa overlay terpilih, animasi berlaku untuk klip utama.';
+  try{
+    syncClipFx2();
+    const c=clips[cur];if(!c)return;const ph=!!c.photo;
+    $('c_pd_row').hidden=!ph;const g=$('c_vol').closest('.g2');if(g)g.hidden=ph;$('c_spd_ch').hidden=ph;
+    if(ph){const v=Math.round(len(c)*2)/2;$('c_pdur').value=v;$('c_pd_v').textContent=v+' dtk'}
+    if($('an_tg'))$('an_tg').textContent='Berlaku untuk: '+fxTargetName()+'. Pilih overlay di layar atau pita agar animasi berlaku untuknya; tanpa overlay terpilih, animasi berlaku untuk klip utama.';
+  }catch(e){if(window.jagaLog)jagaLog('ui',e)}
 };
 const begin1=begin;
 begin=function(m,keep){const r=begin1(m,keep);const b=document.querySelector('#rail [data-t="pic"]');if(b)b.textContent=m==='video'?'Overlay':'Foto';return r};
