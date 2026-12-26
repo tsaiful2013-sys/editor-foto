@@ -48,6 +48,7 @@ function stopVO(){voSrcs.forEach(s=>{try{s.stop()}catch(e){}});voSrcs=[]}
 function play(){
   if(mode!=='video'||!clips.length||playing)return;ensureAudio();actx.resume();
   if(Tnow()>=total()-.08)seekT(0);
+  if(typeof shGC==='function')shGC();clips.forEach(c=>{c._p=0});
   playing=true;applyGain(cur);vid(cur).playbackRate=spdOf(clips[cur])*rateMul;vid(cur).play().catch(()=>{});startVO(Tnow());$('pp').textContent='❚❚';loop();
 }
 function pause(){
@@ -63,16 +64,24 @@ function seekT(t,ns){
   cur=i;vid(cur).currentTime=clips[i].a+(t-acc)*spdOf(clips[i]);vid(cur).playbackRate=spdOf(clips[i])*rateMul;updClipUI();updTime(ns);syncOv(t,false);req();
   if(was)play();
 }
+let loopWd=0;
 function loop(){
   if(!playing)return;
   const c=clips[cur],v=vid(cur);
+  if(typeof shPrep==='function'&&cur<clips.length-1)shPrep(c,clips[cur+1],v);   /* siapkan klip berikutnya sebelum titik potong */
   if(v.currentTime>=c.b-.05||v.ended){
     if(cur<clips.length-1){
-      const n=clips[cur+1],nv=vids[n.src];cur++;applyGain(cur);nv.playbackRate=spdOf(n)*rateMul;
-      if(nv!==v){v.pause();nv.currentTime=n.a;nv.play().catch(()=>{})}
-      else if(Math.abs(v.currentTime-n.a)>.15)v.currentTime=n.a;
+      const n=clips[cur+1];let nv=vids[n.src];cur++;
+      const gap=nv===v&&Math.abs(v.currentTime-n.a)>.15;   /* potongan tidak bersambung: perlu loncat di video yang sama */
+      if(gap&&typeof shSwap==='function'&&shSwap(n))nv=vids[n.src];   /* beralih ke elemen cadangan yang sudah siap (tanpa jeda) */
+      else if(nv!==v){v.pause();if(Math.abs(nv.currentTime-n.a)>.05)nv.currentTime=n.a}
+      else if(gap)v.currentTime=n.a;
+      n._p=0;applyGain(cur);nv.playbackRate=spdOf(n)*rateMul;
+      if(nv.paused||nv.ended)nv.play().catch(()=>{});   /* pastikan terus berputar setelah loncat */
       updClipUI();
     }else{pause();if(exporting)finishExport();else seekT(0);return}
+  }else if(!v.seeking&&v.paused&&!v.ended&&v.readyState>=2&&performance.now()-loopWd>300){
+    loopWd=performance.now();v.play().catch(()=>{});   /* penjaga: bila elemen berhenti sendiri, lanjutkan */
   }
   syncOv(Tnow(),true);draw();updTime();if(window.expHook)window.expHook();requestAnimationFrame(loop);
 }

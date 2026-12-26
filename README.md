@@ -142,6 +142,16 @@ Di tab **Sub** ada tiga kotak warna: **Huruf**, **Sorot**, dan **Tepi**. Ketuk k
 - **Pemeriksaan versi** di menu awal menyebut berkas yang belum terganti. Berkas tambahan (animov.js) tetap aman walaupun efek.js belum terganti, dan bagian tampilan tidak lagi bisa memutus pemutaran atau pemotongan.
 - **Video yang gagal dibaca** (kesalahan media) dibuka ulang otomatis dari berkas asalnya satu kali.
 
+## Peralihan klip tanpa jeda
+
+- Klip yang dipotong dan bersambung tetap diputar tanpa loncatan. Kalau ada bagian yang dibuang (klip berikutnya bukan lanjutan persis), aplikasi menyiapkan lebih dulu elemen video cadangan di posisi klip berikutnya, lalu beralih ke sana saat titik potong tiba, sehingga tidak tersendat. Klip dari video lain juga disiapkan sebelum titik potong.
+- Penjaga pemutaran melanjutkan video yang berhenti sendiri, termasuk setelah loncat ke bagian yang lebih awal.
+- Saat ekspor, cara biasa (tanpa elemen cadangan) dipakai supaya hasil ekspor tetap tepat.
+
+## Pita yang diketuk menjadi sasaran tombol
+
+Tombol Potong/Hapus/Bisukan/Geser mengikuti **pita yang terakhir diketuk**, tidak harus membuka tabnya: ketuk pita klip utama untuk mengatur klip, ketuk pita suara untuk voice over, ketuk pita teks/overlay/subtitle/stiker untuk item itu. Membuka tab juga menentukan sasaran, sesuai tab.
+
 ## Tombol potong, hapus, bisukan, dan geser mengikuti pita aktif
 
 Baris tombol di bawah garis waktu (**Potong, Hapus, Bisukan, ← Geser, Geser →**) bekerja untuk pita yang sedang aktif, sesuai tab yang terbuka:

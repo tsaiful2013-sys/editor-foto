@@ -194,17 +194,20 @@ function kmLearn(p,final){
 const KR={ph:[],rows:[],done:null,learned:0};
 function hideKr(){$('krv').hidden=true}
 function closeKr(){hideKr();ovClose(hideKr)}
+const krFit=t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'};
+function krFitAll(){KR.rows.forEach(r=>krFit(r.inp))}
+const krTime=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 function krRender(){
   const box=$('kr_list');box.innerHTML='';KR.rows=[];
   KR.ph.slice().sort((a,b)=>a.t0-b.t0).forEach(p=>{
-    const row=document.createElement('div'),l=document.createElement('div'),tm=document.createElement('span'),inp=document.createElement('input'),
-      bk=document.createElement('button'),xd=document.createElement('button'),info=document.createElement('div');
-    row.className='kr'+((p.ch&&p.ch.length)?' chg':'');l.className='kl';tm.className='kt';tm.textContent=mmss(p.t0);
-    inp.className='kn';inp.value=p.text;bk.className='kb';bk.textContent='↩';bk.title='Kembalikan teks asli dari mesin';bk.onclick=()=>{inp.value=p.raw||p.text};
+    const row=document.createElement('div'),tm=document.createElement('span'),inp=document.createElement('textarea'),xd=document.createElement('button');
+    row.className='kr'+((p.ch&&p.ch.length)?' chg':'');tm.className='kt';tm.textContent=krTime(p.t0);
+    inp.className='kn';inp.rows=1;inp.value=p.text;inp.spellcheck=false;
+    inp.addEventListener('input',()=>{if(inp.value.indexOf('\n')>=0)inp.value=inp.value.replace(/\n+/g,' ');krFit(inp)});
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});
     xd.className='kb';xd.textContent='✕';xd.title='Buang kalimat ini';
     const r={p,inp,gone:false};xd.onclick=()=>{r.gone=true;row.style.display='none'};
-    info.className='ki';info.textContent=(p.ch&&p.ch.length)?'Diubah otomatis: '+p.ch.map(c=>c[0]+' → '+c[1]).join(', '):'';info.hidden=!info.textContent;
-    l.appendChild(tm);l.appendChild(inp);l.appendChild(bk);l.appendChild(xd);row.appendChild(l);row.appendChild(info);box.appendChild(row);KR.rows.push(r);
+    row.appendChild(tm);row.appendChild(inp);row.appendChild(xd);box.appendChild(row);KR.rows.push(r);
   });
 }
 function kamusReview(ph0,done){
@@ -212,8 +215,8 @@ function kamusReview(ph0,done){
   if(kmGet('sv_km_cek','1')!=='1'){done(ph);return}
   KR.ph=ph;KR.done=done;krRender();
   const n=ph.filter(p=>p.ch&&p.ch.length).length;
-  $('kr_hint').textContent=ph.length+' kalimat. '+(n?n+' kalimat diubah otomatis (bertanda kuning, tombol ↩ mengembalikan). ':'Tidak ada kata yang perlu diubah otomatis. ')+'Perbaiki yang masih salah, lalu tekan Masukkan ke video. Koreksi Anda akan diingat.';
-  $('krv').hidden=false;ovOpen(hideKr);
+  $('kr_hint').textContent=ph.length+' kalimat'+(n?', '+n+' diubah otomatis (berwarna kuning)':'')+'. Perbaiki yang masih salah, lalu tekan Masukkan ke video.';
+  $('krv').hidden=false;ovOpen(hideKr);requestAnimationFrame(krFitAll);
 }
 $('kr_ok').onclick=()=>{
   const out=[];let learned=0;
@@ -229,7 +232,7 @@ $('kr_no').onclick=closeKr;
 $('kr_all').onclick=()=>{
   const f=$('kr_f').value.trim(),r=$('kr_r').value.trim();if(!f)return;
   const re=new RegExp('(^|[^\\p{L}\\p{N}])'+f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}\\p{N}])','giu');let n=0;
-  KR.rows.forEach(x=>{const t=x.inp.value.replace(re,(m,a)=>{n++;return a+r});x.inp.value=t});
+  KR.rows.forEach(x=>{const t=x.inp.value.replace(re,(m,a)=>{n++;return a+r});x.inp.value=t;krFit(x.inp)});
   if(n&&r&&/^\p{L}+(?:-\p{L}+)*$/u.test(f)&&f.length>=3){const known=kmParseKor(kmGet('sv_km_kor','')).some(z=>z[0].toLowerCase()===f.toLowerCase());if(!known){kmPut('sv_km_kor',(kmGet('sv_km_kor','').trim()+'\n'+f.toLowerCase()+' = '+r).trim());kmBuild()}}
   toast(n+' kata diganti',2000);
 };

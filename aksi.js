@@ -2,8 +2,13 @@
    Klip, Animasi, Efek, Perbaiki, Simpan -> klip utama. Suara -> voice over. Teks -> teks. Sub -> subtitle.
    Overlay -> foto/video overlay. Stiker -> stiker. */
 const AKS_T={txt:'text',sub:'sub',pic:'img',stk:'stk'},AKS_N={text:'teks',sub:'subtitle',img:'overlay',stk:'stiker'},AKS_STEP=.1;
+const AKS={f:null};   /* pita yang terakhir diketuk: 'klip' | 'vo' | 'item'; null = ikut tab */
 function aksTarget(){
   if(mode!=='video')return{k:'klip'};
+  const isItem=sel&&(sel.t==='text'||sel.t==='sub'||sel.t==='img'||sel.t==='stk');
+  if(AKS.f==='klip')return{k:'klip'};
+  if(AKS.f==='vo'&&selVO)return{k:'vo',o:selVO};
+  if(AKS.f==='item'&&isItem)return{k:'item',o:sel};
   if(curTab==='vo')return selVO?{k:'vo',o:selVO}:{k:'kosong',n:'voice over'};
   const t=AKS_T[curTab];
   if(t)return(sel&&sel.t===t)?{k:'item',o:sel}:{k:'kosong',n:AKS_N[t]};
@@ -67,6 +72,9 @@ const aksStop=()=>{clearTimeout(aksT);clearInterval(aksI);aksT=aksI=null};
   });
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{if(aksT||aksI){aksStop();checkpoint()}}));
 });
-const showTab3=showTab;showTab=function(t){showTab3(t);aksSync()};
+/* mengetuk pita langsung menjadikannya sasaran tombol, tanpa harus membuka tabnya */
+$('tlclips').addEventListener('pointerdown',e=>{if(e.target.closest('.cb')){AKS.f='klip';aksSync()}},true);
+$('tlx').addEventListener('pointerdown',e=>{if(e.target.closest('.ab'))AKS.f='vo';else if(e.target.closest('.xb'))AKS.f='item';aksSync()},true);
+const showTab3=showTab;showTab=function(t){AKS.f=null;showTab3(t);aksSync()};
 const select3=select;select=function(L){select3(L);aksSync()};
 setInterval(aksSync,300);aksSync();
