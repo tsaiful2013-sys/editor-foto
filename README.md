@@ -142,6 +142,11 @@ Di tab **Sub** ada tiga kotak warna: **Huruf**, **Sorot**, dan **Tepi**. Ketuk k
 - **Pemeriksaan versi** di menu awal menyebut berkas yang belum terganti. Berkas tambahan (animov.js) tetap aman walaupun efek.js belum terganti, dan bagian tampilan tidak lagi bisa memutus pemutaran atau pemotongan.
 - **Video yang gagal dibaca** (kesalahan media) dibuka ulang otomatis dari berkas asalnya satu kali.
 
+## Subtitle: satu layar edit, dua model sorot
+
+- Setelah menekan **Pakai**, hanya layar **Periksa teks dulu** yang muncul (Edit keterangan tidak lagi ikut terbuka). Untuk mengedit lagi kapan saja, tekan tombol **Naskah** di tab Sub. Layar itu kini selebar layar, dengan kolom teks besar yang menyesuaikan tinggi, sama seperti layar periksa.
+- **Dua model sorot** (tab Sub, di bawah pilihan warna): **Sorot satu per satu** (kata yang diucapkan menyala, kata sebelumnya kembali ke warna semula) dan **Sorot menumpuk** (kata yang sudah diucapkan tetap berwarna sorot). Pilihan berlaku untuk semua subtitle dan ikut tersalin ke subtitle baru.
+
 ## Peralihan klip tanpa jeda
 
 - Klip yang dipotong dan bersambung tetap diputar tanpa loncatan. Kalau ada bagian yang dibuang (klip berikutnya bukan lanjutan persis), aplikasi menyiapkan lebih dulu elemen video cadangan di posisi klip berikutnya, lalu beralih ke sana saat titik potong tiba, sehingga tidak tersendat. Klip dari video lain juga disiapkan sebelum titik potong.

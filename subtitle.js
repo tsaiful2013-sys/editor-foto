@@ -21,7 +21,7 @@ function drawSub(c,L,w,h,T){
     const y=(r-(pl.length-1)/2)*lh;let x0=L.al==='left'?-L._w/2:L.al==='right'?L._w/2-lw[r]:-lw[r]/2;
     l.forEach(i=>{
       if(L.sw>0){c.lineWidth=px*L.sw/150;c.strokeStyle=L.stroke;c.strokeText(words[i],x0,y)}
-      c.fillStyle=i===wi?L.hl:L.fill;c.fillText(words[i],x0,y);x0+=ww[i]+sp});
+      c.fillStyle=(L.hlm===1?i<=wi:i===wi)?L.hl:L.fill;c.fillText(words[i],x0,y);x0+=ww[i]+sp});
   });
   c.restore();
 }

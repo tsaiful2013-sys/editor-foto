@@ -270,7 +270,7 @@ $('sb_use').onclick=()=>{
   kamusReview(SBS.phrases,ph=>{
     let n=0;KM.skip=true;try{n=addSubsFromPhrases(ph)}finally{KM.skip=false}
     closeSb();showTab('sub');
-    if(n)setTimeout(openNsk,380);else toast('Tidak ada subtitle yang bisa dibuat dari hasil ini.',3000);
+    if(n){if(kmGet('sv_km_cek','1')!=='1')setTimeout(openNsk,380);else toast(n+' subtitle dimasukkan. Untuk mengedit lagi, tekan tombol Naskah.',3500)}else toast('Tidak ada subtitle yang bisa dibuat dari hasil ini.',3000);
   });
 };
 kmBuild();

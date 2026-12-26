@@ -80,7 +80,7 @@ function jagaCheckVersi(){
   if(!/rateMul/.test(s(play))||!/shPrep/.test(s(loop)))miss.push('media.js');
   if(!/isContextLost/.test(s(glFrame)))miss.push('gl.js');
   const el=document.getElementById('ver'),u=[...new Set(miss)];
-  if(el){el.textContent='Versi 1.8'+(u.length?' · perlu diganti: '+u.join(', '):'');el.style.color=u.length?'#ffb020':''}
+  if(el){el.textContent='Versi 1.9'+(u.length?' · perlu diganti: '+u.join(', '):'');el.style.color=u.length?'#ffb020':''}
   return u;
 }
 window.addEventListener('load',jagaCheckVersi);

@@ -61,9 +61,11 @@ const toHex=(c,d)=>{c=String(c||'');if(/^#[0-9a-f]{6}$/i.test(c))return c;if(/^#
 function syncSubCol(){
   const L=(sel&&sel.t==='sub')?sel:layers.find(o=>o.t==='sub');if(!L)return;
   $('s_cf').value=toHex(L.fill,'#ffffff');$('s_ch').value=toHex(L.hl,'#ffd60a');$('s_cs').value=toHex(L.stroke,'#000000');
+  [...$('hlm_ch').children].forEach(b=>b.classList.toggle('on',+b.dataset.m===(L.hlm||0)));
 }
 const subAll=fn=>{layers.forEach(o=>{if(o.t==='sub')fn(o)});req()};
 $('s_cf').addEventListener('input',()=>subAll(o=>{o.fill=$('s_cf').value}));
 $('s_ch').addEventListener('input',()=>subAll(o=>{o.hl=$('s_ch').value}));
 $('s_cs').addEventListener('input',()=>subAll(o=>{o.stroke=$('s_cs').value;if(!o.sw)o.sw=14}));
 ['s_cf','s_ch','s_cs'].forEach(id=>$(id).addEventListener('change',()=>checkpoint()));
+[...$('hlm_ch').children].forEach(b=>{b.onclick=()=>{subAll(o=>{o.hlm=+b.dataset.m});syncSubCol();checkpoint()}});

@@ -304,7 +304,7 @@ $('asub_mdl').onclick=()=>openMdl(null);
 
 /* ---------- membuat layer subtitle dari hasil suara atau naskah ---------- */
 function subTpl(){
-  const d={fi:0,al:'center',fill:'#ffffff',hl:'#ffd84a',stroke:'#000000',sw:14,sh:true,n:2,x:.5,y:.8,size:.055,rot:0};
+  const d={fi:0,al:'center',fill:'#ffffff',hl:'#ffd84a',stroke:'#000000',sw:14,sh:true,n:2,x:.5,y:.8,size:.055,rot:0,hlm:0};
   const src=(sel&&sel.t==='sub')?sel:[...layers].reverse().find(L=>L.t==='sub');
   if(src)for(const k in d)if(src[k]!==undefined)d[k]=src[k];
   return d;
@@ -351,17 +351,22 @@ const FILLER=/\b(eh|ehm|em|emm|hm|hmm|mm|uh|um|ee|eee|aa|aaa|anu)\b/gi;
 const NK={rows:[],tick:0,paste:false,cur:null};
 const words_=t=>String(t).split(/\s+/).filter(Boolean);
 function hideNsk(){clearInterval(NK.tick);if(playing)pause();$('nsk').hidden=true}
+const nkT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const nskFit=t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'};
+function nskFitAll(){NK.rows.forEach(r=>nskFit(r.inp))}
 function renderNskList(){
   const box=$('nsk_list');box.innerHTML='';NK.rows=[];NK.cur=null;
   const ex=subsSorted();
   if(!ex.length){box.innerHTML='<p class="hint" style="padding:8px">Belum ada subtitle. Gunakan Dari suara video, atau tekan Tempel naskah.</p>';return}
   ex.forEach(L=>{
     const row=document.createElement('div');row.className='nr';
-    const b=document.createElement('button');b.className='np';b.textContent='▶ '+mmss(L.start);
+    const b=document.createElement('button');b.className='np';b.textContent='▶ '+nkT(L.start);
     b.onclick=()=>{if(playing)pause();seekT(L.start+.01);play()};
-    const inp=document.createElement('input');inp.className='nt';inp.value=L.text.replace(/\s*\n\s*/g,' ');
+    const inp=document.createElement('textarea');inp.className='nt';inp.rows=1;inp.spellcheck=false;inp.value=L.text.replace(/\s*\n\s*/g,' ');
+    inp.addEventListener('input',()=>{if(inp.value.indexOf('\n')>=0)inp.value=inp.value.replace(/\n+/g,' ');nskFit(inp)});
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});
     const st=document.createElement('button');st.className='ns';st.textContent='⌖';st.title='Setel waktu mulai ke posisi garis tengah';
-    st.onclick=()=>{const d=Tnow()-L.start;L.start+=d;L.end+=d;if(L.wt)L.wt=L.wt.map(z=>({t0:z.t0+d,t1:z.t1+d}));b.textContent='▶ '+mmss(L.start);req()};
+    st.onclick=()=>{const d=Tnow()-L.start;L.start+=d;L.end+=d;if(L.wt)L.wt=L.wt.map(z=>({t0:z.t0+d,t1:z.t1+d}));b.textContent='▶ '+nkT(L.start);req()};
     const xd=document.createElement('button');xd.className='ns';xd.textContent='✕';xd.title='Hapus kalimat ini';xd.onclick=()=>{inp.value='';row.style.display='none'};
     row.appendChild(b);row.appendChild(inp);row.appendChild(st);row.appendChild(xd);box.appendChild(row);NK.rows.push({L,row,inp});
   });
@@ -374,7 +379,7 @@ function nskTick(){
 function openNsk(){
   if(mode!=='video')return;
   NK.paste=false;$('nsk_t').hidden=true;$('nsk_list').hidden=false;$('nsk_paste').textContent='📋 Tempel naskah';
-  renderNskList();$('nsk').hidden=false;ovOpen(hideNsk);clearInterval(NK.tick);NK.tick=setInterval(nskTick,200);req();
+  renderNskList();$('nsk').hidden=false;requestAnimationFrame(nskFitAll);ovOpen(hideNsk);clearInterval(NK.tick);NK.tick=setInterval(nskTick,200);req();
 }
 function keepWT(L,newText){
   if(!L.wt)return;
