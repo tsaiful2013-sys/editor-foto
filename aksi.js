@@ -11,13 +11,12 @@ function aksTarget(){
 }
 const aksMsg=t=>toast('Pilih dulu pita '+t.n+' yang mau dipakai (ketuk pitanya).',2800);
 function aksSync(){
-  const cap=$('aks_tg'),mu=$('c_mute');if(!cap||!mu)return;
-  const tg=aksTarget();let txt='';
-  if(tg.k==='klip'){const c=clips[cur];txt=c?'Berlaku untuk: '+(c.photo?'foto':'klip')+' utama '+(cur+1):'';mu.hidden=!!(c&&c.photo);if(c)mu.textContent=c.mute?'Bunyikan':'Bisukan'}
-  else if(tg.k==='vo'){txt='Berlaku untuk: voice over';mu.hidden=false;mu.textContent=tg.o.vm!=null?'Bunyikan':'Bisukan'}
-  else if(tg.k==='item'){const o=tg.o,aud=o.t==='img'&&o.vid;txt='Berlaku untuk: '+(o.t==='text'?'teks':o.t==='sub'?'subtitle':o.t==='stk'?'stiker':o.vid?'overlay video':'overlay foto');mu.hidden=!aud;if(aud)mu.textContent=o.mute?'Bunyikan':'Bisukan'}
-  else{txt='Belum ada pita '+tg.n+' yang dipilih';mu.hidden=true}
-  if(cap.textContent!==txt)cap.textContent=txt;
+  const mu=$('c_mute');if(!mu)return;
+  const tg=aksTarget();
+  if(tg.k==='klip'){const c=clips[cur];mu.hidden=!!(c&&c.photo);if(c)mu.textContent=c.mute?'Bunyikan':'Bisukan'}
+  else if(tg.k==='vo'){mu.hidden=false;mu.textContent=tg.o.vm!=null?'Bunyikan':'Bisukan'}
+  else if(tg.k==='item'){const o=tg.o,aud=o.t==='img'&&o.vid;mu.hidden=!aud;if(aud)mu.textContent=o.mute?'Bunyikan':'Bisukan'}
+  else mu.hidden=true;
 }
 function aksShift(dir,mult){
   const tg=aksTarget();if(tg.k!=='vo'&&tg.k!=='item')return;
