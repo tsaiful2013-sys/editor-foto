@@ -365,10 +365,8 @@ function renderNskList(){
     const inp=document.createElement('textarea');inp.className='nt';inp.rows=1;inp.spellcheck=false;inp.value=L.text.replace(/\s*\n\s*/g,' ');
     inp.addEventListener('input',()=>{if(inp.value.indexOf('\n')>=0)inp.value=inp.value.replace(/\n+/g,' ');nskFit(inp)});
     inp.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});
-    const st=document.createElement('button');st.className='ns';st.textContent='⌖';st.title='Setel waktu mulai ke posisi garis tengah';
-    st.onclick=()=>{const d=Tnow()-L.start;L.start+=d;L.end+=d;if(L.wt)L.wt=L.wt.map(z=>({t0:z.t0+d,t1:z.t1+d}));b.textContent='▶ '+nkT(L.start);req()};
     const xd=document.createElement('button');xd.className='ns';xd.textContent='✕';xd.title='Hapus kalimat ini';xd.onclick=()=>{inp.value='';row.style.display='none'};
-    row.appendChild(b);row.appendChild(inp);row.appendChild(st);row.appendChild(xd);box.appendChild(row);NK.rows.push({L,row,inp});
+    row.appendChild(b);row.appendChild(inp);row.appendChild(xd);box.appendChild(row);NK.rows.push({L,row,inp});
   });
 }
 function nskTick(){

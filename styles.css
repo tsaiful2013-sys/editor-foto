@@ -236,11 +236,11 @@ input[type=color].dot{background:none}
 #krv .kt{flex:none;width:26px;min-width:0;font-size:.62rem;opacity:.6;padding-top:10px;text-align:left}
 #krv .kn{flex:1;min-width:0;padding:7px 8px;font-size:1rem;line-height:1.3;resize:none;overflow:hidden;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font-family:inherit}
 #krv .kb{flex:none;min-width:0;padding:4px 7px;font-size:.85rem;line-height:1;margin-top:6px}
-/* Edit keterangan: lebar penuh, waktu kecil, teks besar yang menyesuaikan tinggi */
+/* Edit keterangan: sama dengan layar Periksa teks */
 #nsk{padding:4px}
 #nsk .nskb{width:100%;max-width:none;max-height:97vh;padding:10px 8px}
-#nsk_pv{height:15vh}
+#nsk_pv{height:11vh}
 #nsk .nr{display:flex;gap:5px;align-items:flex-start;padding:5px 2px}
-#nsk .np{flex:none;min-width:0;padding:5px 6px;font-size:.66rem;margin-top:5px}
+#nsk .np{flex:none;width:40px;min-width:0;padding:10px 0 0;border:0;background:none;color:var(--fg);font-size:.62rem;opacity:.7;text-align:left}
 #nsk .ns{flex:none;min-width:0;padding:4px 7px;font-size:.85rem;line-height:1;margin-top:6px}
-#nsk .nt{flex:1;min-width:0;padding:7px 8px;font-size:1rem;line-height:1.3;resize:none;overflow:hidden;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font-family:inherit}
+#nsk .nt{flex:1;width:auto;min-width:0;min-height:0;padding:7px 8px;font-size:1rem;line-height:1.3;resize:none;overflow:hidden;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font-family:inherit}
